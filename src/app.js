@@ -116,6 +116,9 @@ faqL:[["Where are my notes stored?","Only in this device's browser. To move them
 helpTx:["Tap a verse to listen, copy, save, share or add a note.","On a computer, double-click a verse to start reading from it.","Hold Ctrl (⌘) to pick several verses, Shift for a range. On phones use «Select verses».","On phones swipe right for the next page and left for the previous one.","Mark each page as read to track your khatm."],
 keys:[["← / →","Next / previous page"],["Space","Play / pause"],["/","Search"],["Esc","Close dialogs"]]}
 };
+/* Soru sor bölümü metinleri */
+const ASKT={mn:{ask:"Асуулт асуух",askH:"Асуулт асуух",askIntro:"Кураны тухай асуулт байвал энд бичнэ үү. Хариуг та доор өөрийн кодоор харна. Асуулт, хариулт бусдад ил харагдахгүй.",askName:"Нэр",askSurname:"Овог",askMail:"И-мэйл хаяг",askQ:"Таны асуулт",askSend:"Илгээх",askSending:"Илгээж байна…",askPriv:"Нэр, и-мэйл зөвхөн танд хариулахад ашиглагдана; сайт дээр харагдахгүй, бусдад өгөгдөхгүй.",askDone:"Асуулт хүлээн авлаа",askCodeH:"Таны код",askKeep:"Хариуг энэ кодоор доороос харна. Кодыг хадгалаарай — хуулж аваарай.",askCopy:"Код хуулах",askMy:"Миний асуултууд",askCheckH:"Хариу шалгах",askCodePh:"Код (жишээ: ABCD-1234-EFGH-5678)",askCheck:"Шалгах",askNone:"Ийм код олдсонгүй.",askWait:"Асуулт хүлээн авсан, хариу удахгүй гарна. Дараа дахин шалгана уу.",askAns:"Хариулт",askYQ:"Таны асуулт",askErr:"Илгээж чадсангүй. Интернэтээ шалгаад дахин оролдоно уу.",askMany:"Хэт олон асуулт илгээлээ. Түр хүлээгээд дахин оролдоно уу.",askBadMail:"И-мэйл хаяг буруу байна.",askShort:"Асуулт хэтэрхий богино байна.",askNew:"Өөр асуулт асуух",askEmpty:"Хадгалсан асуулт алга."},tr:{ask:"Soru Sor",askH:"Soru Sor",askIntro:"Kur'an hakkında bir sorunuz varsa buraya yazabilirsiniz. Cevabı aşağıda size verilen kodla görürsünüz. Sorular ve cevaplar başkalarına gösterilmez.",askName:"Ad",askSurname:"Soyad",askMail:"E-posta adresi",askQ:"Sorunuz",askSend:"Gönder",askSending:"Gönderiliyor…",askPriv:"Ad ve e-posta yalnızca size cevap vermek için kullanılır; sitede gösterilmez, kimseyle paylaşılmaz.",askDone:"Sorunuz alındı",askCodeH:"Takip kodunuz",askKeep:"Cevabı bu kodla aşağıdan görürsünüz. Kodu saklayın — kopyalayın.",askCopy:"Kodu kopyala",askMy:"Sorularım",askCheckH:"Cevap sorgula",askCodePh:"Kod (örn. ABCD-1234-EFGH-5678)",askCheck:"Sorgula",askNone:"Bu kodla kayıt bulunamadı.",askWait:"Sorunuz alındı, cevap yakında verilecek. Daha sonra tekrar bakın.",askAns:"Cevap",askYQ:"Sorunuz",askErr:"Gönderilemedi. İnternet bağlantınızı kontrol edip tekrar deneyin.",askMany:"Çok fazla soru gönderdiniz. Biraz bekleyip tekrar deneyin.",askBadMail:"E-posta adresi geçersiz.",askShort:"Soru çok kısa.",askNew:"Yeni soru sor",askEmpty:"Kayıtlı sorunuz yok."},en:{ask:"Ask a Question",askH:"Ask a Question",askIntro:"If you have a question about the Qur'an, write it here. You will see the answer below with the code you receive. Questions and answers are not shown to anyone else.",askName:"First name",askSurname:"Last name",askMail:"E-mail address",askQ:"Your question",askSend:"Send",askSending:"Sending…",askPriv:"Your name and e-mail are used only to reply to you; they are not shown on the site or shared.",askDone:"Question received",askCodeH:"Your tracking code",askKeep:"You will see the answer below with this code. Keep it — copy it.",askCopy:"Copy code",askMy:"My questions",askCheckH:"Check for an answer",askCodePh:"Code (e.g. ABCD-1234-EFGH-5678)",askCheck:"Check",askNone:"No question found for this code.",askWait:"Your question was received; an answer will come soon. Please check again later.",askAns:"Answer",askYQ:"Your question",askErr:"Could not send. Check your connection and try again.",askMany:"Too many questions sent. Please wait a bit and try again.",askBadMail:"Invalid e-mail address.",askShort:"The question is too short.",askNew:"Ask another question",askEmpty:"You have no saved questions."}};
+for(const l of ['mn','tr','en'])Object.assign(T[l],ASKT[l]);
 for(const l of ['kk','ky'])T[l]=Object.assign({},T.en,I18X[l].T);
 ['mn','tr','en','kk','ky'].forEach(l=>{T[l].sentAt=T[l].sentAt??''});
 
@@ -155,7 +158,7 @@ async function idbGet(k){try{const db=await idb();return await new Promise(r=>{c
 async function idbSet(k,v){try{const db=await idb();await new Promise(r=>{const tx=db.transaction('kv','readwrite');tx.objectStore('kv').put(v,k);tx.oncomplete=r;tx.onerror=r})}catch(e){}}
 
 /* ---------- icons ---------- */
-const IC={cdn:'<path d="M6 9l6 6 6-6"/>',cup:'<path d="M6 15l6-6 6 6"/>',cc:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 11h10M7 15h6"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',book:'<path d="M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5c-3-.5-6 0-8 1.5z"/><path d="M12 6v14.5"/>',list:'<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',bm:'<path d="M6 3h12v18l-6-4-6 4z"/>',star:'<path d="M12 3l2.8 6 6.2.6-4.8 4.2 1.4 6.2L12 16.8 6.4 20l1.4-6.2L3 9.6 9.2 9z"/>',note:'<path d="M5 3h10l4 4v14H5z"/><path d="M14 3v5h5M8 13h8M8 17h5"/>',copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h8"/>',set:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',fs:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',cl:'<path d="M15 5l-7 7 7 7"/>',cr:'<path d="M9 5l7 7-7 7"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 0c0 2-2.5 2-2.5 4M12 17h.01"/>',check:'<path d="M5 12l5 5 9-10"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',up:'<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>',
+const IC={ask:'<path d="M4 5h16v11H9l-5 4z"/><path d="M10 9.5a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9M12 14h.01"/>',cdn:'<path d="M6 9l6 6 6-6"/>',cup:'<path d="M6 15l6-6 6 6"/>',cc:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 11h10M7 15h6"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',book:'<path d="M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5c-3-.5-6 0-8 1.5z"/><path d="M12 6v14.5"/>',list:'<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',bm:'<path d="M6 3h12v18l-6-4-6 4z"/>',star:'<path d="M12 3l2.8 6 6.2.6-4.8 4.2 1.4 6.2L12 16.8 6.4 20l1.4-6.2L3 9.6 9.2 9z"/>',note:'<path d="M5 3h10l4 4v14H5z"/><path d="M14 3v5h5M8 13h8M8 17h5"/>',copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h8"/>',set:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',fs:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',cl:'<path d="M15 5l-7 7 7 7"/>',cr:'<path d="M9 5l7 7-7 7"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 0c0 2-2.5 2-2.5 4M12 17h.01"/>',check:'<path d="M5 12l5 5 9-10"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',up:'<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>',
 abc:'<text x="12" y="17.4" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor" stroke="none" style="font-family:Amiri,\'Amiri Quran\',serif">ا ب</text>',dict:'<path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h11"/><path d="M9 8h6"/>',tag:'<rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>',kb:'<rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',sel:'<rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M15 17.5l2 2 3.5-4"/>',sv:'<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>',
 play:'<path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/>',pause:'<path d="M7 4.5h3.5v15H7zM13.5 4.5H17v15h-3.5z" fill="currentColor"/>',prevT:'<path d="M18 5v14l-9-7zM6 5v14"/>',nextT:'<path d="M6 5v14l9-7zM18 5v14"/>',dots:'<circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/>',share:'<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',head:'<path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>',rep:'<path d="M4 11V9a3 3 0 013-3h12M16 3l3 3-3 3M20 13v2a3 3 0 01-3 3H5M8 21l-3-3 3-3"/>',dl:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'};
 const ic=(n,s)=>`<svg class="i" viewBox="0 0 24 24"${s?` style="width:${s}px;height:${s}px"`:''}>${IC[n]}</svg>`;
@@ -174,7 +177,7 @@ function applySet(){
 }
 
 /* ---------- chrome ---------- */
-const NAVS=[['home','home'],['read','book'],['search','search'],['surahs','list'],['juz','layers'],null,['elifba','abc'],['topics','tag'],['intro','info'],null,['saved','star'],['notes','note'],['help','help']];
+const NAVS=[['home','home'],['read','book'],['search','search'],['surahs','list'],['juz','layers'],null,['elifba','abc'],['topics','tag'],['intro','info'],['ask','ask'],null,['saved','star'],['notes','note'],['help','help']];
 const LANGL={mn:'MN',tr:'TR',en:'EN',kk:'KK',ky:'KY'};
 const LANGS=['mn','tr','en','kk','ky'],LANGN={mn:'Монгол',tr:'Türkçe',en:'English',kk:'Қазақша',ky:'Кыргызча'};
 function buildChrome(){
@@ -214,7 +217,7 @@ function syncSel(){
 function updHatim(){let n=0;for(let p=1;p<=604;p++)if(isRead(p))n++;const pc=Math.round(n/604*1000)/10;$('hpct').textContent=pc+'%';$('hbar').style.width=pc+'%'}
 
 /* ---------- views ---------- */
-const VIEWS=['home','read','surahs','juz','search','saved','notes','help','elifba','topics','intro'];
+const VIEWS=['home','read','surahs','juz','search','saved','notes','help','elifba','topics','intro','ask'];
 function show(v){
   VIEW=v;document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
   const rd=v==='read';
@@ -222,7 +225,7 @@ function show(v){
   document.body.classList.toggle('reading',rd);
   if(!rd)endMulti();
   closeAll();markNav();closeSide();$('top').classList.remove('hid');
-  ({home:renderHome,read:renderPage,surahs:renderSurahs,juz:renderJuz,search:renderSearch,saved:renderSaved,notes:renderNotes,help:renderHelp,elifba:renderElifba,topics:renderTopics,intro:renderIntro})[v]();
+  ({home:renderHome,read:renderPage,surahs:renderSurahs,juz:renderJuz,search:renderSearch,saved:renderSaved,notes:renderNotes,help:renderHelp,elifba:renderElifba,topics:renderTopics,intro:renderIntro,ask:renderAsk})[v]();
   setHash();scrollTo(0,0);
 }
 /* tarayıcı geçmişi: telefonda soldan kaydırma / geri tuşu önceki ekrana döner.
@@ -456,6 +459,52 @@ function renderNotes(){
   const h=ks.map(i=>{const [s,a]=sa(i);return `<button class="res" data-i="${i}"><div class="ref">${ic('note',14)} ${esc(sn(s))} ${s}:${a}</div><div class="ar" style="font-size:20px">${D.t[i]}</div><div class="mt" style="white-space:pre-wrap;font-size:14px;border-left:3px solid var(--gold);padding-left:10px;margin-top:6px">${esc(NOTES[i])}</div></button>`}).join('');
   $('v-notes').innerHTML=`<h2>${t('notes')}</h2>${ks.length?`<div class="btns" style="justify-content:flex-start;margin:0 0 12px"><button class="btn s" data-ex="notes:word">${ic('dl',16)} ${t('exWord')}</button><button class="btn s" data-ex="notes:csv">${ic('dl',16)} ${t('exExcel')}</button></div>`:''}`+(h||`<div class="empty">${t('emNotes')}</div>`)+`<div class="btns" style="justify-content:flex-start"><button class="btn s" data-act="backup">${ic('sv',16)} ${t('backup')}</button></div>`;
 }
+
+/* ---------- soru sor ---------- */
+/* Sorular Supabase'de 'ariun_sorular' tablosunda tutulur. Tabloya doğrudan erişim kapalıdır (RLS);
+   yalnız ariun_soru_ekle / ariun_soru_sorgula fonksiyonları çağrılabilir. Yayımlanabilir anahtar herkese açık olmak üzere tasarlanmıştır. */
+const ASK_URL='https://ggpwsyvalefzbwjqcbcq.supabase.co/rest/v1/rpc/',ASK_KEY='sb_publishable_azBm1Ep4gHf3owo28ZGSqg_BA-3JALD';
+async function askRpc(fn,body){
+  const r=await fetch(ASK_URL+fn,{method:'POST',headers:{'apikey':ASK_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>null);
+  if(!r.ok){const m=j&&(j.message||'')||'';const e=new Error(m||('HTTP '+r.status));e.code=m;throw e}
+  return j}
+let ASKQ=LS.get('askq',[]),ASKRES=null,ASKNEW=null;
+function askFmtD(x){try{return new Date(x).toLocaleDateString(S.lang==='tr'?'tr-TR':S.lang==='en'?'en-GB':S.lang)}catch(e){return ''}}
+function renderAsk(){
+  const el=$('v-ask');
+  const mine=ASKQ.length?`<h3>${t('askMy')}</h3><div class="card">${ASKQ.map(q=>`<div class="askrow"><div><b>${esc(q.k)}</b><div class="muted" style="font-size:13px">${esc(q.q)}</div></div><button class="btn s" data-askchk="${esc(q.k)}">${t('askCheck')}</button></div>`).join('')}</div>`:'';
+  const res=ASKRES?`<div class="card askres">${ASKRES.err?`<p class="muted" style="margin:0">${esc(ASKRES.err)}</p>`:`<div class="muted" style="font-size:13px">${t('askYQ')} · ${esc(askFmtD(ASKRES.soru_tarihi))}</div><p class="mt" style="white-space:pre-wrap;margin:4px 0 14px">${esc(ASKRES.soru)}</p>${ASKRES.cevap?`<div class="muted" style="font-size:13px">${t('askAns')} · ${esc(askFmtD(ASKRES.cevap_tarihi))}</div><p class="mt askans" style="white-space:pre-wrap;margin:4px 0 0">${esc(ASKRES.cevap)}</p>`:`<p class="muted" style="margin:0">${t('askWait')}</p>`}`}</div>`:'';
+  const done=ASKNEW?`<div class="card"><b>${t('askDone')}</b><p class="muted" style="margin:6px 0 10px">${t('askKeep')}</p><div class="askcode">${esc(ASKNEW)}</div><div class="btns" style="justify-content:flex-start"><button class="btn" data-act="askCopy">${ic('copy',16)} ${t('askCopy')}</button><button class="btn s" data-act="askAgain">${t('askNew')}</button></div></div>`:
+  `<form class="card askf" id="askForm" novalidate>
+    <div class="askg"><label>${t('askName')}<input name="ad" maxlength="60" autocomplete="given-name" required></label><label>${t('askSurname')}<input name="soyad" maxlength="60" autocomplete="family-name" required></label></div>
+    <label>${t('askMail')}<input name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" required></label>
+    <label>${t('askQ')}<textarea name="soru" maxlength="2000" rows="6" required></textarea></label>
+    <input name="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+    <p class="muted" style="font-size:13px;margin:0">${t('askPriv')}</p>
+    <div class="btns" style="justify-content:flex-start"><button class="btn" type="submit" id="askSend">${ic('ask',16)} ${t('askSend')}</button></div>
+  </form>`;
+  el.innerHTML=`<h2>${t('askH')}</h2><p class="muted" style="max-width:62ch;margin:-6px 0 16px">${t('askIntro')}</p>${done}
+  <h3>${t('askCheckH')}</h3><form class="card askc" id="askChk"><div class="askg"><input name="kod" placeholder="${esc(t('askCodePh'))}" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn" type="submit">${t('askCheck')}</button></div></form>${res}${mine}`;
+  const f=$('askForm');if(f)f.onsubmit=askSubmit;
+  $('askChk').onsubmit=e=>{e.preventDefault();askCheck(e.target.kod.value)};
+}
+async function askSubmit(e){
+  e.preventDefault();const f=e.target,v=n=>f[n].value.trim(),b=$('askSend');
+  if(!v('ad')||!v('soyad'))return toast(t('askName')+' / '+t('askSurname'));
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email')))return toast(t('askBadMail'));
+  if(v('soru').length<10)return toast(t('askShort'));
+  b.disabled=true;b.textContent=t('askSending');
+  try{
+    const kod=await askRpc('ariun_soru_ekle',{p_ad:v('ad'),p_soyad:v('soyad'),p_email:v('email'),p_soru:v('soru'),p_dil:S.lang,p_web:f.web.value});
+    ASKQ.unshift({k:kod,q:v('soru').slice(0,70)});ASKQ=ASKQ.slice(0,30);LS.set('askq',ASKQ);
+    ASKNEW=kod;ASKRES=null;renderAsk();scrollTo(0,0)
+  }catch(err){b.disabled=false;b.innerHTML=ic('ask',16)+' '+t('askSend');toast(err.code==='cok_fazla'?t('askMany'):err.code==='email_gecersiz'?t('askBadMail'):err.code==='soru_kisa'?t('askShort'):t('askErr'))}
+}
+async function askCheck(kod){
+  kod=String(kod||'').trim().toUpperCase();if(!kod)return;
+  try{const r=await askRpc('ariun_soru_sorgula',{p_kod:kod});ASKRES=r&&r[0]?r[0]:{err:t('askNone')}}catch(e){ASKRES={err:t('askErr')}}
+  renderAsk();document.querySelector('#v-ask .askres')?.scrollIntoView({block:'nearest'})}
 
 /* ---------- help / intro ---------- */
 function renderHelp(){const fq=t('faqL'),hk=t('keys');
@@ -727,6 +776,7 @@ document.addEventListener('click',e=>{
   const kl=e.target.closest('[data-kbl]');if(kl){const id=kl.dataset.kb;const box=$(id);box.outerHTML=kbHTML(id,kl.dataset.kbl);$(id).classList.add('on');return}
   const ko=e.target.closest('[data-kbopen]');if(ko){$(ko.dataset.kbopen).classList.toggle('on');return}
   const kc=e.target.closest('[data-kbclose]');if(kc){$(kc.dataset.kbclose).classList.remove('on');return}
+  const ac=e.target.closest('[data-askchk]');if(ac){askCheck(ac.dataset.askchk);return}
   const g=e.target.closest('[data-go]');if(g){closeAll();const v=g.dataset.go;if(v==='read')goPage(PAGE);else{if(v==='topics')TOPIC=null;show(v)}return}
   const st=e.target.closest('[data-st]');if(st){const [kk,d]=st.dataset.st.split(':');const lim={fs:[50,220],lh:[1.4,3.4],mfs:[12,28]}[kk];S[kk]=Math.round(Math.min(lim[1],Math.max(lim[0],+S[kk]+ +d))*10)/10;applySet();settingsModal();return}
   const tg=e.target.closest('[data-tg]');if(tg){const [kk,v]=tg.dataset.tg.split(':');S[kk]=v==='1';applySet();settingsModal();if(VIEW==='read')renderPage();return}
@@ -782,6 +832,8 @@ document.addEventListener('click',e=>{
     else if(a==='wipe')wipeModal();
     else if(a==='wipeY')wipeAll();
     else if(a==='setM')settingsModal();
+    else if(a==='askCopy'){try{navigator.clipboard.writeText(ASKNEW);toast(t('copied'))}catch(e){}}
+    else if(a==='askAgain'){ASKNEW=null;renderAsk()}
     else if(a==='fsT'){closeAll();toggleFS()}
     else if(a==='install'){if(DEFERRED_INSTALL){DEFERRED_INSTALL.prompt();DEFERRED_INSTALL=null;if(VIEW==='home')renderHome()}}
     else if(a==='plToggle')togglePlay();else if(a==='plPrev')skip(-1);else if(a==='plNext')skip(1);

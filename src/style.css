@@ -491,3 +491,16 @@ body.plopen .wrap{padding-bottom:300px}
 /* dil seçici: beş dil telefonda iki satıra sarar */
 .seg.langs{flex-wrap:wrap}
 .seg.langs button{flex:1 1 30%!important;min-width:0}
+
+/* soru sor */
+.askf{display:grid;gap:14px;max-width:640px;position:relative}
+.askf label,.askc label{display:grid;gap:6px;font-weight:500;font-size:14px;color:var(--ink2)}
+.askg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.askc{max-width:640px}.askc .askg{grid-template-columns:1fr auto}
+.askc input{text-transform:uppercase;letter-spacing:.06em}
+.askcode{font:600 24px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;padding:14px 16px;border:1px dashed var(--gold);border-radius:var(--r1);background:var(--paper2);user-select:all;word-break:break-all}
+.askres{max-width:640px;margin-top:12px}.askans{border-left:3px solid var(--gold);padding-left:12px}
+.askrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line2)}
+.askrow:last-child{border:0}.askrow b{font:600 14px ui-monospace,Menlo,monospace;letter-spacing:.05em}
+@media(max-width:560px){.askg{grid-template-columns:1fr}.askc .askg{grid-template-columns:1fr}}
+#v-ask .card{max-width:640px}
