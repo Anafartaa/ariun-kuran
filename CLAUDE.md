@@ -103,6 +103,18 @@ Birebir kopya değil, daha iyisi isteniyor. Diyanet logosu ve adı kullanılmıy
   Kütüphane dile göre ayrılır (kullanıcı isteği): üstte dil sekmeleri, aynı anda tek dilin kitapları (`bkCur`; seçim LS `bklg`, yoksa arayüz dili kk/ky, yoksa Moğolca); ana sayfa rafı seçili dilin ilk 7 kitabı.
   Yıl/ISBN yalnız kitapta açıkça okunanlar (538'in Diyanet'teki ISBN'i eksik → yok). Toplam 22 kitap, ~4000 sayfa; site ~475 MB (Pages sınırı 1 GB).
 
+## v12: Diyanet hafızları, kelime takibi, Elif-Ba sesleri (11.12.2026) — kullanıcı Diyanet'ten izin aldığını bildirdi
+- kuran.diyanet.gov.tr (yeni portal, React). **API (`/api/v2/…`: sayfa metni, fontlar, hafız listesi) AES ile şifreli → çözülmüyor**;
+  Diyanet yazısı/sayfa düzeni/fontları ancak Diyanet'ten dosya olarak gelirse eklenir.
+- Şifresiz olanlar: âyet sesleri `https://webdosya.diyanet.gov.tr/kuran/kuranikerim/Sound/{klasör}/{sure}_{âyet}.mp3` (Besmele `{sure}_0`),
+  kelime zamanlaması `kuran.diyanet.gov.tr/wordTrack/{klasör}/sc/{sayfa}.xml` (`<a s a><t s=ms k=kelime>`), Elif-Ba sesleri `/elifba/data/sound/{part}/{chapter}/{lesson}/{ad}.mp3`.
+- Hafızlar: Osman Şahin (`ar_osmanSahin`), Mehmet Çevik (`ar_mehmetcevik`), Abdullah el-Cüheynî (`ar_cuheyni`) → `RECITERS` sonunda, `r[6]`=klasör;
+  seçicide Kral Fahd hafızlarından sonra. Ses kullanıcının tarayıcısından doğrudan Diyanet'ten çalınır (`ayURL`, `bismURL`).
+- Kelime takibi: `data/wt/<klasör>.json` (âyet indeksi → kelime başlangıç ms) varsa `wordSync` o an okunan kelimeye `.qwp` koyar.
+  Mushaf sayfasında `.qw[data-i][data-w]`, akan metinde `.qwf[data-i][data-w]` (QCF kelimeleri; âyet önceki sayfada başladıysa sayım oradan sürer).
+  Amiri vb. düz metin görünümünde kelime vurgusu yok.
+- Diyanet sunucusu çok istekte 403 veriyor (WAF); indirme yavaş ve aralıklı yapılır, engel aşılmaya çalışılmaz.
+
 ## Ses ve izinler (10.11.2026)
 - Kural: yalnızca kullanım izni açıkça yazılı kayıtlar. Dayanak: alquran.cloud şartları §IV (son güncelleme 14.06.2026):
   kayıtlar hafızlar/vârislerince ücretsiz, ticari olmayan yeniden dağıtım için lisanslı; akış/gömme/indirme serbest.

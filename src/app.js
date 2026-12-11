@@ -299,9 +299,12 @@ const getQF=pg=>QFN[pg]||(QFN[pg]=new FontFace('QCF'+pg,`url(mushaf/fonts/QCF_P$
 const getQB=()=>QBS||(QBS=new FontFace('QCFBS','url(mushaf/fonts/QCF_BSML.woff2)').load().then(f=>{document.fonts.add(f);return f}));
 function fitQCF(el){const W=el.clientWidth;if(!W)return;el.style.fontSize='40px';el.classList.add('meas');let mx=0;el.querySelectorAll('.qln').forEach(l=>{mx=Math.max(mx,l.scrollWidth)});el.classList.remove('meas');if(mx)el.style.fontSize=Math.min(54,40*W/mx*0.985)+'px'}
 async function fillQCF(el,pg){try{const [L]=await Promise.all([getQP(pg),getQF(pg),getQB()]);if(!el.isConnected)return;
+  /* kelime sırası (kelime takibi için): âyet önceki sayfada başladıysa o sayfadaki kelimeleri de say */
+  const WC={};for(const l of L)if(l[0]==='t')for(const w of l[1])if(WC[w[0]]==null&&P[w[0]]<pg){WC[w[0]]=0;try{const PL0=await getQP(pg-1);for(const m of PL0)if(m[0]==='t')for(const v of m[1])if(v[0]===w[0])WC[w[0]]++}catch(e){}}
+  if(!el.isConnected)return;const wn=i=>{if(WC[i]==null)WC[i]=0;return WC[i]++};
   el.innerHTML=L.map(l=>{if(l[0]==='h')return `<div class="sban qhd"><div class="nm">سُورَةُ ${D.an[l[1]-1]}</div></div>`;
     if(l[0]==='b')return `<div class="qbs" style="font-family:QCFBS">#"!</div>`;
-    return `<div class="qln${pg<3?' c':''}">${l[1].map(w=>`<span class="qw${cls(w[0])}" data-i="${w[0]}">${w[1]}</span>`).join('')}</div>`}).join('');
+    return `<div class="qln${pg<3?' c':''}">${l[1].map(w=>`<span class="qw${cls(w[0])}" data-i="${w[0]}" data-w="${wn(w[0])}">${w[1]}</span>`).join('')}</div>`}).join('');
   fitQCF(el);
   [pg+1,pg-1,pg+2].forEach(x=>{if(x>=1&&x<=604){getQP(x).catch(()=>{});getQF(x).catch(()=>{})}});
   if(PL.cur>=0&&S.follow&&followOK()&&onPage(PL.cur)){const e=el.querySelector('.pl');if(e)e.scrollIntoView({block:'center'})}
@@ -311,9 +314,9 @@ const QW={},QWP={};const useQF=()=>QCF_OK&&!QCF_FAIL&&S.font==='qcf';
 function idxQP(pg,L){if(QWP[pg])return;QWP[pg]=1;const seen=new Set();
   for(const l of L)if(l[0]==='t')for(const w of l[1]){(QW[w[0]]||(QW[w[0]]=[])).push([pg,w[1]]);seen.add(w[0])}
   seen.forEach(i=>QW[i].sort((x,y)=>x[0]-y[0]))}
-function qfHTML(i){const ws=QW[i];if(!ws||!ws.length)return null;let h='',cp=0,buf=[];
+function qfHTML(i){const ws=QW[i];if(!ws||!ws.length)return null;let h='',cp=0,buf=[],k=0;
   const flush=()=>{if(buf.length)h+=`<span style="font-family:QCF${cp}">${buf.join(' ')}</span> `;buf=[]};
-  for(const [p,g] of ws){if(p!==cp){flush();cp=p}buf.push(g.includes(' ')?`<span class="qn">${g}</span>`:g)}flush();return h.trim()}
+  for(const [p,g] of ws){if(p!==cp){flush();cp=p}buf.push(`<span class="qwf" data-i="${i}" data-w="${k++}">${g.includes(' ')?`<span class="qn">${g}</span>`:g}</span>`)}flush();return h.trim()}
 async function upgradeFlow(root){const els=root.querySelectorAll('[data-qf]');if(!els.length)return;
   const idx=[...els].map(e=>+e.dataset.qf);const pages=new Set();idx.forEach(i=>{pages.add(P[i]);if(P[i]<604)pages.add(P[i]+1)});
   try{await Promise.all([...pages].map(pg=>Promise.all([getQP(pg),getQF(pg)]).then(([L])=>idxQP(pg,L))));
@@ -568,7 +571,17 @@ const PL={queue:[],pos:0,playing:false,cur:-1,inBism:false,ayCnt:0,rgCnt:0,open:
 const recOf=id=>RECITERS.find(x=>x[0]===(REC_OLD[id]||id))||RECITERS[0];
 const recLbl=r=>(S.lang==='kk'||S.lang==='ky')?(I18X[S.lang].recit[RECITERS.indexOf(r)]||r[3]):r[S.lang==='tr'?2:S.lang==='en'?3:1];
 const recName=id=>recLbl(recOf(id));
-const ayURL=(i,rec)=>{const r=recOf(rec||S.rec);return `https://cdn.islamic.network/quran/audio/${r[4]}/${r[0]}/${i+1}.mp3`};
+const DIB_SND='https://webdosya.diyanet.gov.tr/kuran/kuranikerim/Sound/';
+const ayURL=(i,rec)=>{const r=recOf(rec||S.rec);if(r[6]){const [s,a]=sa(i);return `${DIB_SND}${r[6]}/${s}_${a}.mp3`}return `https://cdn.islamic.network/quran/audio/${r[4]}/${r[0]}/${i+1}.mp3`};
+const bismURL=i=>{const r=recOf(S.rec);return r[6]?`${DIB_SND}${r[6]}/${sa(i)[0]}_0.mp3`:ayURL(0)};
+/* kelime takibi: Diyanet hafızlarında o an okunan kelime (data/wt/<klasör>.json: âyet → kelime başlangıç ms) */
+const WT={};let WTK=-1;
+const wtOf=()=>{const r=recOf(S.rec);if(!r[6]||INL)return null;const k=r[6];if(!(k in WT)){WT[k]=null;fetch('data/wt/'+k+'.json').then(x=>x.ok?x.json():null).then(j=>{WT[k]=j}).catch(()=>{})}return WT[k]};
+function wordSync(){const w=wtOf();const i=PL.cur;let k=-1;
+  if(w&&i>=0&&!PL.inBism&&PL.playing){const ts=w[i];if(ts&&ts.length){const ms=AU.currentTime*1000;k=0;for(let j=0;j<ts.length;j++)if(ts[j]<=ms+60)k=j}}
+  if(k===WTK&&document.querySelector('.qwp')||k===-1&&WTK===-1)return;WTK=k;
+  document.querySelectorAll('.qwp').forEach(e=>e.classList.remove('qwp'));
+  if(k>=0&&VIEW==='read')document.querySelectorAll(`#v-read [data-i="${i}"][data-w="${k}"]`).forEach(e=>e.classList.add('qwp'))}
 const repN=v=>v==='inf'?Infinity:(+v||1);
 function buildQueue(from){let end;if(S.range==='page'){const lastPg=isDbl()&&P[from]%2===1?P[from]+1:P[from];end=PFIRST[Math.min(605,lastPg+1)]}else if(S.range==='surah'){end=START[SUR[from]]+C[SUR[from]]}else end=N;
   const q=[];for(let i=from;i<end;i++)q.push(i);return q}
@@ -576,7 +589,7 @@ function playQueue(q,pos){if(!q.length){toast(t('plEmpty'));return}PL.queue=q;PL
 function playFrom(i,withBism){playQueue(buildQueue(i),0);}
 function playCur(allowBism){const i=PL.queue[PL.pos];if(i==null){stopPlay();return}const [s,a]=sa(i);
   PL.inBism=!!(allowBism&&a===1&&s!==1&&s!==9);
-  AU.src=PL.inBism?ayURL(0):ayURL(i);AU.playbackRate=S.rate;
+  AU.src=PL.inBism?bismURL(i):ayURL(i);AU.playbackRate=S.rate;WTK=-2;
   const p=AU.play();if(p&&p.catch)p.catch(err=>{if(err&&err.name==='NotAllowedError'){PL.playing=false;renderPlayer();return}});
   PL.playing=true;setCur(i);renderPlayer();preloadNext();mediaMeta(i)}
 function preloadNext(){const n=PL.queue[PL.pos+1];if(n!=null)try{PRE.src=ayURL(n)}catch(e){}}
@@ -589,7 +602,8 @@ AU.onended=()=>{if(PL.inBism){PL.inBism=false;const i=PL.queue[PL.pos];AU.src=ay
   if(PL.pos>=PL.queue.length){PL.rgCnt++;if(PL.rgCnt<repN(S.repR)){PL.pos=0;playCur(true);return}stopPlay(true);return}
   const [s,a]=sa(PL.queue[PL.pos]);playCur(a===1)};
 AU.onerror=()=>{if(!AU.src)return;PL.err++;stopPlay();toast(t('audioErr'))};
-AU.ontimeupdate=()=>{const b=$('plbar');if(b&&AU.duration)b.style.width=(AU.currentTime/AU.duration*100)+'%'};
+AU.ontimeupdate=()=>{const b=$('plbar');if(b&&AU.duration)b.style.width=(AU.currentTime/AU.duration*100)+'%';wordSync()};
+setInterval(()=>{if(PL.playing)wordSync()},120);
 function togglePlay(){if(PL.playing){AU.pause();PL.playing=false;renderPlayer();return}
   if(PL.queue.length&&PL.cur>=0&&AU.src){AU.play().then(()=>{PL.playing=true;renderPlayer()}).catch(()=>toast(t('audioErr')));PL.playing=true;renderPlayer();return}
   const start=SEL>=0?SEL:(MSEL&&MSEL.size?[...MSEL].sort((a,b)=>a-b)[0]:PFIRST[PAGE]);
@@ -626,7 +640,7 @@ function renderPlayer(){const el=$('player');if(!el)return;if(!PL.playing&&!PL.o
   <div class="plprog"><i id="plbar"></i></div>
   <div class="plctl"><button class="ib" data-act="plPrev" aria-label="${t('prev')}">${ic('nextT')}</button><button class="ib big" data-act="plToggle" aria-label="${t('play')}">${ic(PL.playing?'pause':'play',26)}</button><button class="ib" data-act="plNext" aria-label="${t('next')}">${ic('prevT')}</button></div>
   <div class="plopts">
-  <label>${t('reciter')}<select id="plRec">${RECITERS.map(r=>`<option value="${r[0]}"${recOf(S.rec)[0]===r[0]?' selected':''}>${esc(recLbl(r))}</option>`).join('')}</select></label>
+  <label>${t('reciter')}<select id="plRec">${[...RECITERS.filter(r=>r[5]),...RECITERS.filter(r=>r[6]),...RECITERS.filter(r=>!r[5]&&!r[6])].map(r=>`<option value="${r[0]}"${recOf(S.rec)[0]===r[0]?' selected':''}>${esc(recLbl(r))}</option>`).join('')}</select></label>
   <label>${t('speed')}<select id="plRate">${[0.5,0.75,1,1.25,1.5,2].map(v=>`<option value="${v}"${+S.rate===v?' selected':''}>${v}x</option>`).join('')}</select></label>
   <label>${t('rangeT')}<select id="plRange">${[['page','rgPage'],['surah','rgSurah'],['all','rgAll']].map(o=>`<option value="${o[0]}"${S.range===o[0]?' selected':''}>${t(o[1])}</option>`).join('')}</select></label>
   <label>${t('repAyah')}<select id="plRepA">${reps.map(v=>`<option value="${v}"${String(S.repA)===v?' selected':''}>${repLab(v)}</option>`).join('')}</select></label>

@@ -553,3 +553,6 @@ body.bread .mbar,body.bread .player,body.bread #fback{display:none!important}
 .bklg button.on .bkcnt{background:rgba(255,255,255,.2);color:#fff}
 .bkvp img{object-fit:contain}
 @media (max-width:520px){.bklg{display:grid;grid-template-columns:repeat(3,1fr);width:100%}.bklg button{flex-direction:column;gap:3px;padding:7px 4px;font-size:13px;line-height:1.2;text-align:center}}
+/* kelime takibi (Diyanet hafızları): o an okunan kelime */
+.qw.qwp,.qwf.qwp{color:var(--danger)!important;background:color-mix(in srgb,var(--gold) 30%,transparent);border-radius:6px}
+[data-theme=dark] .qw.qwp,[data-theme=dark] .qwf.qwp{color:#FFB38A!important}

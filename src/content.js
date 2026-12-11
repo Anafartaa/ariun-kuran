@@ -192,7 +192,12 @@ const RECITERS=[
 ['ar.saoodshuraym',"Сууд аш-Шурайм","Suud eş-Şureym","Saud Al-Shuraim",64],
 ['ar.abdurrahmaansudais',"Абдуррахман ас-Судайс","Abdurrahman es-Sudeys","Abdurrahman As-Sudais",192],
 ['ar.mahermuaiqly',"Махир аль-Муайкли","Mâhir el-Muaykılî","Maher Al-Muaiqly",128],
-['ar.shaatree',"Абу Бакр аш-Шатри","Ebû Bekir eş-Şâtırî","Abu Bakr Al-Shatri",128]];
+['ar.shaatree',"Абу Бакр аш-Шатри","Ebû Bekir eş-Şâtırî","Abu Bakr Al-Shatri",128],
+/* Diyanet (kuran.diyanet.gov.tr) hafızları — kullanıcı Diyanet'ten izin aldığını bildirdi (11.12.2026). Ses: webdosya.diyanet.gov.tr/…/{sure}_{âyet}.mp3,
+   Besmele {sure}_0.mp3. Kelime zamanlaması data/wt/<slug>.json (Diyanet wordTrack XML'lerinden). r[6]=Diyanet klasör adı. */
+['dib.osmansahin',"Осман Шахин","Osman Şahin","Osman Şahin",0,0,'ar_osmanSahin'],
+['dib.mehmetcevik',"Мехмет Чевик","Mehmet Çevik","Mehmet Çevik",0,0,'ar_mehmetcevik'],
+['dib.cuheyni',"Абдулла аль-Жухайни","Abdullah el-Cüheynî","Abdullah Al-Juhany",0,0,'ar_cuheyni']];
 /* eski (everyayah) kayıtlı tercihler → yeni kimlik; listeden çıkarılanlar ilk hafıza düşer */
 const REC_OLD={'Alafasy_128kbps':'ar.alafasy','Abdul_Basit_Murattal_192kbps':'ar.abdulbasitmurattal','Minshawy_Murattal_128kbps':'ar.minshawi','Husary_128kbps':'ar.husary','Saood_ash-Shuraym_128kbps':'ar.saoodshuraym','Abdurrahmaan_As-Sudais_192kbps':'ar.abdurrahmaansudais','MaherAlMuaiqly128kbps':'ar.mahermuaiqly','Muhammad_Ayyoub_128kbps':'ar.muhammadayyoub','Hudhaify_128kbps':'ar.hudhaify','Abu_Bakr_Ash-Shaatree_128kbps':'ar.shaatree'};
 const KB={ar:["ض ص ث ق ف غ ع ه خ ح ج","ش س ي ب ل ا ت ن م ك ط","ئ ء ؤ ر ى ة و ز ظ د ذ","أ إ آ ٱ"],mn:["ф ц у ж э н г ш ү з к ъ","й ы б ө а х р о л д п","я ч ё с м и т ь в ю е щ"],tr:["e r t y u ı o p ğ ü","a s d f g h j k l ş i","z c v b n m ö ç â î û"]};
