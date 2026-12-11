@@ -30,6 +30,7 @@ for f in (R/'assets').glob('*'):
     if f.is_file(): shutil.copy(f, SITE/'icons'/f.name)
 shutil.copytree(R/'assets'/'books', SITE/'icons'/'books')  # kitap kapakları (Diyanet Dijital)
 shutil.copytree(R/'mushaf', SITE/'mushaf')
+shutil.copytree(R/'books', SITE/'books')  # kitap sayfaları (Diyanet Dijital PDF'lerinden, 900px WebP)
 ver = hashlib.sha1((app + content + css + tpl).encode() + open(SITE/'data'/'meals.json','rb').read()[:2000]).hexdigest()[:10]
 pwa = ('<link rel="manifest" href="manifest.webmanifest">\n<link rel="icon" href="icons/icon-192.png">\n'
        '<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">\n<meta name="apple-mobile-web-app-capable" content="yes">\n'

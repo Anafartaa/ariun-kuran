@@ -238,16 +238,16 @@ const EXTRA_MEALS=[
 INTRO.kk=I18X.kk.intro;INTRO.ky=I18X.ky.intro;LNAME.kk=I18X.kk.lname;LNAME.ky=I18X.ky.lname;
 
 /* Номын сан: Diyanet'in Moğolca yayınları (dijital.diyanet.gov.tr, «Yabancı Dil ve Lehçeler»; 11.12.2026 tarandı).
-   Kitap metni/PDF siteye konmaz: PDF Diyanet'in resmî sitesinden açılır (masaüstünde site içinde çerçevede, telefonda yeni sekmede).
+   Kullanıcı isteğiyle (11.12.2026) sayfalar sitede: books/<id>/NNN.webp (PDF'ten 900px). n=sayfa sayısı, ar=yükseklik/genişlik.
    Moğolca adlar kitap kapağından. Kapaklar: Diyanet Dijital'in kapak görselleri (assets/books/<id>.webp, 360px). */
 const DD='https://dijital.diyanet.gov.tr/';
 const BOOKS=[
-{id:6126,g:0,mn:"Ислам гэж юу вэ?",tr:"İslam Nedir",en:"What Is Islam?",by:"Проф. Др. Хурие Марты",tl:"Нурболат Изай",yr:2024,pg:152,isbn:"978-625-435-678-0",mb:.5,pdf:'6126_1.pdf',slug:'islam-nedir-mogolca',c:0},
-{id:6127,g:0,mn:"Би яагаад итгэдэг вэ?",tr:"Niçin İnanıyorum",en:"Why Do I Believe?",by:"Проф. Др. Хурие Марты",tl:"Жумагүль Кулайхан",yr:2024,pg:204,isbn:"978-625-435-842-5",mb:2.5,pdf:'6127_1.pdf',slug:'nicin-inaniyorum-mogolca',c:1},
-{id:4167,g:0,mn:"Куран Карим ба монгол утга агуулга",tr:"Kur'an-ı Kerim Moğolca Meali",en:"The Qur'an: Mongolian translation",yr:2020,isbn:"978-625-7137-06-5",mb:4.6,pdf:'4167_1.pdf',slug:'kuran-i-kerim-mogolca-meali',c:2,meal:1},
-{id:550,g:1,mn:"Би шашинаа сурч байна",tr:"Dinimi Öğreniyorum",en:"I Am Learning My Religion",pg:57,mb:21,pdf:'dinimi_ogreniyorum_mogolca.pdf',slug:'dinimi-ogreniyorum-mogolca',c:3},
+{id:6126,n:152,ar:1.6544,g:0,mn:"Ислам гэж юу вэ?",tr:"İslam Nedir",en:"What Is Islam?",by:"Проф. Др. Хурие Марты",tl:"Нурболат Изай",yr:2024,pg:152,isbn:"978-625-435-678-0",mb:.5,pdf:'6126_1.pdf',slug:'islam-nedir-mogolca',c:0},
+{id:6127,n:204,ar:1.6544,g:0,mn:"Би яагаад итгэдэг вэ?",tr:"Niçin İnanıyorum",en:"Why Do I Believe?",by:"Проф. Др. Хурие Марты",tl:"Жумагүль Кулайхан",yr:2024,pg:204,isbn:"978-625-435-842-5",mb:2.5,pdf:'6127_1.pdf',slug:'nicin-inaniyorum-mogolca',c:1},
+{id:4167,n:574,ar:1.5422,g:0,mn:"Куран Карим ба монгол утга агуулга",tr:"Kur'an-ı Kerim Moğolca Meali",en:"The Qur'an: Mongolian translation",yr:2020,isbn:"978-625-7137-06-5",mb:4.6,pdf:'4167_1.pdf',slug:'kuran-i-kerim-mogolca-meali',c:2,meal:1},
+{id:550,n:57,ar:1.3178,g:1,mn:"Би шашинаа сурч байна",tr:"Dinimi Öğreniyorum",en:"I Am Learning My Religion",pg:57,mb:21,pdf:'dinimi_ogreniyorum_mogolca.pdf',slug:'dinimi-ogreniyorum-mogolca',c:3},
 {id:551,g:1,mn:"Би залбирлуудаа сурч байна",tr:"Dualarımı Öğreniyorum",en:"I Am Learning My Prayers",mb:61,pdf:'dualarimi_ogreniyorum_mogolca.pdf',slug:'dualarimi-ogreniyorum-mogolca',c:4},
-{id:552,g:1,mn:"Би судраа сурч байна",tr:"Kitabımı Öğreniyorum",en:"I Am Learning My Book",pg:83,mb:27,pdf:'kitabimi_ogreniyorum_mogolca.pdf',slug:'kitabimi-ogreniyorum-mogolca',c:0},
+{id:552,n:83,ar:1.2956,g:1,mn:"Би судраа сурч байна",tr:"Kitabımı Öğreniyorum",en:"I Am Learning My Book",pg:83,mb:27,pdf:'kitabimi_ogreniyorum_mogolca.pdf',slug:'kitabimi-ogreniyorum-mogolca',c:0},
 {id:553,g:1,mn:"Би элчийнхээ талаар суралцаж байна",tr:"Peygamberimi Öğreniyorum",en:"I Am Learning About My Prophet",mb:163,pdf:'553_1.pdf',slug:'peygamberimi-ogreniyorum-mogolca',c:1}];
 const BK_T={
 books:{mn:"Номын сан",tr:"Kütüphane",en:"Library",kk:"Кітапхана",ky:"Китепкана"},
@@ -268,4 +268,7 @@ big:{mn:"Том файл — Wi-Fi-аар татахыг зөвлөж байна
 read:{mn:"Унших",tr:"Oku",en:"Read",kk:"Оқу",ky:"Окуу"},
 newtab:{mn:"Шинэ цонхонд нээх",tr:"Yeni sekmede aç",en:"Open in new tab",kk:"Жаңа бетте ашу",ky:"Жаңы өтмөктө ачуу"},
 load:{mn:"Ном Diyanet-ийн сайтаас ачаалж байна…",tr:"Kitap Diyanet'in sitesinden yükleniyor…",en:"Loading the book from Diyanet's site…",kk:"Кітап Diyanet сайтынан жүктелуде…",ky:"Китеп Diyanet сайтынан жүктөлүүдө…"},
+cont:{mn:"Үргэлжлүүлэх",tr:"Devam et",en:"Continue",kk:"Жалғастыру",ky:"Улантуу"},
+dbl:{mn:"Хоёр хуудас",tr:"Çift sayfa",en:"Two pages",kk:"Екі бет",ky:"Эки бет"},
+zoom:{mn:"Томруулах",tr:"Büyüt",en:"Zoom",kk:"Үлкейту",ky:"Чоңойтуу"},
 all:{mn:"Бүх ном",tr:"Tüm kitaplar",en:"All books",kk:"Барлық кітаптар",ky:"Бардык китептер"}};

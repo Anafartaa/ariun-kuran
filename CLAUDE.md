@@ -92,11 +92,14 @@ Birebir kopya değil, daha iyisi isteniyor. Diyanet logosu ve adı kullanılmıy
   7 kitap — İslam Nedir (6126), Niçin İnanıyorum (6127), Moğolca Meal (4167), çocuk dizisi Dinimi/Dualarımı/Kitabımı/Peygamberimi Öğreniyorum (550–553).
 - Veri `content.js` → `BOOKS`, metinler `BK_T` (5 dil). Moğolca adlar Diyanet kapak görsellerinden.
 - Kapaklar: Diyanet Dijital'in kapak görselleri → `assets/books/<id>.webp` (360px); build `site/icons/books/`e kopyalar, önizlemede `INL.covers` (base64).
-- Ana sayfanın altında kapaklı raf (`homeShelf`); kapağa tıklayınca kitap kartı (`bookModal`, `.modal.bkmod`).
-  «Унших»: masaüstünde (`bkInline`: pointer:fine ve ≥900px) site içinde tam ekran okuyucu (`bookReader`, `.modal.bkfull`, Diyanet PDF'i iframe'de);
-  telefon/tablette Diyanet PDF'i yeni sekmede (telefonun PDF görüntüleyicisi). `modal(html,cls)` artık ikinci parametre alır.
-- **Kitap metni/PDF siteye konmaz**: Diyanet PDF'lerinde CORS yok → PDF.js ile site içi sayfa çevirme ancak sayfalar bizde barındırılırsa olur
-  (Diyanet izni gerekir). Diyanet'te ayrıca Kazakça (5) ve Kırgızca (10) kitap var; eklenmedi.
+- Ana sayfanın altında kapaklı raf (`homeShelf`); kapağa tıklayınca kitap doğrudan site içi okuyucuda açılır.
+- **Sayfalar sitede (kullanıcı isteği, 11.12.2026: «direk ekle koy»)**: `books/<id>/NNN.webp` — Diyanet PDF'lerinden PyMuPDF ile 900px, WebP q62
+  (betik scratchpad'de; depoda değil). `BOOKS[].n` sayfa sayısı, `.ar` yükseklik/genişlik. build `books/`ı `site/books/`a kopyalar.
+- Okuyucu: ekran `bread`, adres `#b-<id>-<sayfa>` (sayfa çevirme geçmişe eklenmez). Ok tuşları/Boşluk, kenar okları, kaydırma çubuğu,
+  telefonda parmakla kaydırma (yakınlaştırılmışken çevirmez). Geniş yatay ekranda çift sayfa (1 tek, sonra 2–3, 4–5…; ⧉ ile kapatılır, LS `bkdbl`).
+  Büyüt: sayfa genişliğine göre dikey kaydırma (telefonda %180). Kaldığı sayfa LS `bkpos` («Үргэлжлүүлэх · N»). PDF/Diyanet bağlantıları da durur.
+  Service worker sayfaları `ak-books` önbelleğinde tutar (sürüm değişince silinmez; okunan sayfalar çevrimdışı açılır). Önizlemede (INL) sayfa yok → Diyanet PDF'i.
+- Diyanet'te ayrıca Kazakça (5) ve Kırgızca (10) kitap var; eklenmedi.
 
 ## Ses ve izinler (10.11.2026)
 - Kural: yalnızca kullanım izni açıkça yazılı kayıtlar. Dayanak: alquran.cloud şartları §IV (son güncelleme 14.06.2026):

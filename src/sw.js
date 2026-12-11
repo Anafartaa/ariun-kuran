@@ -5,7 +5,7 @@ self.addEventListener('install', e => {
   e.waitUntil(caches.open(VER).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VER && k !== 'ak-fonts').map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VER && k !== 'ak-fonts' && k !== 'ak-books').map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
   const req = e.request; if (req.method !== 'GET') return;
@@ -16,6 +16,10 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (url.origin !== location.origin) return;
+  if (url.pathname.includes('/books/')) { // kitap sayfaları değişmez: okunan sayfa sürüm değişince yeniden inmesin, çevrimdışı açılsın
+    e.respondWith(caches.open('ak-books').then(c => c.match(req).then(hit => hit || fetch(req).then(r => { if (r.ok) c.put(req, r.clone()); return r; }))));
+    return;
+  }
   // aynı köken: önbellekten hemen ver, arkada güncelle
   e.respondWith(caches.open(VER).then(c => c.match(req, { ignoreSearch: req.mode === 'navigate' }).then(hit => {
     if (hit && url.pathname.includes('/mushaf/')) return hit; // mushaf sayfaları/fontları değişmez
