@@ -100,7 +100,7 @@ Birebir kopya değil, daha iyisi isteniyor. Diyanet logosu ve adı kullanılmıy
   Büyüt: sayfa genişliğine göre dikey kaydırma (telefonda %180). Kaldığı sayfa LS `bkpos` («Үргэлжлүүлэх · N»). Kartta Унших + PDF (Diyanet sayfası düğmesi kullanıcı isteğiyle kaldırıldı).
   Service worker sayfaları `ak-books` önbelleğinde tutar (sürüm değişince silinmez; okunan sayfalar çevrimdışı açılır). Önizlemede (INL) sayfa yok → Diyanet PDF'i.
 - **Kazakça (5) ve Kırgızca (10) kitaplar da eklendi** (kullanıcı isteği): `BOOKS[].lg` ('mn' varsayılan, 'kk', 'ky'), yerel ad `nm` (kapaktan).
-  Kütüphane dil bölümlerine ayrılır (`bkLangs`: arayüz dili kk/ky ise o dil önce, yoksa Moğolca); ana sayfa rafı o dilin ilk 7 kitabı.
+  Kütüphane dile göre ayrılır (kullanıcı isteği): üstte dil sekmeleri, aynı anda tek dilin kitapları (`bkCur`; seçim LS `bklg`, yoksa arayüz dili kk/ky, yoksa Moğolca); ana sayfa rafı seçili dilin ilk 7 kitabı.
   Yıl/ISBN yalnız kitapta açıkça okunanlar (538'in Diyanet'teki ISBN'i eksik → yok). Toplam 22 kitap, ~4000 sayfa; site ~475 MB (Pages sınırı 1 GB).
 
 ## Ses ve izinler (10.11.2026)
