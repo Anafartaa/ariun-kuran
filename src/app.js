@@ -477,8 +477,10 @@ function kunyeHTML(){const one=(title,lines)=>`<h3>${esc(title)}</h3><div class=
   return one(L(KUNYE.title),KUNYE.lines)+EXTRA_MEALS.map(x=>one(x.name,x.kunye)).join('')}
 /* Номын сан: Diyanet'in Moğolca yayınları; PDF ve sayfa Diyanet'in resmî sitesinde açılır (kitap metni siteye konmaz). */
 const bkT=k=>L(BK_T[k]);
-const bkTitle=b=>b.mn||b.tr;
-const bkSub=b=>{const o=S.lang==='mn'?'':S.lang==='tr'?b.tr:S.lang==='en'?b.en:b.tr;return o&&o!==bkTitle(b)?o:''};
+const bkTitle=b=>b.nm||b.mn||b.tr;
+const bkLang=b=>b.lg||'mn';
+const bkLangs=()=>{const f=S.lang==='kk'||S.lang==='ky'?S.lang:'mn';return [f].concat(['mn','kk','ky'].filter(x=>x!==f))};
+const bkSub=b=>{const o=S.lang==='mn'&&bkLang(b)==='mn'?'':S.lang==='mn'?b.en:S.lang==='tr'?b.tr:S.lang==='en'?b.en:b.tr;return o&&o!==bkTitle(b)?o:''};
 const bkImg=b=>INL&&INL.covers?INL.covers[b.id]:'icons/books/'+b.id+'.webp';
 const bkPdf=b=>`${DD}File/Download?path=${encodeURIComponent(b.pdf)}&id=${b.id}`;
 const bkPage=b=>`${DD}Kitaplik/yabanci-dil-ve-lehceler/${b.slug}?id=${b.id}`;
@@ -525,10 +527,12 @@ function renderBread(){const b=bkBook();if(!b||!bkHas(b)){show('books');return}
   $('bkrg').oninput=e=>{$('bkrl').textContent=e.target.value+' / '+b.n};$('bkrg').onchange=e=>{BKR.p=+e.target.value;renderBread()};
   for(let k=1;k<=3;k++){const q=sp[sp.length-1]+k;if(q<=b.n){const im=new Image();im.src=bkSrc(b,q)}}if(sp[0]>1){const im=new Image();im.src=bkSrc(b,sp[0]-1)}
   setHash()}
-const homeShelf=()=>`<div class="bkh"><h3>${t('books')}</h3><button class="lnk" data-go="books">${bkT('all')} ${ic('cr',14)}</button></div><div class="bkrow">${BOOKS.map(b=>`<div class="bkr">${bkCover(b,'sm')}<span>${esc(bkTitle(b))}</span></div>`).join('')}</div>`;
+const homeShelf=()=>`<div class="bkh"><h3>${t('books')}</h3><button class="lnk" data-go="books">${bkT('all')} ${ic('cr',14)}</button></div><div class="bkrow">${BOOKS.filter(b=>bkLang(b)===bkLangs()[0]).slice(0,7).map(b=>`<div class="bkr">${bkCover(b,'sm')}<span>${esc(bkTitle(b))}</span></div>`).join('')}</div>`;
 function renderBooks(){
   $('v-books').innerHTML=`<h2>${t('books')}</h2><p class="mt bkin">${esc(bkT('intro'))}</p>
-  ${[0,1].map(g=>`<h3>${bkT('g'+g)}</h3><div class="bkl">${BOOKS.filter(b=>b.g===g).map(bookHTML).join('')}</div>`).join('')}`}
+  <div class="seg bklg">${bkLangs().map(l=>`<a href="#bk-${l}">${bkT('lg_'+l)}</a>`).join('')}</div>
+  ${bkLangs().map(l=>`<h2 class="bklh" id="bk-${l}">${bkT('lg_'+l)}</h2>`+[0,1].map(g=>{const bs=BOOKS.filter(b=>bkLang(b)===l&&b.g===g);return bs.length?`<h3>${bkT('g'+g)}</h3><div class="bkl">${bs.map(bookHTML).join('')}</div>`:''}).join('')).join('')}`
+  $('v-books').querySelectorAll('.bklg a').forEach(a=>a.onclick=e=>{e.preventDefault();const t=$(a.getAttribute('href').slice(1));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})})}
 function renderIntro(){const tx=INTRO[S.lang]||INTRO.mn;
   $('v-intro').innerHTML=`<h2>${t('intro')}</h2><div class="card"><div class="ar" style="text-align:center;text-align-last:center;font-size:34px;color:var(--pri)">${BISM}</div>${tx.map(p=>`<h4 class="ih">${esc(p[0])}</h4><p class="mt">${esc(p[1])}</p>`).join('')}</div>
   ${kunyeHTML()}

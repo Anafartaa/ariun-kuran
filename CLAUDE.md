@@ -89,7 +89,7 @@ Birebir kopya değil, daha iyisi isteniyor. Diyanet logosu ve adı kullanılmıy
 
 ## v11: Номын сан / Kütüphane (11.12.2026)
 - Diyanet Dijital'in Moğolca yayınları (dijital.diyanet.gov.tr → Kitaplık → «Yabancı Dil ve Lehçeler»; `/Kitaplik/mogolca` sayfası sunucuda hata veriyor):
-  7 kitap — İslam Nedir (6126), Niçin İnanıyorum (6127), Moğolca Meal (4167), çocuk dizisi Dinimi/Dualarımı/Kitabımı/Peygamberimi Öğreniyorum (550–553).
+  Moğolca 7 kitap — İslam Nedir (6126), Niçin İnanıyorum (6127), Moğolca Meal (4167), çocuk dizisi Dinimi/Dualarımı/Kitabımı/Peygamberimi Öğreniyorum (550–553).
 - Veri `content.js` → `BOOKS`, metinler `BK_T` (5 dil). Moğolca adlar Diyanet kapak görsellerinden.
 - Kapaklar: Diyanet Dijital'in kapak görselleri → `assets/books/<id>.webp` (360px); build `site/icons/books/`e kopyalar, önizlemede `INL.covers` (base64).
 - Ana sayfanın altında kapaklı raf (`homeShelf`); kapağa tıklayınca kitap doğrudan site içi okuyucuda açılır.
@@ -99,7 +99,9 @@ Birebir kopya değil, daha iyisi isteniyor. Diyanet logosu ve adı kullanılmıy
   telefonda parmakla kaydırma (yakınlaştırılmışken çevirmez). Geniş yatay ekranda çift sayfa (1 tek, sonra 2–3, 4–5…; ⧉ ile kapatılır, LS `bkdbl`).
   Büyüt: sayfa genişliğine göre dikey kaydırma (telefonda %180). Kaldığı sayfa LS `bkpos` («Үргэлжлүүлэх · N»). PDF/Diyanet bağlantıları da durur.
   Service worker sayfaları `ak-books` önbelleğinde tutar (sürüm değişince silinmez; okunan sayfalar çevrimdışı açılır). Önizlemede (INL) sayfa yok → Diyanet PDF'i.
-- Diyanet'te ayrıca Kazakça (5) ve Kırgızca (10) kitap var; eklenmedi.
+- **Kazakça (5) ve Kırgızca (10) kitaplar da eklendi** (kullanıcı isteği): `BOOKS[].lg` ('mn' varsayılan, 'kk', 'ky'), yerel ad `nm` (kapaktan).
+  Kütüphane dil bölümlerine ayrılır (`bkLangs`: arayüz dili kk/ky ise o dil önce, yoksa Moğolca); ana sayfa rafı o dilin ilk 7 kitabı.
+  Yıl/ISBN yalnız kitapta açıkça okunanlar (538'in Diyanet'teki ISBN'i eksik → yok). Toplam 22 kitap, ~4000 sayfa; site ~475 MB (Pages sınırı 1 GB).
 
 ## Ses ve izinler (10.11.2026)
 - Kural: yalnızca kullanım izni açıkça yazılı kayıtlar. Dayanak: alquran.cloud şartları §IV (son güncelleme 14.06.2026):

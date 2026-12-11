@@ -547,3 +547,9 @@ body.bread .mbar,body.bread .player,body.bread #fback{display:none!important}
 @media (max-width:900px){.bkl{grid-template-columns:1fr}.bkrow{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.bkr{flex:0 0 118px;scroll-snap-align:start}}
 @media (max-width:520px){.bk{gap:14px;padding:14px}.bkc:not(.sm){width:100px}.bkn{font-size:19px}.bkd{flex-direction:column;align-items:center;text-align:center}.bkd .bkb{justify-content:center}.bkdi{width:170px}}
 @media (max-width:700px){.bkv.zoom .bkvp{width:180%}.bkv.zoom .bkvp img{max-width:none}}
+.bklg{margin:4px 0 6px;flex-wrap:wrap}
+.bklg a{padding:7px 14px;font-size:14px;border-radius:8px;color:var(--ink2);text-decoration:none}
+.bklg a:hover{background:var(--paper2);color:var(--ink)}
+.bklh{font-size:28px;margin:34px 0 0;padding-top:14px;border-top:1px solid var(--line2);scroll-margin-top:80px}
+.bklh:first-of-type{margin-top:18px}
+.bkvp img{object-fit:contain}
