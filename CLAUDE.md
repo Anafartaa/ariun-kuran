@@ -97,7 +97,7 @@ Birebir kopya değil, daha iyisi isteniyor. Diyanet logosu ve adı kullanılmıy
   (betik scratchpad'de; depoda değil). `BOOKS[].n` sayfa sayısı, `.ar` yükseklik/genişlik. build `books/`ı `site/books/`a kopyalar.
 - Okuyucu: ekran `bread`, adres `#b-<id>-<sayfa>` (sayfa çevirme geçmişe eklenmez). Ok tuşları/Boşluk, kenar okları, kaydırma çubuğu,
   telefonda parmakla kaydırma (yakınlaştırılmışken çevirmez). Geniş yatay ekranda çift sayfa (1 tek, sonra 2–3, 4–5…; ⧉ ile kapatılır, LS `bkdbl`).
-  Büyüt: sayfa genişliğine göre dikey kaydırma (telefonda %180). Kaldığı sayfa LS `bkpos` («Үргэлжлүүлэх · N»). PDF/Diyanet bağlantıları da durur.
+  Büyüt: sayfa genişliğine göre dikey kaydırma (telefonda %180). Kaldığı sayfa LS `bkpos` («Үргэлжлүүлэх · N»). Kartta Унших + PDF (Diyanet sayfası düğmesi kullanıcı isteğiyle kaldırıldı).
   Service worker sayfaları `ak-books` önbelleğinde tutar (sürüm değişince silinmez; okunan sayfalar çevrimdışı açılır). Önizlemede (INL) sayfa yok → Diyanet PDF'i.
 - **Kazakça (5) ve Kırgızca (10) kitaplar da eklendi** (kullanıcı isteği): `BOOKS[].lg` ('mn' varsayılan, 'kk', 'ky'), yerel ad `nm` (kapaktan).
   Kütüphane dil bölümlerine ayrılır (`bkLangs`: arayüz dili kk/ky ise o dil önce, yoksa Moğolca); ana sayfa rafı o dilin ilk 7 kitabı.
