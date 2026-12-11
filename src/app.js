@@ -347,7 +347,7 @@ function renderHome(){
   <div class="card votd" data-i="${vi}" style="cursor:pointer"><b>${t('votd')}</b> <span class="muted" style="font-size:13px">· ${esc(sn(vs))} ${vs}:${va}</span><div class="ar">${D.t[vi]}</div>${vt?`<div class="mt">${esc(vt)}</div>`:''}</div></div>
   ${installCard()}
   <h3>${t('quick')}</h3><div class="grid">${quick}</div>
-  <div class="bkh"><h3>${t('books')}</h3><button class="lnk" data-go="books">${bkT('all')} ${ic('cr',14)}</button></div><div class="bkrow">${BOOKS.map(b=>`<div class="bkr">${bkCover(b,1)}<span>${esc(bkTitle(b))}</span></div>`).join('')}</div>`;
+  ${homeShelf()}`;
   $('hs').onsubmit=e=>{e.preventDefault();SQ=$('hsq').value;show('search')};
 }
 const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
@@ -476,17 +476,27 @@ function kunyeHTML(){const one=(title,lines)=>`<h3>${esc(title)}</h3><div class=
 /* Номын сан: Diyanet'in Moğolca yayınları; PDF ve sayfa Diyanet'in resmî sitesinde açılır (kitap metni siteye konmaz). */
 const bkT=k=>L(BK_T[k]);
 const bkTitle=b=>b.mn||b.tr;
-const bkSub=b=>{const o=S.lang==='mn'?(b.mn?'':b.sub):S.lang==='tr'?b.tr:S.lang==='en'?b.en:b.tr;return o&&o!==bkTitle(b)?o:''};
-const bkCover=(b,sm)=>`<a class="bkc c${b.c}${sm?' sm':''}" href="${DD}File/Download?path=${encodeURIComponent(b.pdf)}&id=${b.id}" target="_blank" rel="noopener" aria-label="${esc(bkTitle(b))} — ${bkT('pdf')}"><span class="bkf"><span class="bkt">${esc(bkTitle(b))}</span>${!b.mn&&b.sub?`<span class="bks">${esc(b.sub)}</span>`:''}<span class="bko">${ic('book',sm?14:18)}</span></span></a>`;
-function bookHTML(b){const meta=[b.yr,b.pg?b.pg+' '+bkT('pg'):'','PDF · '+(b.mb<1?Math.round(b.mb*1000)+' KB':(b.mb>=10?Math.round(b.mb):b.mb)+' MB')].filter(Boolean).join(' · ');
-  const sub=bkSub(b);
-  return `<div class="bk">${bkCover(b)}<div class="bki"><b class="bkn">${esc(bkTitle(b))}</b>${sub?`<div class="muted bkst">${esc(sub)}</div>`:''}
+const bkSub=b=>{const o=S.lang==='mn'?'':S.lang==='tr'?b.tr:S.lang==='en'?b.en:b.tr;return o&&o!==bkTitle(b)?o:''};
+const bkImg=b=>INL&&INL.covers?INL.covers[b.id]:'icons/books/'+b.id+'.webp';
+const bkPdf=b=>`${DD}File/Download?path=${encodeURIComponent(b.pdf)}&id=${b.id}`;
+const bkPage=b=>`${DD}Kitaplik/yabanci-dil-ve-lehceler/${b.slug}?id=${b.id}`;
+const bkMeta=b=>[b.yr,b.pg?b.pg+' '+bkT('pg'):'','PDF · '+(b.mb<1?Math.round(b.mb*1000)+' KB':(b.mb>=10?Math.round(b.mb):b.mb)+' MB')].filter(Boolean).join(' · ');
+/* masaüstünde (fare + geniş ekran) PDF site içinde açılır; telefon/tablette tarayıcının kendi PDF görüntüleyicisi daha iyi → yeni sekme */
+const bkInline=()=>matchMedia('(pointer:fine)').matches&&innerWidth>=900;
+const bkCover=(b,cls)=>`<button class="bkc${cls?' '+cls:''}" data-act="book" data-id="${b.id}" aria-label="${esc(bkTitle(b))}"><img src="${bkImg(b)}" alt="" loading="lazy" width="360" height="532"></button>`;
+const bkRead=(b,cls)=>bkInline()?`<button class="btn${cls||''}" data-act="bkread" data-id="${b.id}">${ic('book',16)} ${bkT('read')}</button>`:`<a class="btn${cls||''}" href="${bkPdf(b)}" target="_blank" rel="noopener">${ic('book',16)} ${bkT('read')}</a>`;
+function bookInfo(b){const sub=bkSub(b);
+  return `<b class="bkn">${esc(bkTitle(b))}</b>${sub?`<div class="muted bkst">${esc(sub)}</div>`:''}
   ${b.meal?`<div class="bktag">${ic('check',14)} ${bkT('meal')}</div>`:''}
-  <div class="bkm muted">${esc(meta)}</div>
+  <div class="bkm muted">${esc(bkMeta(b))}</div>
   ${b.by?`<div class="bkm"><span class="muted">${bkT('by')}:</span> ${esc(b.by)}</div>`:''}${b.tl?`<div class="bkm"><span class="muted">${bkT('tl')}:</span> ${esc(b.tl)}</div>`:''}
   ${b.isbn?`<div class="bkm muted">ISBN ${b.isbn}</div>`:''}
   ${b.mb>=50?`<div class="bkm bkw">${esc(bkT('big'))}</div>`:''}
-  <div class="bkb"><a class="btn" href="${DD}File/Download?path=${encodeURIComponent(b.pdf)}&id=${b.id}" target="_blank" rel="noopener">${ic('book',16)} ${bkT('pdf')}</a><a class="btn s" href="${DD}Kitaplik/yabanci-dil-ve-lehceler/${b.slug}?id=${b.id}" target="_blank" rel="noopener">${ic('ext',16)} ${bkT('page')}</a></div></div></div>`}
+  <div class="bkb">${bkRead(b)}<a class="btn s" href="${bkPage(b)}" target="_blank" rel="noopener">${ic('ext',16)} ${bkT('page')}</a></div>`}
+function bookHTML(b){return `<div class="bk">${bkCover(b)}<div class="bki">${bookInfo(b)}</div></div>`}
+function bookModal(b){modal(`<div class="hd"><span></span><button class="ib" data-act="close" aria-label="${t('close')}">${ic('x')}</button></div><div class="bkd"><img class="bkdi" src="${bkImg(b)}" alt="" width="360" height="532"><div class="bki">${bookInfo(b)}</div></div>`,'bkmod')}
+function bookReader(b){modal(`<div class="bkrh"><b>${esc(bkTitle(b))}</b><a class="btn s" href="${bkPdf(b)}" target="_blank" rel="noopener">${ic('ext',16)} <span>${bkT('newtab')}</span></a><button class="ib" data-act="close" aria-label="${t('close')}">${ic('x')}</button></div><div class="bkrf"><div class="bkrl muted">${esc(bkT('load'))}</div><iframe src="${bkPdf(b)}#view=FitH" title="${esc(bkTitle(b))}"></iframe></div>`,'bkfull')}
+const homeShelf=()=>`<div class="bkh"><h3>${t('books')}</h3><button class="lnk" data-go="books">${bkT('all')} ${ic('cr',14)}</button></div><div class="bkrow">${BOOKS.map(b=>`<div class="bkr">${bkCover(b,'sm')}<span>${esc(bkTitle(b))}</span></div>`).join('')}</div>`;
 function renderBooks(){
   $('v-books').innerHTML=`<h2>${t('books')}</h2><p class="mt bkin">${esc(bkT('intro'))}</p>
   ${[0,1].map(g=>`<h3>${bkT('g'+g)}</h3><div class="bkl">${BOOKS.filter(b=>b.g===g).map(bookHTML).join('')}</div>`).join('')}`}
@@ -639,7 +649,7 @@ function openSheet(i){
 `;
   openOv();$('sheet').classList.add('on');
 }
-function modal(html){$('modal').innerHTML=html;openOv();$('modal').classList.add('on')}
+function modal(html,cls){const m=$('modal');m.className='modal'+(cls?' '+cls:'');m.innerHTML=html;openOv();m.classList.add('on')}
 function moreMenu(){
   modal(`<div class="hd"><b>${t('app')}</b><button class="ib" data-act="close">${ic('x')}</button></div>
   <div class="seg langs" style="display:flex;margin-bottom:12px">${LANGS.map(l=>`<button data-lg="${l}" class="${S.lang===l?'on':''}" style="flex:1">${LANGN[l]}</button>`).join('')}</div>
@@ -771,6 +781,7 @@ document.addEventListener('click',e=>{
     else if(a==='bm'||a==='bmNow'){BM={p:PAGE,i:SEL>=0&&onPage(SEL)?SEL:PFIRST[PAGE]};LS.set('bm',BM);toast(t('bmSet'));closeAll();if(VIEW==='read')renderPage();else syncSel()}
     else if(a==='bma'){BM={p:P[i],i};LS.set('bm',BM);toast(t('bmSet'));closeAll();syncSel()}
     else if(a==='cont')goPage(LAST);else if(a==='bmgo'&&BM)goAyah(BM.i);
+    else if(a==='book'||a==='bkread'){const b=BOOKS.find(x=>x.id==+act.dataset.id);if(b){if(a==='book')bookModal(b);else{closeAll();bookReader(b)}}}
     else if(a==='mealview'){S.view=MEALS.length?'meal':'both';applySet();buildChrome();goPage(PAGE)}
     else if(a==='cpy'){SEL=i;copyModal()}
     else if(a==='copyM')copyModal();

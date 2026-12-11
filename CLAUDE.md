@@ -90,10 +90,13 @@ Birebir kopya değil, daha iyisi isteniyor. Diyanet logosu ve adı kullanılmıy
 ## v11: Номын сан / Kütüphane (11.12.2026)
 - Diyanet Dijital'in Moğolca yayınları (dijital.diyanet.gov.tr → Kitaplık → «Yabancı Dil ve Lehçeler»; `/Kitaplik/mogolca` sayfası sunucuda hata veriyor):
   7 kitap — İslam Nedir (6126), Niçin İnanıyorum (6127), Moğolca Meal (4167), çocuk dizisi Dinimi/Dualarımı/Kitabımı/Peygamberimi Öğreniyorum (550–553).
-- Veri `content.js` → `BOOKS`, metinler `BK_T` (5 dil). Ekran `renderBooks` (`#books`), ana sayfada kapak şeridi. Kapaklar sitenin kendi CSS çizimi.
-- **Kitap metni/PDF siteye konmaz**: «PDF унших» Diyanet'in `File/Download` adresini, ikinci düğme Diyanet sayfasını yeni sekmede açar.
-  Moğolca adlar PDF kapaklarından; 6127'nin kapağında Moğolca ad yok → Türkçe asıl ad + «Залуучуудын ном» (kitabın künyesindeki dizi adı).
-- Diyanet'te ayrıca Kazakça (5) ve Kırgızca (10) kitap var; eklenmedi (istenirse aynı yapıyla eklenir).
+- Veri `content.js` → `BOOKS`, metinler `BK_T` (5 dil). Moğolca adlar Diyanet kapak görsellerinden.
+- Kapaklar: Diyanet Dijital'in kapak görselleri → `assets/books/<id>.webp` (360px); build `site/icons/books/`e kopyalar, önizlemede `INL.covers` (base64).
+- Ana sayfanın altında kapaklı raf (`homeShelf`); kapağa tıklayınca kitap kartı (`bookModal`, `.modal.bkmod`).
+  «Унших»: masaüstünde (`bkInline`: pointer:fine ve ≥900px) site içinde tam ekran okuyucu (`bookReader`, `.modal.bkfull`, Diyanet PDF'i iframe'de);
+  telefon/tablette Diyanet PDF'i yeni sekmede (telefonun PDF görüntüleyicisi). `modal(html,cls)` artık ikinci parametre alır.
+- **Kitap metni/PDF siteye konmaz**: Diyanet PDF'lerinde CORS yok → PDF.js ile site içi sayfa çevirme ancak sayfalar bizde barındırılırsa olur
+  (Diyanet izni gerekir). Diyanet'te ayrıca Kazakça (5) ve Kırgızca (10) kitap var; eklenmedi.
 
 ## Ses ve izinler (10.11.2026)
 - Kural: yalnızca kullanım izni açıkça yazılı kayıtlar. Dayanak: alquran.cloud şartları §IV (son güncelleme 14.06.2026):
