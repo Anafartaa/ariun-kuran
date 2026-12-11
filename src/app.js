@@ -23,7 +23,7 @@ en:D.en||[]};
 NM.kk=I18X.kk.sn;NM.ky=I18X.ky.sn;
 const T={
 mn:{qcfL:"Хэвлэмэл Мадина мусхафын хуудас (15 мөр)",app:"Ариун Куран",home:"Нүүр",read:"Унших",search:"Хайлт",surahs:"Сурегийн жагсаалт",juzs:"Жузууд",saved:"Хадгалсан",notes:"Тэмдэглэл",help:"Тусламж",settings:"Тохиргоо",
-elifba:"Элифба",dict:"Кураны толь",topics:"Сэдвийн жагсаалт",intro:"Удиртгал",
+elifba:"Элифба",dict:"Кураны толь",topics:"Сэдвийн жагсаалт",intro:"Удиртгал",books:"Номын сан",
 page:"Хуудас",juz:"Жуз",ayah:"Айлдвар",surah:"Суре",ayahs:"айлдвар",quran:"Куран",both:"Хамт",meal:"Орчуулга",cmp:"Харьцуулах",
 bm:"Уншсан газраа тэмдэглэх",bmSet:"Тэмдэг тавигдлаа",cont:"Үргэлжлүүлэн унших",bmGo:"Тэмдэг рүү очих",hatim:"Хатм",hatimP:"хуудас уншсан",
 markRead:"Уншсан гэж тэмдэглэх",isRead:"Уншсан",copy:"Хуулах",copied:"Хуулагдлаа",copyT:"Хуулах сонголт",scopeSel:"Сонгосон айлдвар",scopePage:"Энэ хуудас",cAr:"Араб эх",cMeal:"Орчуулга",cBoth:"Хоёулаа",cTab:"Хүснэгт",
@@ -54,7 +54,7 @@ faqL:[["Тэмдэглэл маань хаана хадгалагдах вэ?","
 helpTx:["Айлдвар дээр дарж сонсох, хуулах, хадгалах, хуваалцах, тэмдэглэл бичих цэсийг нээнэ.","Компьютер дээр айлдвар дээр давхар дарвал тэндээс уншиж эхэлнэ.","Ctrl (⌘) дарж байгаад олон айлдвар, Shift дарж байгаад хүрээг сонгоно. Утсан дээр «Олон айлдвар сонгох»-ыг ашиглана.","Утсан дээр хуудсыг баруун тийш шудрахад дараагийн хуудас, зүүн тийш өмнөх хуудас нээгдэнэ.","Хуудас бүрийг «Уншсан» гэж тэмдэглэн хатмын явцаа хянана."],
 keys:[["← / →","Дараагийн / өмнөх хуудас"],["Space","Сонсох / зогсоох"],["/","Хайлт"],["Esc","Цонх хаах"]]},
 tr:{qcfL:"Basılı Medine mushafı sayfası (15 satır)",app:"Kur'ân-ı Kerîm",home:"Anasayfa",read:"Oku",search:"Arama",surahs:"Sureler",juzs:"Cüzler",saved:"Kaydedilenler",notes:"Notlar",help:"Yardım",settings:"Ayarlar",
-elifba:"Elifba",dict:"Kur'an Sözlüğü",topics:"Fihrist",intro:"Mukaddime",
+elifba:"Elifba",dict:"Kur'an Sözlüğü",topics:"Fihrist",intro:"Mukaddime",books:"Kütüphane",
 page:"Sayfa",juz:"Cüz",ayah:"Ayet",surah:"Sure",ayahs:"ayet",quran:"Kur'an",both:"Birlikte",meal:"Meal",cmp:"Karşılaştır",
 bm:"Ayraç koy (kaldığın yeri işaretle)",bmSet:"Ayraç konuldu",cont:"Okumaya devam et",bmGo:"Ayraca git",hatim:"Hatim",hatimP:"sayfa okundu",
 markRead:"Okundu olarak işaretle",isRead:"Okundu",copy:"Kopyala",copied:"Kopyalandı",copyT:"Kopyalama seçenekleri",scopeSel:"Seçili ayet",scopePage:"Bu sayfa",cAr:"Arapça",cMeal:"Meal",cBoth:"İkisi",cTab:"Tablo",
@@ -85,7 +85,7 @@ faqL:[["Notlarım nerede saklanıyor?","Yalnızca bu cihazın tarayıcısında. 
 helpTx:["Bir ayete dokunarak dinleme, kopyalama, kaydetme, paylaşma ve not menüsünü açın.","Bilgisayarda bir ayete çift tıklayınca okuma oradan başlar.","Ctrl (⌘) ile birden çok ayet, Shift ile aralık seçin. Telefonda «Birden çok ayet seç»i kullanın.","Telefonda sağa kaydırınca sonraki, sola kaydırınca önceki sayfa açılır.","Her sayfayı «Okundu» işaretleyerek hatim ilerlemenizi takip edin."],
 keys:[["← / →","Sonraki / önceki sayfa"],["Boşluk","Dinle / durdur"],["/","Arama"],["Esc","Pencereyi kapat"]]},
 en:{qcfL:"Printed Madinah mushaf page (15 lines)",app:"The Holy Qur'an",home:"Home",read:"Read",search:"Search",surahs:"Surahs",juzs:"Juz",saved:"Saved",notes:"Notes",help:"Help",settings:"Settings",
-elifba:"Alphabet",dict:"Qur'an dictionary",topics:"Topic index",intro:"Introduction",
+elifba:"Alphabet",dict:"Qur'an dictionary",topics:"Topic index",intro:"Introduction",books:"Library",
 page:"Page",juz:"Juz",ayah:"Verse",surah:"Surah",ayahs:"verses",quran:"Qur'an",both:"Both",meal:"Translation",cmp:"Compare",
 bm:"Bookmark this place",bmSet:"Bookmark set",cont:"Continue reading",bmGo:"Go to bookmark",hatim:"Khatm",hatimP:"pages read",
 markRead:"Mark as read",isRead:"Read",copy:"Copy",copied:"Copied",copyT:"Copy options",scopeSel:"Selected verse",scopePage:"This page",cAr:"Arabic",cMeal:"Translation",cBoth:"Both",cTab:"Table",
@@ -156,7 +156,7 @@ async function idbSet(k,v){try{const db=await idb();await new Promise(r=>{const 
 
 /* ---------- icons ---------- */
 const IC={cdn:'<path d="M6 9l6 6 6-6"/>',cup:'<path d="M6 15l6-6 6 6"/>',cc:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 11h10M7 15h6"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',book:'<path d="M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5c-3-.5-6 0-8 1.5z"/><path d="M12 6v14.5"/>',list:'<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',bm:'<path d="M6 3h12v18l-6-4-6 4z"/>',star:'<path d="M12 3l2.8 6 6.2.6-4.8 4.2 1.4 6.2L12 16.8 6.4 20l1.4-6.2L3 9.6 9.2 9z"/>',note:'<path d="M5 3h10l4 4v14H5z"/><path d="M14 3v5h5M8 13h8M8 17h5"/>',copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h8"/>',set:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',fs:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',cl:'<path d="M15 5l-7 7 7 7"/>',cr:'<path d="M9 5l7 7-7 7"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 0c0 2-2.5 2-2.5 4M12 17h.01"/>',check:'<path d="M5 12l5 5 9-10"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',up:'<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>',
-abc:'<text x="12" y="17.4" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor" stroke="none" style="font-family:Amiri,\'Amiri Quran\',serif">ا ب</text>',dict:'<path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h11"/><path d="M9 8h6"/>',tag:'<rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>',kb:'<rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',sel:'<rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M15 17.5l2 2 3.5-4"/>',sv:'<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>',
+ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>',lib:'<path d="M4 4h4v16H4zM10 4h4v16h-4zM15 5.2l3.6-1 3.3 15.3-3.6 1z"/>',abc:'<text x="12" y="17.4" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor" stroke="none" style="font-family:Amiri,\'Amiri Quran\',serif">ا ب</text>',dict:'<path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h11"/><path d="M9 8h6"/>',tag:'<rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>',kb:'<rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',sel:'<rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M15 17.5l2 2 3.5-4"/>',sv:'<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>',
 play:'<path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/>',pause:'<path d="M7 4.5h3.5v15H7zM13.5 4.5H17v15h-3.5z" fill="currentColor"/>',prevT:'<path d="M18 5v14l-9-7zM6 5v14"/>',nextT:'<path d="M6 5v14l9-7zM18 5v14"/>',dots:'<circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/>',share:'<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',head:'<path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>',rep:'<path d="M4 11V9a3 3 0 013-3h12M16 3l3 3-3 3M20 13v2a3 3 0 01-3 3H5M8 21l-3-3 3-3"/>',dl:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'};
 const ic=(n,s)=>`<svg class="i" viewBox="0 0 24 24"${s?` style="width:${s}px;height:${s}px"`:''}>${IC[n]}</svg>`;
 const $=id=>document.getElementById(id);
@@ -174,7 +174,7 @@ function applySet(){
 }
 
 /* ---------- chrome ---------- */
-const NAVS=[['home','home'],['read','book'],['search','search'],['surahs','list'],['juz','layers'],null,['elifba','abc'],['topics','tag'],['intro','info'],null,['saved','star'],['notes','note'],['help','help']];
+const NAVS=[['home','home'],['read','book'],['search','search'],['surahs','list'],['juz','layers'],null,['elifba','abc'],['topics','tag'],['intro','info'],['books','lib'],null,['saved','star'],['notes','note'],['help','help']];
 const LANGL={mn:'MN',tr:'TR',en:'EN',kk:'KK',ky:'KY'};
 const LANGS=['mn','tr','en','kk','ky'],LANGN={mn:'Монгол',tr:'Türkçe',en:'English',kk:'Қазақша',ky:'Кыргызча'};
 function buildChrome(){
@@ -214,7 +214,7 @@ function syncSel(){
 function updHatim(){let n=0;for(let p=1;p<=604;p++)if(isRead(p))n++;const pc=Math.round(n/604*1000)/10;$('hpct').textContent=pc+'%';$('hbar').style.width=pc+'%'}
 
 /* ---------- views ---------- */
-const VIEWS=['home','read','surahs','juz','search','saved','notes','help','elifba','topics','intro'];
+const VIEWS=['home','read','surahs','juz','search','saved','notes','help','elifba','topics','intro','books'];
 function show(v){
   VIEW=v;document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
   const rd=v==='read';
@@ -222,7 +222,7 @@ function show(v){
   document.body.classList.toggle('reading',rd);
   if(!rd)endMulti();
   closeAll();markNav();closeSide();$('top').classList.remove('hid');
-  ({home:renderHome,read:renderPage,surahs:renderSurahs,juz:renderJuz,search:renderSearch,saved:renderSaved,notes:renderNotes,help:renderHelp,elifba:renderElifba,topics:renderTopics,intro:renderIntro})[v]();
+  ({home:renderHome,read:renderPage,surahs:renderSurahs,juz:renderJuz,search:renderSearch,saved:renderSaved,notes:renderNotes,help:renderHelp,elifba:renderElifba,topics:renderTopics,intro:renderIntro,books:renderBooks})[v]();
   setHash();scrollTo(0,0);
 }
 /* tarayıcı geçmişi: telefonda soldan kaydırma / geri tuşu önceki ekrana döner.
@@ -346,7 +346,8 @@ function renderHome(){
   <div class="two"><div class="card"><b>${t('hatim')}</b><div class="muted" style="font-size:13px;margin-top:4px">${n} / 604 ${t('hatimP')}</div><div class="bar" style="height:9px;margin-top:10px"><i style="width:${n/604*100}%"></i></div></div>
   <div class="card votd" data-i="${vi}" style="cursor:pointer"><b>${t('votd')}</b> <span class="muted" style="font-size:13px">· ${esc(sn(vs))} ${vs}:${va}</span><div class="ar">${D.t[vi]}</div>${vt?`<div class="mt">${esc(vt)}</div>`:''}</div></div>
   ${installCard()}
-  <h3>${t('quick')}</h3><div class="grid">${quick}</div>`;
+  <h3>${t('quick')}</h3><div class="grid">${quick}</div>
+  <div class="bkh"><h3>${t('books')}</h3><button class="lnk" data-go="books">${bkT('all')} ${ic('cr',14)}</button></div><div class="bkrow">${BOOKS.map(b=>`<div class="bkr">${bkCover(b,1)}<span>${esc(bkTitle(b))}</span></div>`).join('')}</div>`;
   $('hs').onsubmit=e=>{e.preventDefault();SQ=$('hsq').value;show('search')};
 }
 const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
@@ -472,6 +473,23 @@ function renderHelp(){const fq=t('faqL'),hk=t('keys');
   <div class="btns" style="justify-content:flex-start;margin-top:16px"><button class="btn d" data-act="wipe">${ic('trash',16)} ${t('wipe')}</button></div>`}
 function kunyeHTML(){const one=(title,lines)=>`<h3>${esc(title)}</h3><div class="card kunye">${lines.map(l=>`<div class="kl"><span class="muted">${esc(l[0])}</span><span>${esc(l[1])}</span></div>`).join('')}</div>`;
   return one(L(KUNYE.title),KUNYE.lines)+EXTRA_MEALS.map(x=>one(x.name,x.kunye)).join('')}
+/* Номын сан: Diyanet'in Moğolca yayınları; PDF ve sayfa Diyanet'in resmî sitesinde açılır (kitap metni siteye konmaz). */
+const bkT=k=>L(BK_T[k]);
+const bkTitle=b=>b.mn||b.tr;
+const bkSub=b=>{const o=S.lang==='mn'?(b.mn?'':b.sub):S.lang==='tr'?b.tr:S.lang==='en'?b.en:b.tr;return o&&o!==bkTitle(b)?o:''};
+const bkCover=(b,sm)=>`<a class="bkc c${b.c}${sm?' sm':''}" href="${DD}File/Download?path=${encodeURIComponent(b.pdf)}&id=${b.id}" target="_blank" rel="noopener" aria-label="${esc(bkTitle(b))} — ${bkT('pdf')}"><span class="bkf"><span class="bkt">${esc(bkTitle(b))}</span>${!b.mn&&b.sub?`<span class="bks">${esc(b.sub)}</span>`:''}<span class="bko">${ic('book',sm?14:18)}</span></span></a>`;
+function bookHTML(b){const meta=[b.yr,b.pg?b.pg+' '+bkT('pg'):'','PDF · '+(b.mb<1?Math.round(b.mb*1000)+' KB':(b.mb>=10?Math.round(b.mb):b.mb)+' MB')].filter(Boolean).join(' · ');
+  const sub=bkSub(b);
+  return `<div class="bk">${bkCover(b)}<div class="bki"><b class="bkn">${esc(bkTitle(b))}</b>${sub?`<div class="muted bkst">${esc(sub)}</div>`:''}
+  ${b.meal?`<div class="bktag">${ic('check',14)} ${bkT('meal')}</div>`:''}
+  <div class="bkm muted">${esc(meta)}</div>
+  ${b.by?`<div class="bkm"><span class="muted">${bkT('by')}:</span> ${esc(b.by)}</div>`:''}${b.tl?`<div class="bkm"><span class="muted">${bkT('tl')}:</span> ${esc(b.tl)}</div>`:''}
+  ${b.isbn?`<div class="bkm muted">ISBN ${b.isbn}</div>`:''}
+  ${b.mb>=50?`<div class="bkm bkw">${esc(bkT('big'))}</div>`:''}
+  <div class="bkb"><a class="btn" href="${DD}File/Download?path=${encodeURIComponent(b.pdf)}&id=${b.id}" target="_blank" rel="noopener">${ic('book',16)} ${bkT('pdf')}</a><a class="btn s" href="${DD}Kitaplik/yabanci-dil-ve-lehceler/${b.slug}?id=${b.id}" target="_blank" rel="noopener">${ic('ext',16)} ${bkT('page')}</a></div></div></div>`}
+function renderBooks(){
+  $('v-books').innerHTML=`<h2>${t('books')}</h2><p class="mt bkin">${esc(bkT('intro'))}</p>
+  ${[0,1].map(g=>`<h3>${bkT('g'+g)}</h3><div class="bkl">${BOOKS.filter(b=>b.g===g).map(bookHTML).join('')}</div>`).join('')}`}
 function renderIntro(){const tx=INTRO[S.lang]||INTRO.mn;
   $('v-intro').innerHTML=`<h2>${t('intro')}</h2><div class="card"><div class="ar" style="text-align:center;text-align-last:center;font-size:34px;color:var(--pri)">${BISM}</div>${tx.map(p=>`<h4 class="ih">${esc(p[0])}</h4><p class="mt">${esc(p[1])}</p>`).join('')}</div>
   ${kunyeHTML()}

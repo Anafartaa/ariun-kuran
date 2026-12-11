@@ -87,6 +87,14 @@ Birebir kopya değil, daha iyisi isteniyor. Diyanet logosu ve adı kullanılmıy
 - Sure adları kk/ky: o dilin Diyanet meal PDF'indeki başlıklardan (Kırgızca 6. sure PDF'te Latin harflerle dizilmiş, Kiril'e çevrildi).
 - Arayüz kk/ky iken meal seçilmemişse o dilin meali gelir (`curMeal`). Kazakça 77:15 (basılı mealde yok) boş gösterilir.
 
+## v11: Номын сан / Kütüphane (11.12.2026)
+- Diyanet Dijital'in Moğolca yayınları (dijital.diyanet.gov.tr → Kitaplık → «Yabancı Dil ve Lehçeler»; `/Kitaplik/mogolca` sayfası sunucuda hata veriyor):
+  7 kitap — İslam Nedir (6126), Niçin İnanıyorum (6127), Moğolca Meal (4167), çocuk dizisi Dinimi/Dualarımı/Kitabımı/Peygamberimi Öğreniyorum (550–553).
+- Veri `content.js` → `BOOKS`, metinler `BK_T` (5 dil). Ekran `renderBooks` (`#books`), ana sayfada kapak şeridi. Kapaklar sitenin kendi CSS çizimi.
+- **Kitap metni/PDF siteye konmaz**: «PDF унших» Diyanet'in `File/Download` adresini, ikinci düğme Diyanet sayfasını yeni sekmede açar.
+  Moğolca adlar PDF kapaklarından; 6127'nin kapağında Moğolca ad yok → Türkçe asıl ad + «Залуучуудын ном» (kitabın künyesindeki dizi adı).
+- Diyanet'te ayrıca Kazakça (5) ve Kırgızca (10) kitap var; eklenmedi (istenirse aynı yapıyla eklenir).
+
 ## Ses ve izinler (10.11.2026)
 - Kural: yalnızca kullanım izni açıkça yazılı kayıtlar. Dayanak: alquran.cloud şartları §IV (son güncelleme 14.06.2026):
   kayıtlar hafızlar/vârislerince ücretsiz, ticari olmayan yeniden dağıtım için lisanslı; akış/gömme/indirme serbest.
@@ -116,7 +124,7 @@ Birebir kopya değil, daha iyisi isteniyor. Diyanet logosu ve adı kullanılmıy
 - [ ] **Türkiye mushafı sayfa düzeni**: kuran.diyanet.gov.tr verisi şifreli API'de (çözülmeyecek). Diyanet Bilgi İşlem / Dini Yayınlar'dan resmî olarak
       sayfa→ayet eşlemesi + mushaf fontu (ShaikhHamdullahMushaf) istenmeli; gelince `mushaf/pages` biçimine dönüştürülüp ikinci düzen olarak eklenir.
 - [ ] Moğolca meal sesi, kelime takibi, Elifba sesleri: ses kaydı/zamanlama verisi yok.
-- [ ] Kütüphane, Aşr-ı Şerif, Mukabele videoları: içerik Diyanet'e ait.
+- [x] Kütüphane: Diyanet'in Moğolca kitaplarına bağlantılı «Номын сан» (v11). Aşr-ı Şerif, Mukabele videoları: içerik Diyanet'e ait.
 - [ ] Tefsir: bilerek yok.
 
 ## Yapı

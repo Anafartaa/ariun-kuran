@@ -236,3 +236,33 @@ const EXTRA_MEALS=[
 
 /* Kazakça/Kırgızca: Mukaddime, harf adları (I18X'ten) */
 INTRO.kk=I18X.kk.intro;INTRO.ky=I18X.ky.intro;LNAME.kk=I18X.kk.lname;LNAME.ky=I18X.ky.lname;
+
+/* Номын сан: Diyanet'in Moğolca yayınları (dijital.diyanet.gov.tr, «Yabancı Dil ve Lehçeler»; 11.12.2026 tarandı).
+   Kitap metni/PDF siteye konmaz: PDF ve sayfa bağlantısı Diyanet'in resmî sitesine gider. Moğolca adlar kitap kapağından;
+   «Niçin İnanıyorum»un kapağında Moğolca ad basılı değil (Türkçe asıl ad gösterilir). Kapaklar sitenin kendi çizimi. */
+const DD='https://dijital.diyanet.gov.tr/';
+const BOOKS=[
+{id:6126,g:0,mn:"Ислам гэж юу вэ?",tr:"İslam Nedir",en:"What Is Islam?",by:"Проф. Др. Хурие Марты",tl:"Нурболат Изай",yr:2024,pg:152,isbn:"978-625-435-678-0",mb:.5,pdf:'6126_1.pdf',slug:'islam-nedir-mogolca',c:0},
+{id:6127,g:0,mn:"",tr:"Niçin İnanıyorum",en:"Why Do I Believe?",sub:"Залуучуудын ном",by:"Проф. Др. Хурие Марты",tl:"Жумагүль Кулайхан",yr:2024,pg:204,isbn:"978-625-435-842-5",mb:2.5,pdf:'6127_1.pdf',slug:'nicin-inaniyorum-mogolca',c:1},
+{id:4167,g:0,mn:"Куран судрын монгол утга агуулга",tr:"Kur'an-ı Kerim Moğolca Meali",en:"The Qur'an: Mongolian translation",yr:2020,isbn:"978-625-7137-06-5",mb:4.6,pdf:'4167_1.pdf',slug:'kuran-i-kerim-mogolca-meali',c:2,meal:1},
+{id:550,g:1,mn:"Би шашинаа сурч байна",tr:"Dinimi Öğreniyorum",en:"I Am Learning My Religion",pg:57,mb:21,pdf:'dinimi_ogreniyorum_mogolca.pdf',slug:'dinimi-ogreniyorum-mogolca',c:3},
+{id:551,g:1,mn:"Би залбирлуудаа сурч байна",tr:"Dualarımı Öğreniyorum",en:"I Am Learning My Prayers",mb:61,pdf:'dualarimi_ogreniyorum_mogolca.pdf',slug:'dualarimi-ogreniyorum-mogolca',c:4},
+{id:552,g:1,mn:"Би судраа сурч байна",tr:"Kitabımı Öğreniyorum",en:"I Am Learning My Book",pg:83,mb:27,pdf:'kitabimi_ogreniyorum_mogolca.pdf',slug:'kitabimi-ogreniyorum-mogolca',c:0},
+{id:553,g:1,mn:"Би элчийнхээ талаар суралцаж байна",tr:"Peygamberimi Öğreniyorum",en:"I Am Learning About My Prophet",mb:163,pdf:'553_1.pdf',slug:'peygamberimi-ogreniyorum-mogolca',c:1}];
+const BK_T={
+books:{mn:"Номын сан",tr:"Kütüphane",en:"Library",kk:"Кітапхана",ky:"Китепкана"},
+intro:{mn:"Турк Улсын Шашны хэрэг эрхлэх газрын (Diyanet) монгол хэл дээрх ном, товхимлууд. Номууд тус газрын албан ёсны «Diyanet Dijital» сайтаас PDF хэлбэрээр нээгдэнэ; интернэт шаардлагатай.",
+ tr:"Diyanet İşleri Başkanlığı'nın Moğolca kitap ve kitapçıkları. Kitaplar Başkanlığın resmî «Diyanet Dijital» sitesinden PDF olarak açılır; internet bağlantısı gerekir.",
+ en:"Mongolian-language books and booklets of Türkiye's Presidency of Religious Affairs (Diyanet). They open as PDF from Diyanet's official “Diyanet Dijital” site; an internet connection is needed.",
+ kk:"Түркия Діни істер басқармасының (Diyanet) моңғол тіліндегі кітаптары мен кітапшалары. Кітаптар басқарманың ресми «Diyanet Dijital» сайтынан PDF түрінде ашылады; интернет қажет.",
+ ky:"Түркия Дин иштери башкармалыгынын (Diyanet) монгол тилиндеги китептери жана китепчелери. Китептер башкармалыктын расмий «Diyanet Dijital» сайтынан PDF түрүндө ачылат; интернет керек."},
+g0:{mn:"Ном",tr:"Kitaplar",en:"Books",kk:"Кітаптар",ky:"Китептер"},
+g1:{mn:"Хүүхдэд зориулсан цуврал",tr:"Çocuklar için dizi",en:"Series for children",kk:"Балаларға арналған топтама",ky:"Балдар үчүн топтом"},
+pdf:{mn:"PDF унших",tr:"PDF oku",en:"Read PDF",kk:"PDF оқу",ky:"PDF окуу"},
+page:{mn:"Diyanet Dijital хуудас",tr:"Diyanet Dijital sayfası",en:"Diyanet Dijital page",kk:"Diyanet Dijital беті",ky:"Diyanet Dijital барагы"},
+pg:{mn:"хуудас",tr:"sayfa",en:"pages",kk:"бет",ky:"бет"},
+by:{mn:"Бэлтгэсэн",tr:"Hazırlayan",en:"Prepared by",kk:"Дайындаған",ky:"Даярдаган"},
+tl:{mn:"Орчуулсан",tr:"Çeviri",en:"Translated by",kk:"Аударған",ky:"Которгон"},
+meal:{mn:"Энэ сайтын орчуулгын эх сурвалж",tr:"Bu sitedeki mealin kaynağı",en:"Source of this site's translation",kk:"Осы сайттағы аударманың дереккөзі",ky:"Бул сайттагы котормонун булагы"},
+big:{mn:"Том файл — Wi-Fi-аар татахыг зөвлөж байна",tr:"Büyük dosya — Wi-Fi ile açmanız önerilir",en:"Large file — Wi-Fi recommended",kk:"Үлкен файл — Wi-Fi арқылы ашқан жөн",ky:"Чоң файл — Wi-Fi аркылуу ачуу сунушталат"},
+all:{mn:"Бүх ном",tr:"Tüm kitaplar",en:"All books",kk:"Барлық кітаптар",ky:"Бардык китептер"}};
