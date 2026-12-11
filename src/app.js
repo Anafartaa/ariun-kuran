@@ -947,5 +947,7 @@ applySet();buildChrome();route();
 const ld=$('boot');if(ld)ld.remove();
 getJSON('meals').then(arr=>{for(const m of (Array.isArray(arr)?arr:[]))if(m&&Array.isArray(m.arr)&&m.arr.length===N)addMeal(m,'emb')}).catch(()=>{}).then(()=>{{const id=S.meal||S.lang;if(EXTRA_MEALS.some(e=>e.id===id))loadMeal(id)}
   MEALS_LOADED=true;if(VIEW==='read'||VIEW==='home'||VIEW==='search')show(VIEW)});
-if('serviceWorker' in navigator&&!INL&&/^https?:/.test(location.protocol)){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+if('serviceWorker' in navigator&&!INL&&/^https?:/.test(location.protocol)){navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{});
+  /* yeni sürüm etkinleşince bir kez yenile: kullanıcı eski uygulamada kalmasın */
+  if(navigator.serviceWorker.controller){let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl)return;rl=true;location.reload()})}}
 })().catch(err=>{const b=document.getElementById('boot');if(b)b.textContent='Error: '+err.message;console.error(err)});

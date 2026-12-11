@@ -20,6 +20,10 @@ self.addEventListener('fetch', e => {
     e.respondWith(caches.open('ak-books').then(c => c.match(req).then(hit => hit || fetch(req).then(r => { if (r.ok) c.put(req, r.clone()); return r; }))));
     return;
   }
+  if (req.mode === 'navigate') { // sayfa: önce ağ (yeni sürüm hemen gelsin), çevrimdışıysa önbellek
+    e.respondWith(caches.open(VER).then(c => fetch(req).then(r => { if (r.ok) c.put(req, r.clone()); return r; }).catch(() => c.match(req, { ignoreSearch: true }))));
+    return;
+  }
   // aynı köken: önbellekten hemen ver, arkada güncelle
   e.respondWith(caches.open(VER).then(c => c.match(req, { ignoreSearch: req.mode === 'navigate' }).then(hit => {
     if (hit && url.pathname.includes('/mushaf/')) return hit; // mushaf sayfaları/fontları değişmez

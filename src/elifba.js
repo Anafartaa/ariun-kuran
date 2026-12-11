@@ -12,6 +12,7 @@ const EB_T={
  next:{mn:"Дараах хичээл",tr:"Sonraki ders",en:"Next lesson",kk:"Келесі сабақ",ky:"Кийинки сабак"},
  pdf:{mn:"Хичээлийн PDF",tr:"Ders PDF'i",en:"Lesson PDF",kk:"Сабақ PDF",ky:"Сабак PDF"},
  tr:{mn:"Тайлбар, яриа нь Турк хэлээр (Diyanet).",tr:"Açıklamalar ve anlatım sesleri Diyanet'in Türkçe metnidir.",en:"Explanations and narration are Diyanet's Turkish originals.",kk:"Түсіндірмелер мен дыбыстық түсіндірме түрік тілінде (Diyanet).",ky:"Түшүндүрмөлөр жана үн түрк тилинде (Diyanet)."},
+ snderr:{mn:"Дуу тоглогдсонгүй (Diyanet сервер). Дахин оролдоно уу.",tr:"Ses çalınamadı (Diyanet sunucusu). Lütfen tekrar deneyin.",en:"Sound could not be played (Diyanet server). Please try again.",kk:"Дыбыс ойнатылмады (Diyanet сервері). Қайта көріңіз.",ky:"Үн ойнотулган жок (Diyanet сервери). Кайра аракет кылыңыз."},
  load:{mn:"Ачаалж байна…",tr:"Yükleniyor…",en:"Loading…",kk:"Жүктелуде…",ky:"Жүктөлүүдө…"},
  err:{mn:"Элифба өгөгдөл ачаалагдсангүй.",tr:"Elif-Ba verisi yüklenemedi.",en:"Could not load the alphabet lessons.",kk:"Әліппе деректері жүктелмеді.",ky:"Алиппе маалыматы жүктөлгөн жок."},
  lesson:{mn:"хичээл",tr:"ders",en:"lessons",kk:"сабақ",ky:"сабак"},
@@ -40,6 +41,7 @@ const ESLH=()=>{const p=$('ebpanel');return p&&p.classList.contains('on')?p.offs
 EAU.onended=()=>{if(EQ){EQI++;setTimeout(ebStep,EQ.kind==='rit'?150:350)}else{document.querySelectorAll('#v-elifba .ebon').forEach(x=>x.classList.remove('ebon'));ebPaintBtns()}};
 EAU.ontimeupdate=()=>{const b=$('ebbar');if(b&&EAU.duration)b.style.width=(EAU.currentTime/EAU.duration*100)+'%'};
 EAU.onplay=EAU.onpause=()=>ebPaintBtns();
+EAU.onerror=()=>{if(!EAU.src)return;EQ=null;document.querySelectorAll('#v-elifba .ebon').forEach(x=>x.classList.remove('ebon'));ebPaintBtns();toast(ebT('snderr'))};
 function ebPaintBtns(){const p=$('ebpp');if(p)p.innerHTML=ic(EAU.paused?'play':'pause',22);
   document.querySelectorAll('#v-elifba [data-eb="seq"]').forEach(b=>{const on=EQ&&EQ.kind==='seq';b.classList.toggle('on',!!on);b.innerHTML=(on?ic('x',15)+' '+ebT('stop'):ic('play',15)+' '+ebT('seq'))})}
 function elfSync(){}
