@@ -115,6 +115,17 @@ Birebir kopya değil, daha iyisi isteniyor. Diyanet logosu ve adı kullanılmıy
   Amiri vb. düz metin görünümünde kelime vurgusu yok.
 - Diyanet sunucusu çok istekte 403 veriyor (WAF); indirme yavaş ve aralıklı yapılır, engel aşılmaya çalışılmaz.
 
+## v13: Diyanet Elif-Ba birebir + kelime takibi yedeği (11.12.2026) — kullanıcı Diyanet'ten izin aldığını bildirdi
+- `src/elifba.js` yeniden yazıldı (v8 modülü silindi; content.js'teki eski `ELIFBA`/`ELF_T` artık kullanılmıyor). Veri `data/elifba.json`
+  = Diyanet portalının Elif-Ba ders tanımları (91 ders: Ön Söz/Giriş, Elif-Ba 13 bölüm, Tecvid 17 bölüm, Ekler; 73 ders PDF'i).
+- Metinler ve anlatım sesleri Diyanet'in Türkçesi (çevrilmedi); çerçeve yazıları 5 dilde (`EB_T`). Ders: başlık sesi, açıklama + hoparlör,
+  gruplar (ince/kalın başlıkları, «Ritmik Usulle Oku» = satır `ritmikSound`), harf kutuları (`{}` kırmızı), gri satırlar, âyet grupları,
+  «Sırayla Oku», altta büyük harf paneli (önceki/sonraki Arapça yönünde, oynat, ilerleme, n/N), önceki/sonraki ders, ders PDF'i (Diyanet).
+- Sesler/resimler kullanıcının tarayıcısından doğrudan `kuran.diyanet.gov.tr/elifba/data/sound|img/…` (`EBD`); siteye indirilmedi (sunucu 403).
+  build.py `elifba/` klasörü varsa kopyalar (ileride yerel kopya için). İlerleme LS `elf2`, konum `elfpos2`.
+- Kelime takibi: `data/wt/<klasör>.json` yoksa tarayıcı okunan sayfanın `kuran.diyanet.gov.tr/wordTrack/<klasör>/sc/<sayfa>.xml`'ini alır (`wtPage`).
+  Diyanet CORS izni vermezse kelime vurgusu olmaz (âyet vurgusu sürer). Sahte sesle test edildi: 2:1→2:2 kelime kelime ilerliyor.
+
 ## Ses ve izinler (10.11.2026)
 - Kural: yalnızca kullanım izni açıkça yazılı kayıtlar. Dayanak: alquran.cloud şartları §IV (son güncelleme 14.06.2026):
   kayıtlar hafızlar/vârislerince ücretsiz, ticari olmayan yeniden dağıtım için lisanslı; akış/gömme/indirme serbest.

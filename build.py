@@ -12,6 +12,7 @@ def js(o): return json.dumps(o, ensure_ascii=False, separators=(',', ':')).repla
 quran = json.load(open(DATA/'quran.json', encoding='utf-8'))
 meals = json.load(open(DATA/'meals.json', encoding='utf-8'))
 extra = {p.stem: json.load(open(p, encoding='utf-8')) for p in sorted(DATA.glob('meal-*.json'))}  # seçilince yüklenen ek mealler
+extra['elifba'] = json.load(open(DATA/'elifba.json', encoding='utf-8'))  # Diyanet Elif-Ba ders verisi
 css = rd(SRC/'style.css')
 tpl = rd(SRC/'template.html').replace('/*CSS*/', css)
 app, content = rd(SRC/'app.js'), rd(SRC/'content.js')
@@ -31,6 +32,8 @@ for f in (R/'assets').glob('*'):
 shutil.copytree(R/'assets'/'books', SITE/'icons'/'books')  # kitap kapakları (Diyanet Dijital)
 shutil.copytree(R/'mushaf', SITE/'mushaf')
 shutil.copytree(R/'books', SITE/'books')  # kitap sayfaları (Diyanet Dijital PDF'lerinden, 900px WebP)
+if (R/'elifba').exists(): shutil.copytree(R/'elifba', SITE/'elifba')  # Elif-Ba sesleri/resimleri (Diyanet)
+if (DATA/'wt').exists(): shutil.copytree(DATA/'wt', SITE/'data'/'wt')  # kelime zamanlamaları (Diyanet)
 ver = hashlib.sha1((app + content + css + tpl).encode() + open(SITE/'data'/'meals.json','rb').read()[:2000]).hexdigest()[:10]
 pwa = ('<link rel="manifest" href="manifest.webmanifest">\n<link rel="icon" href="icons/icon-192.png">\n'
        '<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">\n<meta name="apple-mobile-web-app-capable" content="yes">\n'
