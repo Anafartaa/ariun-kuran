@@ -11,8 +11,7 @@ const EB_T={
  prev:{mn:"Өмнөх хичээл",tr:"Önceki ders",en:"Previous lesson",kk:"Алдыңғы сабақ",ky:"Мурунку сабак"},
  next:{mn:"Дараах хичээл",tr:"Sonraki ders",en:"Next lesson",kk:"Келесі сабақ",ky:"Кийинки сабак"},
  pdf:{mn:"Хичээлийн PDF",tr:"Ders PDF'i",en:"Lesson PDF",kk:"Сабақ PDF",ky:"Сабак PDF"},
- tr:{mn:"Тайлбар, яриа нь Турк хэлээр (Diyanet).",tr:"Açıklamalar ve anlatım sesleri Diyanet'in Türkçe metnidir.",en:"Explanations and narration are Diyanet's Turkish originals.",kk:"Түсіндірмелер мен дыбыстық түсіндірме түрік тілінде (Diyanet).",ky:"Түшүндүрмөлөр жана үн түрк тилинде (Diyanet)."},
- snderr:{mn:"Дуу тоглогдсонгүй (Diyanet сервер). Дахин оролдоно уу.",tr:"Ses çalınamadı (Diyanet sunucusu). Lütfen tekrar deneyin.",en:"Sound could not be played (Diyanet server). Please try again.",kk:"Дыбыс ойнатылмады (Diyanet сервері). Қайта көріңіз.",ky:"Үн ойнотулган жок (Diyanet сервери). Кайра аракет кылыңыз."},
+ snderr:{mn:"Дуу тоглогдсонгүй. Дахин оролдоно уу.",tr:"Ses çalınamadı. Lütfen tekrar deneyin.",en:"Sound could not be played. Please try again.",kk:"Дыбыс ойнатылмады. Қайта көріңіз.",ky:"Үн ойнотулган жок. Кайра аракет кылыңыз."},
  load:{mn:"Ачаалж байна…",tr:"Yükleniyor…",en:"Loading…",kk:"Жүктелуде…",ky:"Жүктөлүүдө…"},
  err:{mn:"Элифба өгөгдөл ачаалагдсангүй.",tr:"Elif-Ba verisi yüklenemedi.",en:"Could not load the alphabet lessons.",kk:"Әліппе деректері жүктелмеді.",ky:"Алиппе маалыматы жүктөлгөн жок."},
  lesson:{mn:"хичээл",tr:"ders",en:"lessons",kk:"сабақ",ky:"сабак"},
@@ -51,7 +50,7 @@ function renderElifba(){LS.set('elfpos2',{les:ELS.les,sub:0});ebStop();ESL.open=
   const v=$('v-elifba');if(!ELD){v.innerHTML=`<h2>${t('elifba')}</h2><p class="muted">${ebT('load')}</p>`;loadEL().then(()=>{if(VIEW==='elifba')renderElifba()}).catch(()=>{v.innerHTML=`<h2>${t('elifba')}</h2><p class="muted">${ebT('err')}</p>`});return}
   if(ELS.les<0||!ELD.lessons[ELS.les]){ebHome(v);return}ebLesson(v,ELD.lessons[ELS.les])}
 function ebHome(v){let n=0;
-  v.innerHTML=`<div class="ebtop"><h2>${t('elifba')}</h2></div><p class="muted ebnote">${ebT('tr')}</p>`+ELD.parts.map(p=>`<section class="ebpart"><h3>${esc(L(EB_T.parts[p.key]||{tr:p.key}))}</h3>${p.description?`<p class="mt ebdesc">${esc(p.description)}</p>`:''}
+  v.innerHTML=`<div class="ebtop"><h2>${t('elifba')}</h2></div>`+ELD.parts.map(p=>`<section class="ebpart"><h3>${esc(L(EB_T.parts[p.key]||{tr:p.key}))}</h3>${p.description?`<p class="mt ebdesc">${esc(p.description)}</p>`:''}
   <div class="ebchs">${p.chapters.map(ch=>{const ids=ebLessonsOf(ch,p.key);if(!ids.length)return '';const first=ELD.lessons[ids[0]];const done=ids.filter(i=>ELV[i]).length;
     return `<div class="ebch"><div class="ebchh">${ch.number?`<span class="ebno">${ch.number}</span>`:''}<b>${esc(first.title)}</b><span class="muted">${done}/${ids.length}</span></div>
     <div class="ebls">${ids.map(i=>`<button data-ebl="${i}" class="${ELV[i]?'done':''}">${ELV[i]?ic('check',13):'<i class="dot"></i>'}${esc(ELD.lessons[i].title)}</button>`).join('')}</div></div>`}).join('')}</div></section>`).join('')}

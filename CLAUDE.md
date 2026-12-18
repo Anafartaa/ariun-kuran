@@ -126,6 +126,11 @@ Birebir kopya değil, daha iyisi isteniyor. Diyanet logosu ve adı kullanılmıy
 - Kelime takibi: `data/wt/<klasör>.json` yoksa tarayıcı okunan sayfanın `kuran.diyanet.gov.tr/wordTrack/<klasör>/sc/<sayfa>.xml`'ini alır (`wtPage`).
   Diyanet CORS izni vermezse kelime vurgusu olmaz (âyet vurgusu sürer). Sahte sesle test edildi: 2:1→2:2 kelime kelime ilerliyor.
 
+## Sade görünüm (18.12.2026, kullanıcı isteği)
+- Sitenin görünen yüzünde (kütüphane girişi, kitap kartı, Elif-Ba notu, ses hata uyarısı) Diyanet/Türkiye geçmez.
+  Kaynak ve telif bilgisi yalnız Hakkında → «Эх сурвалж» ve künye bölümünde kalır (kaldırılmadı).
+- Kitap kapakları ve sayfa görüntüleri DEĞİŞTİRİLMEDİ (telif/künye silinmez); kullanıcı izinli, yeniden tasarlanmış sürümleri kendisi getirecek → gelince `assets/books`, `books/` değiştirilir.
+
 ## Ses ve izinler (10.11.2026)
 - Kural: yalnızca kullanım izni açıkça yazılı kayıtlar. Dayanak: alquran.cloud şartları §IV (son güncelleme 14.06.2026):
   kayıtlar hafızlar/vârislerince ücretsiz, ticari olmayan yeniden dağıtım için lisanslı; akış/gömme/indirme serbest.
