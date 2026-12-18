@@ -152,6 +152,8 @@ Birebir kopya değil, daha iyisi isteniyor. Diyanet logosu ve adı kullanılmıy
   GitHub secrets `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` yoksa yayın adımları atlanır (`HAS_CF`). Alan adı Cloudflare panelinde Pages → Custom domains'ten bağlanır.
 - Alan adı: **kuransudar.com** (kullanıcı seçti 18.12.2026; «Куран судар» = Moğolca mealin başlığındaki ve metnindeki en yaygın ad). Cloudflare Registrar'dan (~11,17 $/yıl).
   `SITE_URL`=https://kuransudar.com (tools_seo.py varsayılanı + cloudflare.yml).
+  Alan adı alındı (18.12.2026, NS Cloudflare). İş akışının son adımı API ile kuransudar.com + www'yi Pages projesine bağlar ve CNAME (proxied) açar;
+  anahtar izinleri: Account·Cloudflare Pages·Edit, Zone·Zone·Read, Zone·DNS·Edit.
 - Cloudflare Pages ayarı (kullanıcı kurar): proje adı `ariun-kuran`, derleme komutu `python3 build.py`, çıktı klasörü `site`, ortam değişkeni `PYTHON_VERSION=3.12`.
   Proje adı farklı olursa veya alan adı alınınca `SITE_URL` ortam değişkeni (ya da `tools_seo.py` varsayılanı) değiştirilir.
 - build.py: `GITHUB_ACTIONS` varsa (GitHub Pages kopyası) eskisi gibi `robots: Disallow` + `noindex`; yoksa (Cloudflare/yerel) `tools_seo.build`:

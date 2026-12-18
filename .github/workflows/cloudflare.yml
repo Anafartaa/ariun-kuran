@@ -45,3 +45,26 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy site --project-name=ariun-kuran --branch=main --commit-dirty=true
+
+      # kuransudar.com ve www'yi Pages projesine bağla, DNS kayıtlarını aç (zaten varsa dokunmaz).
+      # Anahtar izinleri: Account·Cloudflare Pages·Edit, Zone·Zone·Read, Zone·DNS·Edit
+      - name: Alan adını bağla (kuransudar.com, www)
+        if: env.HAS_CF == 'true'
+        continue-on-error: true
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          DOMAIN: kuransudar.com
+          PROJECT: ariun-kuran
+        run: |
+          api() { curl -sS -H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json" "$@"; }
+          B=https://api.cloudflare.com/client/v4
+          ZONE=$(api "$B/zones?name=$DOMAIN" | jq -r '.result[0].id // empty')
+          [ -n "$ZONE" ] || { echo "::warning::$DOMAIN bölgesi bulunamadı (anahtarda Zone izni eksik olabilir)"; exit 0; }
+          for H in "$DOMAIN" "www.$DOMAIN"; do
+            api -X POST "$B/accounts/$CF_ACCT/pages/projects/$PROJECT/domains" -d "{\"name\":\"$H\"}" | jq -c '{alan:"'"$H"'",ok:.success,hata:[.errors[]?.message]}'
+            if [ "$(api "$B/zones/$ZONE/dns_records?name=$H" | jq '.result|length')" = "0" ]; then
+              api -X POST "$B/zones/$ZONE/dns_records" -d "{\"type\":\"CNAME\",\"name\":\"$H\",\"content\":\"$PROJECT.pages.dev\",\"proxied\":true}" | jq -c '{dns:"'"$H"'",ok:.success,hata:[.errors[]?.message]}'
+            else echo "$H DNS kaydı zaten var"; fi
+          done
+          api "$B/accounts/$CF_ACCT/pages/projects/$PROJECT/domains" | jq -r '.result[]? | "\(.name): \(.status)"'
