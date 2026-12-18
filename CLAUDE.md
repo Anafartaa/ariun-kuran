@@ -147,6 +147,13 @@ Birebir kopya değil, daha iyisi isteniyor. Diyanet logosu ve adı kullanılmıy
 - Kalan tek dış iz: Türk hafızların sesleri webdosya.diyanet.gov.tr'den çalınır (`DIB_SND`; tarayıcı ağ sekmesinde görünür). Hafız adları kullanıcı isteğiyle kalır.
 - Depo GitHub'da herkese açık; notlar/geçmiş orada görünür → gizli yapmak kullanıcının adımı.
 
+## Cloudflare Pages + arama motorları (18.12.2026, kullanıcı: «Cloudflare olsun, arama motorları kısmını sen yap»)
+- Cloudflare Pages ayarı (kullanıcı kurar): proje adı `ariun-kuran`, derleme komutu `python3 build.py`, çıktı klasörü `site`, ortam değişkeni `PYTHON_VERSION=3.12`.
+  Proje adı farklı olursa veya alan adı alınınca `SITE_URL` ortam değişkeni (ya da `tools_seo.py` varsayılanı) değiştirilir.
+- build.py: `GITHUB_ACTIONS` varsa (GitHub Pages kopyası) eskisi gibi `robots: Disallow` + `noindex`; yoksa (Cloudflare/yerel) `tools_seo.build`:
+  `s/<n>/index.html` (114 sure: Arapça + Moğolca meal, yalnız quran.json/meals.json; birleşik âyette «↑ s:a–b»), `s/index.html` liste, `sitemap.xml`,
+  `robots.txt` (Allow + Sitemap), ana sayfada canonical + og etiketleri. Paylaşım görseli `assets/og.jpg` (1200×630). Sure sayfalarında bağlantılar göreli; «Унших» → `../../#a-<s>-1`.
+
 ## Ses ve izinler (10.11.2026)
 - Kural: yalnızca kullanım izni açıkça yazılı kayıtlar. Dayanak: alquran.cloud şartları §IV (son güncelleme 14.06.2026):
   kayıtlar hafızlar/vârislerince ücretsiz, ticari olmayan yeniden dağıtım için lisanslı; akış/gömme/indirme serbest.

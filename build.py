@@ -49,7 +49,20 @@ manifest = {"name": "Ариун Куран", "short_name": "Ариун Кура�
 open(SITE/'manifest.webmanifest', 'w', encoding='utf-8').write(json.dumps(manifest, ensure_ascii=False, indent=1))
 sw = strip_js(rd(SRC/'sw.js')).replace('__VER__', ver).replace('__APPV__', ver)
 open(SITE/'sw.js', 'w', encoding='utf-8').write(sw)
-open(SITE/'robots.txt','w').write('User-agent: *\nDisallow: /\n'); open(SITE/'.nojekyll','w').write('')
+open(SITE/'.nojekyll','w').write('')
+# Arama motorları: Cloudflare (ve yerel) yayında açık; GitHub Pages kopyası kapalı kalır (çift içerik olmasın)
+if os.environ.get('GITHUB_ACTIONS'):
+    open(SITE/'robots.txt','w').write('User-agent: *\nDisallow: /\n')
+else:
+    import re, tools_seo
+    names = re.search(r'const NM=\{mn:"([^"]*)"', rd(SRC/'app.js')).group(1).split('|'); assert len(names) == 114
+    tools_seo.build(SITE, quran, meals[0], names)
+    U = tools_seo.SITE_URL
+    seo = (f'<link rel="canonical" href="{U}/">\n<meta property="og:type" content="website"><meta property="og:site_name" content="Ариун Куран">'
+           f'<meta property="og:title" content="Ариун Куран"><meta property="og:description" content="Кураны араб эх ба монгол утга агуулга. Унших, сонсох, хайх, тэмдэглэх.">'
+           f'<meta property="og:url" content="{U}/"><meta property="og:image" content="{U}/icons/og.jpg"><meta name="twitter:card" content="summary_large_image">')
+    html = html.replace('<meta name="robots" content="noindex, nofollow">', seo)
+    open(SITE/'index.html', 'w', encoding='utf-8').write(html)
 shutil.copy(SRC/'_headers', SITE/'_headers')
 
 # ---------- preview/ (tek dosya, claude.ai önizlemesi için) ----------
