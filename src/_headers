@@ -2,3 +2,14 @@
   Cache-Control: public, max-age=86400
 /sw.js
   Cache-Control: no-cache
+/books/*
+  Cache-Control: public, max-age=604800
+/mushaf/*
+  Cache-Control: public, max-age=604800
+/icons/*
+  Cache-Control: public, max-age=604800
+/s/*
+  Cache-Control: public, max-age=3600
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer

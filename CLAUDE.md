@@ -152,7 +152,9 @@ Birebir kopya değil, daha iyisi isteniyor. Diyanet logosu ve adı kullanılmıy
   Proje adı farklı olursa veya alan adı alınınca `SITE_URL` ortam değişkeni (ya da `tools_seo.py` varsayılanı) değiştirilir.
 - build.py: `GITHUB_ACTIONS` varsa (GitHub Pages kopyası) eskisi gibi `robots: Disallow` + `noindex`; yoksa (Cloudflare/yerel) `tools_seo.build`:
   `s/<n>/index.html` (114 sure: Arapça + Moğolca meal, yalnız quran.json/meals.json; birleşik âyette «↑ s:a–b»), `s/index.html` liste, `sitemap.xml`,
-  `robots.txt` (Allow + Sitemap), ana sayfada canonical + og etiketleri. Paylaşım görseli `assets/og.jpg` (1200×630). Sure sayfalarında bağlantılar göreli; «Унших» → `../../#a-<s>-1`.
+  `robots.txt` (Allow + Sitemap), ana sayfada canonical + og etiketleri. + JSON-LD WebSite; `<noscript>` içinde `s/` bağlantısı.
+- Yardım/Hakkında'da «Нууцлал» (gizlilik) kartı 4 dilde (`priv`, `privL`; kk/ky i18n). `_headers`: books/mushaf/icons/s önbellek süreleri, nosniff, no-referrer.
+- Temiz kopyadan `python3 -S build.py` ile denendi: ek paket gerekmez; 5.756 dosya (Cloudflare sınırı 20.000, dosya başına 25 MiB). Paylaşım görseli `assets/og.jpg` (1200×630). Sure sayfalarında bağlantılar göreli; «Унших» → `../../#a-<s>-1`.
 
 ## Ses ve izinler (10.11.2026)
 - Kural: yalnızca kullanım izni açıkça yazılı kayıtlar. Dayanak: alquran.cloud şartları §IV (son güncelleme 14.06.2026):

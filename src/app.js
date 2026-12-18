@@ -39,7 +39,7 @@ backup:"Нөөцлөх / сэргээх",backupH:"Тэмдэглэл, хадга
 kb:"Гар",words:"Үгээр",root:"Язгуур",lemma:"Үгийн үндэс",occ:"удаа",noRoot:"Язгуургүй",dictH:"Куран дахь үгсийг язгуур (үндэс)-аар нь хайж, хаана хэдэн удаа орсныг харна. Утгын тайлбар одоогоор байхгүй.",dictPh:"Язгуур эсвэл үг (араб)…",
 pos:{n:"нэр үг",v:"үйл үг",p:"сул үг",k:"оноосон нэр"},more:"Цааш нь",back:"Буцах",
 lessons:"Хичээлүүд",slide:"Слайд",prev:"Өмнөх",next:"Дараах",iso:"Ганцаар",ini:"Эхэнд",med:"Дунд",fin:"Төгсгөлд",
-src:"Эх сурвалж",loading:"Ачаалж байна…",
+priv:"Нууцлал",privL:["Энэ сайт хувийн мэдээлэл цуглуулдаггүй, бүртгэл шаарддаггүй.","Тохиргоо, хадгалсан айлдвар, тэмдэглэл зөвхөн таны хөтөч (браузер) дээр хадгалагдана.","Уншлагын дуу болон үсгийн хэлбэр (фонт) гадны серверээс ачаалагддаг тул тэдгээр сервер таны IP хаягийг харж болно."],src:"Эх сурвалж",loading:"Ачаалж байна…",
 plMin:"Жижигрүүлэх",plMax:"Томруулах",capT:"Орчуулгыг доор харуулах",backToCur:"Уншиж буй айлдвар руу",notPrinted:"Энэ айлдварын орчуулга хэвлэлд байхгүй",fnotes:"Тайлбар",mealErr:"Орчуулгыг ачаалж чадсангүй",play:"Сонсох",pause:"Зогсоох",listenSurah:"Бисмиллахтай эхнээс нь сонсох",reciter:"Уншигч",speed:"Хурд",repAyah:"Айлдвар давтах",repRange:"Хүрээ давтах",none:"Үгүй",inf:"Тасралтгүй",rangeT:"Хүрээ",rgPage:"Хуудас дуустал",rgSurah:"Суре дуустал",rgAll:"Тасралтгүй",follow:"Дагаж гүйлгэх",audioErr:"Аудио тоглуулж чадсангүй. Интернэт холболтоо шалгана уу (claude.ai урьдчилсан харагдацад аудио ажиллахгүй).",
 plist:"Сонсох жагсаалт",plMake:"Жагсаалт үүсгэх",plFav:"Хадгалсан жагсаалтууд",plName:"Жагсаалтын нэр",plFrom:"Эхлэх",plTo:"Дуусах",plEmpty:"Юу ч сонгоогүй байна",plAyR:"Айлдварын хүрээ",
 saveT:"Хадгалах",svPage:"Энэ хуудсыг хадгалах",svAyah:"Сонгосон айлдварыг хадгалах",svSurah:"Энэ сурег хадгалах",svJuz:"Энэ жузыг хадгалах",svDone:"Хадгалагдлаа",tPages:"Хуудас",tAyahs:"Айлдвар",tSurahs:"Суре",tJuzs:"Жуз",
@@ -70,7 +70,7 @@ backup:"Backup / restore",backupH:"Download your notes, saved items, bookmark an
 kb:"Keyboard",words:"Word by word",root:"Root",lemma:"Lemma",occ:"times",noRoot:"No root",dictH:"Look up Qur'anic words by root and see where and how often they occur. Meanings are not included yet.",dictPh:"Root or word (Arabic)…",
 pos:{n:"noun",v:"verb",p:"particle",k:"proper noun"},more:"More",back:"Back",
 lessons:"Lessons",slide:"Slides",prev:"Previous",next:"Next",iso:"Isolated",ini:"Initial",med:"Medial",fin:"Final",
-src:"Sources",loading:"Loading…",
+priv:"Privacy",privL:["This site collects no personal data and needs no account.","Settings, saved verses and notes are stored only in your browser.","Recitation audio and fonts load from third-party servers, which can see your IP address."],src:"Sources",loading:"Loading…",
 plMin:"Minimize",plMax:"Expand",capT:"Show translation below",backToCur:"Back to current verse",notPrinted:"This verse is not translated in the printed edition",fnotes:"Notes",mealErr:"Could not load the translation",play:"Listen",pause:"Pause",listenSurah:"Listen from the start with basmala",reciter:"Reciter",speed:"Speed",repAyah:"Repeat verse",repRange:"Repeat range",none:"No",inf:"Endless",rangeT:"Range",rgPage:"To end of page",rgSurah:"To end of surah",rgAll:"Continuous",follow:"Follow",audioErr:"Audio could not be played. Check your connection (audio does not work in the claude.ai preview).",
 plist:"Playlist",plMake:"Create list",plFav:"Saved lists",plName:"List name",plFrom:"From",plTo:"To",plEmpty:"Nothing selected",plAyR:"Verse range",
 saveT:"Save",svPage:"Save this page",svAyah:"Save selected verse",svSurah:"Save this surah",svJuz:"Save this juz",svDone:"Saved",tPages:"Pages",tAyahs:"Verses",tSurahs:"Surahs",tJuzs:"Juz",
@@ -441,7 +441,7 @@ function renderHelp(){const fq=t('faqL'),hk=t('keys');
   <h3>${t('shortcuts')}</h3><div class="card">${hk.map(k=>`<div class="sgn" style="padding:6px 0"><kbd>${k[0]}</kbd><span>${esc(k[1])}</span></div>`).join('')}</div>
   <h3>${t('readers')}</h3><div class="card">${RECITERS.map(r=>`<div class="sgn" style="padding:6px 0">${ic('head',16)}<span>${esc(recLbl(r))}</span></div>`).join('')}</div>
   <h3>${t('meals')}</h3><div class="card"><p class="mt" style="margin:0 0 10px">${MEALS.length?MEALS.map(m=>esc(m.name)).join(', '):t('noMeal')}</p><button class="btn s" data-act="backup">${ic('sv',16)} ${t('backup')}</button></div>
-  <h3>${t('src')}</h3><div class="card"><ul class="muted" style="margin:0;padding-left:18px;font-size:13px">${t('srcList').map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+  <h3>${t('src')}</h3><div class="card"><ul class="muted" style="margin:0;padding-left:18px;font-size:13px">${t('srcList').map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><h3>${t('priv')}</h3><div class="card"><ul class="muted" style="margin:0;padding-left:18px;font-size:13px">${t('privL').map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
   <h3>${t('contact')}</h3><div class="card">${CONTACT_EMAIL?`<a href="mailto:${esc(CONTACT_EMAIL)}">${esc(CONTACT_EMAIL)}</a>`:`<span class="muted">${t('contactNone')}</span>`}</div>
   <div class="btns" style="justify-content:flex-start;margin-top:16px"><button class="btn d" data-act="wipe">${ic('trash',16)} ${t('wipe')}</button></div>`}
 /* Номын сан: Diyanet'in Moğolca yayınları; PDF ve sayfa Diyanet'in resmî sitesinde açılır (kitap metni siteye konmaz). */
@@ -504,7 +504,7 @@ function renderBooks(){
 function renderIntro(){const tx=INTRO[S.lang]||INTRO.mn;
   $('v-intro').innerHTML=`<h2>${t('intro')}</h2><div class="card"><div class="ar" style="text-align:center;text-align-last:center;font-size:34px;color:var(--pri)">${BISM}</div>${tx.map(p=>`<h4 class="ih">${esc(p[0])}</h4><p class="mt">${esc(p[1])}</p>`).join('')}</div>
   <h3>${L({mn:"Мусхаф дахь тэмдгүүд",tr:"Mushaftaki işaretler",en:"Signs in the mushaf"})}</h3><div class="card">${signsHTML()}</div>
-  <h3>${t('src')}</h3><div class="card"><ul class="muted" style="margin:0;padding-left:18px;font-size:13px">${t('srcList').map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`}
+  <h3>${t('src')}</h3><div class="card"><ul class="muted" style="margin:0;padding-left:18px;font-size:13px">${t('srcList').map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><h3>${t('priv')}</h3><div class="card"><ul class="muted" style="margin:0;padding-left:18px;font-size:13px">${t('privL').map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`}
 /* metin içindeki Arapça parçaları Kur'an fontuyla göster (açıklama fontunda Arapça yok → harekeler noktalı daireye düşüyordu) */
 const AR_RUN=/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF](?:[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF\u200c\u200d ]*[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF])?/g;
 const arIn=h=>h.replace(AR_RUN,m=>`<span class="arin" dir="rtl">${m}</span>`);

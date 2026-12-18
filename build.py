@@ -60,7 +60,8 @@ else:
     U = tools_seo.SITE_URL
     seo = (f'<link rel="canonical" href="{U}/">\n<meta property="og:type" content="website"><meta property="og:site_name" content="Ариун Куран">'
            f'<meta property="og:title" content="Ариун Куран"><meta property="og:description" content="Кураны араб эх ба монгол утга агуулга. Унших, сонсох, хайх, тэмдэглэх.">'
-           f'<meta property="og:url" content="{U}/"><meta property="og:image" content="{U}/icons/og.jpg"><meta name="twitter:card" content="summary_large_image">')
+           f'<meta property="og:url" content="{U}/"><meta property="og:image" content="{U}/icons/og.jpg"><meta name="twitter:card" content="summary_large_image">'
+           '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "WebSite", "name": "Ариун Куран", "url": U + "/", "inLanguage": "mn"}, ensure_ascii=False) + '</script>')
     html = html.replace('<meta name="robots" content="noindex, nofollow">', seo)
     open(SITE/'index.html', 'w', encoding='utf-8').write(html)
 shutil.copy(SRC/'_headers', SITE/'_headers')
