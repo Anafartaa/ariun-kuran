@@ -646,3 +646,19 @@ body.bread .mbar,body.bread .player,body.bread #fback{display:none!important}
 .soc a:hover{border-color:var(--gold)}
 .soc .s-yt svg{color:#e62117}.soc .s-fb svg{color:#1877f2}.soc .s-ig svg{color:#d62976}
 @media (max-width:560px){.vidc{grid-template-columns:1fr}.vidb .btn{width:100%}}
+
+/* ---- ayet görseli ---- */
+.aiw{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:18px;align-items:start}
+.aip{display:flex;justify-content:center;background:var(--bg2,rgba(0,0,0,.04));border-radius:12px;padding:10px}
+.aip canvas{max-width:100%;max-height:62vh;height:auto;width:auto;border-radius:6px;box-shadow:0 4px 18px rgba(0,0,0,.18)}
+.aio label{display:block;font-size:13px;color:var(--mut);margin:4px 0 6px}.aio .seg{display:flex;margin-bottom:14px}.aio .seg button{flex:1}
+.aib{display:flex;flex-direction:column;gap:8px;margin-top:6px}.aib .btn{justify-content:center;display:flex;align-items:center;gap:8px}
+@media(max-width:700px){.aiw{grid-template-columns:1fr}.aip canvas{max-height:48vh}}
+/* ---- ezber modu ---- */
+.hzb{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;max-width:920px;margin:0 auto 12px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--gold) 16%,var(--card));border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);font-size:14px}
+.hzb span{flex:1;min-width:200px}.hzb button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer}
+body.hz #v-read .qw:not(.rv),body.hz #v-read .ay:not(.rv),body.hz #v-read .it:not(.rv) .ar{filter:blur(7px);opacity:.6;transition:filter .25s,opacity .25s;cursor:pointer}
+body.hz #v-read .ts:not(.rv){background:#fff1d1;box-shadow:none;cursor:pointer}
+body.hz #v-read .ts.pl:not(.rv){background:#f3e2b5}
+[data-theme="dark"] body.hz #v-read .ts:not(.rv){filter:brightness(.88)}
+body.hz #v-read .tw{display:none}

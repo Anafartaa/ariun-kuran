@@ -22,7 +22,7 @@ tr:"Fâtiha|Bakara|Âl-i İmrân|Nisâ|Mâide|En'âm|A'râf|Enfâl|Tevbe|Yûnus|
 en:D.en||[]};
 NM.kk=I18X.kk.sn;NM.ky=I18X.ky.sn;
 const T={
-mn:{vid:"Видео",vidSub:"Суре бүрийг монгол орчуулгатай видеогоор үзэх",vidAll:"Бүх видео",ytOpen:"YouTube-ээс үзэх",follow2:"Биднийг дагаарай",musL:"Мусхаф",musMed:"Мадина",musTr:"Осман хэв маяг",musErr:"Мусхафын хуудсыг ачаалж чадсангүй. Интернэт холболтоо шалгана уу.",qcfL:"Хэвлэмэл Мадина мусхафын хуудас (15 мөр)",app:"Куран Судар",home:"Нүүр",read:"Унших",search:"Хайлт",surahs:"Сурегийн жагсаалт",juzs:"Жузууд",saved:"Хадгалсан",notes:"Тэмдэглэл",help:"Тусламж",settings:"Тохиргоо",
+mn:{img:"Зураг",imgT:"Айлдварын зураг",imgDl:"Татах",imgSh:"Хуваалцах",stNavy:"Хөх",stPaper:"Цаас",stGreen:"Ногоон",imgLong:"Хэт урт байна — цөөн айлдвар сонгоно уу",imgFmt:"Хэмжээ",imgSt:"Өнгө",hz:"Цээжлэх",hzOn:"Цээжлэх горим",hzHint:"Нуугдсан айлдвар дээр дарж нээнэ үү",hzAll:"Бүгдийг нээх",hzHide:"Дахин нуух",hzOff:"Хаах",vid:"Видео",vidSub:"Суре бүрийг монгол орчуулгатай видеогоор үзэх",vidAll:"Бүх видео",ytOpen:"YouTube-ээс үзэх",follow2:"Биднийг дагаарай",musL:"Мусхаф",musMed:"Мадина",musTr:"Осман хэв маяг",musErr:"Мусхафын хуудсыг ачаалж чадсангүй. Интернэт холболтоо шалгана уу.",qcfL:"Хэвлэмэл Мадина мусхафын хуудас (15 мөр)",app:"Куран Судар",home:"Нүүр",read:"Унших",search:"Хайлт",surahs:"Сурегийн жагсаалт",juzs:"Жузууд",saved:"Хадгалсан",notes:"Тэмдэглэл",help:"Тусламж",settings:"Тохиргоо",
 elifba:"Элифба",dict:"Кураны толь",topics:"Сэдвийн жагсаалт",intro:"Удиртгал",books:"Номын сан",
 page:"Хуудас",juz:"Жуз",ayah:"Айлдвар",surah:"Суре",ayahs:"айлдвар",quran:"Куран",both:"Хамт",meal:"Орчуулга",cmp:"Харьцуулах",
 bm:"Уншсан газраа тэмдэглэх",bmSet:"Тэмдэг тавигдлаа",cont:"Үргэлжлүүлэн унших",bmGo:"Тэмдэг рүү очих",hatim:"Хатм",hatimP:"хуудас уншсан",
@@ -53,7 +53,7 @@ srcList:["Араб эх: Хафс уншлагын Усмани бичвэр (Ф
 faqL:[["Тэмдэглэл маань хаана хадгалагдах вэ?","Зөвхөн энэ төхөөрөмжийн хөтөч дээр. Өөр төхөөрөмж рүү шилжүүлэхийн тулд «Нөөцлөх» хэсгээс файл татаж аваад нөгөө төхөөрөмж дээрээ оруулна."],["Интернэтгүй ашиглаж болох уу?","Сайтыг нэг удаа бүрэн нээсний дараа араб эх, орчуулга интернэтгүй ажиллана. Аудио сонсоход интернэт хэрэгтэй."],["Сонсох функцийг хэрхэн ашиглах вэ?","Доод мөрний ▶ товч эсвэл айлдвар дээр дараад «Сонсох». Уншигч, хурд, давталтыг тоглуулагчаас сонгоно."],["Зарим айлдварт «хамт орчуулагдсан» гэж яагаад бичсэн бэ?","Хэвлэмэл орчуулгад тэр хоёр айлдварыг нэг өгүүлбэрээр орчуулсан тул текст нь өмнөх айлдварт байгаа."],["Хуудасны дугаар яагаад миний мусхафтай таарахгүй байна?","Энэ сайт Мадина мусхафын 604 хуудасны хуваалтыг ашигладаг."]],
 helpTx:["Айлдвар дээр дарж сонсох, хуулах, хадгалах, хуваалцах, тэмдэглэл бичих цэсийг нээнэ.","Компьютер дээр айлдвар дээр давхар дарвал тэндээс уншиж эхэлнэ.","Ctrl (⌘) дарж байгаад олон айлдвар, Shift дарж байгаад хүрээг сонгоно. Утсан дээр «Олон айлдвар сонгох»-ыг ашиглана.","Утсан дээр хуудсыг баруун тийш шудрахад дараагийн хуудас, зүүн тийш өмнөх хуудас нээгдэнэ.","Хуудас бүрийг «Уншсан» гэж тэмдэглэн хатмын явцаа хянана."],
 keys:[["← / →","Дараагийн / өмнөх хуудас"],["Space","Сонсох / зогсоох"],["/","Хайлт"],["Esc","Цонх хаах"]]},
-en:{vid:"Video",vidSub:"Watch each surah with Mongolian translation",vidAll:"All videos",ytOpen:"Watch on YouTube",follow2:"Follow us",musL:"Mushaf",musMed:"Madinah",musTr:"Ottoman style",musErr:"Could not load the mushaf pages. Check your connection.",qcfL:"Printed Madinah mushaf page (15 lines)",app:"The Holy Qur'an",home:"Home",read:"Read",search:"Search",surahs:"Surahs",juzs:"Juz",saved:"Saved",notes:"Notes",help:"Help",settings:"Settings",
+en:{img:"Image",imgT:"Verse image",imgDl:"Download",imgSh:"Share",stNavy:"Blue",stPaper:"Paper",stGreen:"Green",imgLong:"Too long — select fewer verses",imgFmt:"Size",imgSt:"Colour",hz:"Memorize",hzOn:"Memorize mode",hzHint:"Tap a hidden verse to reveal it",hzAll:"Show all",hzHide:"Hide again",hzOff:"Close",vid:"Video",vidSub:"Watch each surah with Mongolian translation",vidAll:"All videos",ytOpen:"Watch on YouTube",follow2:"Follow us",musL:"Mushaf",musMed:"Madinah",musTr:"Ottoman style",musErr:"Could not load the mushaf pages. Check your connection.",qcfL:"Printed Madinah mushaf page (15 lines)",app:"The Holy Qur'an",home:"Home",read:"Read",search:"Search",surahs:"Surahs",juzs:"Juz",saved:"Saved",notes:"Notes",help:"Help",settings:"Settings",
 elifba:"Alphabet",dict:"Qur'an dictionary",topics:"Topic index",intro:"Introduction",books:"Library",
 page:"Page",juz:"Juz",ayah:"Verse",surah:"Surah",ayahs:"verses",quran:"Qur'an",both:"Both",meal:"Translation",cmp:"Compare",
 bm:"Bookmark this place",bmSet:"Bookmark set",cont:"Continue reading",bmGo:"Go to bookmark",hatim:"Khatm",hatimP:"pages read",
@@ -91,7 +91,7 @@ for(const l of ['kk','ky'])T[l]=Object.assign({},T.en,I18X[l].T);
 /* ---------- storage ---------- */
 const LS={get(k,d){try{const v=localStorage.getItem('qk_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('qk_'+k,JSON.stringify(v))}catch(e){}}};
 const FONTS_OK=['qcf','amiri','sch','amiri2'];
-const DEF={qcf:true,theme:'light',fs:100,lh:2.3,font:'qcf',mfs:16,view:'quran',lang:'mn',meal:'',dbl:false,flip:true,rec:'ar.hudhaify',rate:1,repA:1,repR:1,range:'all',follow:true,plMin:false,cap:true};
+const DEF={qcf:true,theme:'light',fs:100,lh:2.3,font:'qcf',mfs:16,view:'quran',lang:'mn',meal:'',dbl:false,flip:true,rec:'ar.hudhaify',rate:1,repA:1,repR:1,range:'all',follow:true,plMin:false,cap:true,hifz:false};
 let S=Object.assign({},DEF,LS.get('set',{}));if(S.view==='cmp')S.view='both';if(!FONTS_OK.includes(S.font))S.font='qcf';if(S.lang==='tr')S.lang='mn';
 /* v6 tek seferlik: mushaf hattı ve tek sayfa yeni varsayılan */if((S.setV|0)<2){S.font='qcf';S.dbl=false;S.setV=2}
 /* ikinci mushaf (Osmanlı hattı, 604 sayfa; sayfa resmi + âyet alanları data/trm.json). P/PFIRST seçili mushafa göre */
@@ -131,7 +131,7 @@ async function idbSet(k,v){try{const db=await idb();await new Promise(r=>{const 
 /* ---------- icons ---------- */
 const IC={vol:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12"/>',cdn:'<path d="M6 9l6 6 6-6"/>',cup:'<path d="M6 15l6-6 6 6"/>',cc:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 11h10M7 15h6"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',book:'<path d="M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5c-3-.5-6 0-8 1.5z"/><path d="M12 6v14.5"/>',list:'<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',bm:'<path d="M6 3h12v18l-6-4-6 4z"/>',star:'<path d="M12 3l2.8 6 6.2.6-4.8 4.2 1.4 6.2L12 16.8 6.4 20l1.4-6.2L3 9.6 9.2 9z"/>',note:'<path d="M5 3h10l4 4v14H5z"/><path d="M14 3v5h5M8 13h8M8 17h5"/>',copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h8"/>',set:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',fs:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',cl:'<path d="M15 5l-7 7 7 7"/>',cr:'<path d="M9 5l7 7-7 7"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 0c0 2-2.5 2-2.5 4M12 17h.01"/>',check:'<path d="M5 12l5 5 9-10"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',up:'<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>',
 dbl:'<rect x="2.5" y="5" width="8.5" height="14" rx="1.2"/><rect x="13" y="5" width="8.5" height="14" rx="1.2"/>',zoom:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/>',ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>',lib:'<path d="M4 4h4v16H4zM10 4h4v16h-4zM15 5.2l3.6-1 3.3 15.3-3.6 1z"/>',abc:'<text x="12" y="17.4" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor" stroke="none" style="font-family:Amiri,\'Amiri Quran\',serif">ا ب</text>',dict:'<path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h11"/><path d="M9 8h6"/>',tag:'<rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>',kb:'<rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',sel:'<rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M15 17.5l2 2 3.5-4"/>',sv:'<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>',
-play:'<path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/>',yt:'<path d="M21.6 7.2a2.6 2.6 0 00-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 002.4 7.2 27 27 0 002 12a27 27 0 00.4 4.8 2.6 2.6 0 001.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 001.8-1.8A27 27 0 0022 12a27 27 0 00-.4-4.8z" fill="currentColor" stroke="none"/><path d="M10 15.2V8.8l5.4 3.2z" fill="#fff" stroke="none"/>',fb:'<path d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.6C16.6 2.5 15.6 2.4 14.4 2.4 11.9 2.4 10.4 3.9 10.4 6.6v1.9H7.8v3.2h2.6v9.9H14v-9.9h2.7l.4-3.2z" fill="currentColor" stroke="none"/>',ig:'<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/>',pause:'<path d="M7 4.5h3.5v15H7zM13.5 4.5H17v15h-3.5z" fill="currentColor"/>',prevT:'<path d="M18 5v14l-9-7zM6 5v14"/>',nextT:'<path d="M6 5v14l9-7zM18 5v14"/>',dots:'<circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/>',share:'<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',head:'<path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>',rep:'<path d="M4 11V9a3 3 0 013-3h12M16 3l3 3-3 3M20 13v2a3 3 0 01-3 3H5M8 21l-3-3 3-3"/>',dl:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'};
+img:'<rect x="3.5" y="4.5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="10" r="1.8" fill="currentColor"/><path d="M4 18l5.5-5.5 4 4 2.5-2.5 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',hz:'<path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 20L20 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',play:'<path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/>',yt:'<path d="M21.6 7.2a2.6 2.6 0 00-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 002.4 7.2 27 27 0 002 12a27 27 0 00.4 4.8 2.6 2.6 0 001.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 001.8-1.8A27 27 0 0022 12a27 27 0 00-.4-4.8z" fill="currentColor" stroke="none"/><path d="M10 15.2V8.8l5.4 3.2z" fill="#fff" stroke="none"/>',fb:'<path d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.6C16.6 2.5 15.6 2.4 14.4 2.4 11.9 2.4 10.4 3.9 10.4 6.6v1.9H7.8v3.2h2.6v9.9H14v-9.9h2.7l.4-3.2z" fill="currentColor" stroke="none"/>',ig:'<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/>',pause:'<path d="M7 4.5h3.5v15H7zM13.5 4.5H17v15h-3.5z" fill="currentColor"/>',prevT:'<path d="M18 5v14l-9-7zM6 5v14"/>',nextT:'<path d="M6 5v14l9-7zM18 5v14"/>',dots:'<circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/>',share:'<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',head:'<path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>',rep:'<path d="M4 11V9a3 3 0 013-3h12M16 3l3 3-3 3M20 13v2a3 3 0 01-3 3H5M8 21l-3-3 3-3"/>',dl:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'};
 const ic=(n,s)=>`<svg class="i" viewBox="0 0 24 24"${s?` style="width:${s}px;height:${s}px"`:''}>${IC[n]}</svg>`;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -141,7 +141,7 @@ let VIEW='home', PAGE=Math.min(604,Math.max(1,LAST|0||1)), SEL=-1, MSEL=null, FL
 const isDbl=()=>S.dbl&&S.view==='quran'&&innerWidth>=1500&&!isTR();
 
 function applySet(){
-  document.documentElement.dataset.theme=S.theme;
+  document.documentElement.dataset.theme=S.theme;document.body.classList.toggle('hz',!!S.hifz);
   const r=document.documentElement.style;
   r.setProperty('--arfs',(30*S.fs/100)+'px');r.setProperty('--arlh',S.lh);r.setProperty('--mfs',S.mfs+'px');r.setProperty('--arfont',FONTS[S.font]||FONTS.amiri);
   document.documentElement.lang=S.lang;LS.set('set',S);
@@ -244,14 +244,14 @@ function mealOf(i){const m=curMeal();if(!m)return `<span class="nomeal">${t('loa
   if(m.miss.has(i))return '';   /* basılı mealde olmayan âyet: boş */
   const x=mealTxt(i,m);if(!x)return `<span class="nomeal">${MEALS_LOADED?t('noMeal'):t('loading')}</span>`;
   const fn=m.notes[i];return esc(x)+(fn&&fn.length?`<details class="fnd"><summary>${t('fnotes')} (${fn.length})</summary><ol>${fn.map(n=>`<li>${esc(n)}</li>`).join('')}</ol></details>`:'')}
-function cls(i){return (i===SEL?' sel':'')+(MSEL&&MSEL.has(i)?' ms':'')+(PL.cur===i?' pl':'')}
+function cls(i){return (REV.has(i)?' rv':'')+(i===SEL?' sel':'')+(MSEL&&MSEL.has(i)?' ms':'')+(PL.cur===i?' pl':'')}
 function trImg(k){const d=TRM.pg[k];let h='';const f=x=>x.toFixed(2);
   for(const [g,rs] of d.a)for(const r of rs)h+=`<span class="ts${cls(g)}" data-i="${g}" style="left:${r[0]}%;top:${r[1]}%;width:${f(r[2]-r[0])}%;height:${f(r[3]-r[1])}%"></span>`;
   if(d.w)for(const [g,ws] of d.w)ws.forEach((r,k)=>{h+=`<span class="tw" data-i="${g}" data-w="${k}" style="left:${r[0]}%;top:${r[1]}%;width:${f(r[2]-r[0])}%;height:${f(r[3]-r[1])}%"></span>`});
   for(const b of d.b)h+=`<span class="tb${PL.inBism&&PL.cur>=0&&SUR[PL.cur]+1===b[0]?' pl':''}" data-bs="${b[0]}" style="left:${b[1]}%;top:${b[2]}%;width:${f(b[3]-b[1])}%;height:${f(b[4]-b[2])}%"></span>`;
   return `<div class="trim${k<=2?' op':''}" style="--ar:${TRM.ar}"><div class="trin"><img src="mushaf/tr/${pad3(k)}.webp" alt="" decoding="async"><div class="tov">${h}</div></div></div>`}
 function trPage(pg){const ks=pg===1?[1,2]:[pg+1];return `<div class="trpg${ks.length>1?' two':''}">${ks.map(trImg).join('')}</div>`}
-let TRHV=-1;document.addEventListener('mouseover',e=>{const x=e.target.closest&&e.target.closest('.ts');const i=x?+x.dataset.i:-1;if(i===TRHV)return;
+const REV=new Set();let TRHV=-1;document.addEventListener('mouseover',e=>{const x=e.target.closest&&e.target.closest('.ts');const i=x?+x.dataset.i:-1;if(i===TRHV)return;
   document.querySelectorAll('#v-read .ts.hv').forEach(z=>z.classList.remove('hv'));TRHV=i;if(i>=0)document.querySelectorAll(`#v-read .ts[data-i="${i}"]`).forEach(z=>z.classList.add('hv'))});
 function trBism(){let on=false;document.querySelectorAll('#v-read .tb').forEach(e=>{const v=PL.inBism&&PL.cur>=0&&+e.dataset.bs===SUR[PL.cur]+1;e.classList.toggle('pl',v);on=on||v});if(on)document.querySelectorAll('#v-read .ts.pl').forEach(e=>e.classList.remove('pl'))}
 function pageBody(pg){
@@ -313,9 +313,9 @@ function renderPage(){
   const dbl=isDbl();if(dbl&&PAGE%2===0)PAGE--;
   const rd=isRead(PAGE);
   const pages=dbl&&PAGE<604?`<div class="dbl">${pageBody(PAGE)}${pageBody(PAGE+1)}</div>`:pageBody(PAGE);
-  $('v-read').innerHTML=mealHead()+`<div id="pgwrap" class="${FLIPDIR>0?'flip-n':FLIPDIR<0?'flip-p':''}">${pages}</div>
-  <div class="pfoot"><button class="chip${rd?' on':''}" data-act="read">${ic('check',18)} ${rd?t('isRead'):t('markRead')}</button><button class="chip${BM&&BM.p===PAGE?' on':''}" data-act="bm">${ic('bm',18)} ${t('bmHere')}</button><button class="chip${MSEL?' on':''}" data-act="multi">${ic('sel',18)} ${t('multi')}</button><button class="chip" data-act="saveMenu">${ic('star',18)} ${t('saveT')}</button>${(()=>{const s=SUR[PFIRST[PAGE]]+1;return YTV[s]&&!INL?`<button class="chip" data-act="ytv" data-s="${s}">${ic('yt',18)} ${t('vid')} · ${esc(sn(s))}</button>`:''})()}<span class="chip" style="cursor:default">${t('page')} ${PAGE}${dbl&&PAGE<604?'–'+(PAGE+1):''} ${t('of')} 604 · ${t('juz')} ${J[PFIRST[PAGE]]}</span></div>`;
-  FLIPDIR=0;
+  $('v-read').innerHTML=mealHead()+hzBar()+`<div id="pgwrap" class="${FLIPDIR>0?'flip-n':FLIPDIR<0?'flip-p':''}">${pages}</div>
+  <div class="pfoot"><button class="chip${rd?' on':''}" data-act="read">${ic('check',18)} ${rd?t('isRead'):t('markRead')}</button><button class="chip${BM&&BM.p===PAGE?' on':''}" data-act="bm">${ic('bm',18)} ${t('bmHere')}</button><button class="chip${MSEL?' on':''}" data-act="multi">${ic('sel',18)} ${t('multi')}</button><button class="chip" data-act="saveMenu">${ic('star',18)} ${t('saveT')}</button><button class="chip${S.hifz?' on':''}" data-act="hzT">${ic('hz',18)} ${t('hz')}</button>${(()=>{const s=SUR[PFIRST[PAGE]]+1;return YTV[s]&&!INL?`<button class="chip" data-act="ytv" data-s="${s}">${ic('yt',18)} ${t('vid')} · ${esc(sn(s))}</button>`:''})()}<span class="chip" style="cursor:default">${t('page')} ${PAGE}${dbl&&PAGE<604?'–'+(PAGE+1):''} ${t('of')} 604 · ${t('juz')} ${J[PFIRST[PAGE]]}</span></div>`;
+  FLIPDIR=0;updHz();
   document.querySelectorAll('#v-read [data-qp]').forEach(el=>fillQCF(el,+el.dataset.qp));
   if(isTR()&&S.view==='quran')[PAGE+1,PAGE-1].forEach(x=>{if(x>=1&&x<=604)(x===1?[1,2]:[x+1]).forEach(k=>{const im=new Image();im.src=`mushaf/tr/${pad3(k)}.webp`})});
   if(useQF())upgradeFlow($('pgwrap'));
@@ -693,7 +693,7 @@ function openSheet(i){
   <div class="ar" style="text-align:right;text-align-last:auto;font-size:calc(var(--arfs)*.9)">${D.t[i]} <span class="am">${arD(a)}</span></div>
   ${mealsBlock}
   ${NOTES[i]?`<div class="mt" style="white-space:pre-wrap;margin-top:10px;border-left:3px solid var(--gold);padding-left:10px;font-size:14px">${esc(NOTES[i])}</div>`:''}
-  <div class="acts"><button data-act="plAy" data-i="${i}">${ic('play')}${t('play')}</button><button data-act="cpy" data-i="${i}">${ic('copy')}${t('copy')}</button><button data-act="sv" data-i="${i}" class="${sv?'on':''}">${ic('star')}${sv?t('unsave'):t('save')}</button><button data-act="shr" data-i="${i}">${ic('share')}${t('share')}</button><button data-act="nt" data-i="${i}">${ic('note')}${t('note')}</button><button data-act="bma" data-i="${i}">${ic('bm')}${t('bmHere')}</button>
+  <div class="acts"><button data-act="plAy" data-i="${i}">${ic('play')}${t('play')}</button><button data-act="cpy" data-i="${i}">${ic('copy')}${t('copy')}</button><button data-act="sv" data-i="${i}" class="${sv?'on':''}">${ic('star')}${sv?t('unsave'):t('save')}</button><button data-act="shr" data-i="${i}">${ic('share')}${t('share')}</button><button data-act="aimg" data-i="${i}">${ic('img')}${t('img')}</button><button data-act="nt" data-i="${i}">${ic('note')}${t('note')}</button><button data-act="bma" data-i="${i}">${ic('bm')}${t('bmHere')}</button>
   ${VIEW==='read'?`<button data-act="multiFrom" data-i="${i}">${ic('sel')}${t('multi')}</button>`:`<button data-act="goAy" data-i="${i}">${ic('book')}${t('read')}</button>`}</div>
 `;
   openOv();$('sheet').classList.add('on');
@@ -706,7 +706,7 @@ function moreMenu(){
   <button data-act="bmNow">${ic('bm')}<span>${t('bmHere')}</span></button><button data-act="saveMenu">${ic('star')}<span>${t('saveT')}</span></button>
   <button data-go="saved">${ic('star')}<span>${t('saved')}</span></button><button data-go="notes">${ic('note')}<span>${t('notes')}</span></button>
   <button data-act="copyM">${ic('copy')}<span>${t('copy')}</span></button><button data-act="shrPage">${ic('share')}<span>${t('share')}</span></button>
-  <button data-act="multi">${ic('sel')}<span>${t('multi')}</span></button><button data-act="plList">${ic('list')}<span>${t('plist')}</span></button>
+  <button data-act="multi">${ic('sel')}<span>${t('multi')}</span></button><button data-act="hzT" class="${S.hifz?'on':''}">${ic('hz')}<span>${t('hz')}</span></button><button data-act="plList">${ic('list')}<span>${t('plist')}</span></button>
   <button data-act="setM">${ic('set')}<span>${t('settings')}</span></button><button data-act="fsT">${ic('fs')}<span>${t('fs')}</span></button></div>`)}
 function settingsModal(){
   const th=[['light','#fffaf0'],['dark','#151d19'],['sepia','#f5e9cf'],['classic','#0b4a3b']];
@@ -779,6 +779,61 @@ function doExport(kind,fmt){let ids,title;
     download(`ariun-kuran-${kind}-${stamp}.csv`,'text/csv;charset=utf-8','﻿'+head+'\r\n'+body)}
   else{const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>${esc(title)}</title><style>body{font-family:Calibri,Arial}td,th{border:1px solid #999;padding:6px;vertical-align:top}.ar{font-family:'Traditional Arabic','Amiri',serif;font-size:18pt;direction:rtl;text-align:right}table{border-collapse:collapse;width:100%}</style></head><body><h2>${esc(t('app'))} — ${esc(title)}</h2><table><tr><th>${esc(t('ayah'))}</th><th>Arabic</th>${MEALS.map(m=>`<th>${esc(m.name)}</th>`).join('')}${wn?`<th>${esc(t('note'))}</th>`:''}</tr>${rows.map(r=>`<tr><td>${esc(r.ref)}</td><td class="ar">${esc(r.ar)}</td>${r.meals.map(x=>`<td>${esc(x)}</td>`).join('')}${wn?`<td>${esc(r.note)}</td>`:''}</tr>`).join('')}</table></body></html>`;
     download(`ariun-kuran-${kind}-${stamp}.doc`,'application/msword',html)}}
+function hzBar(){if(!S.hifz)return '';const n=new Set([...document.querySelectorAll('#v-read [data-i]')].map(e=>+e.dataset.i));
+  return `<div class="hzb">${ic('hz',18)}<span><b>${t('hzOn')}</b> · ${t('hzHint')}</span><button data-act="hzAll" id="hzAllB">${t('hzAll')}</button><button data-act="hzT">${t('hzOff')}</button></div>`}
+const hzIds=()=>{const a=[],p2=isDbl()&&PAGE<604?PAGE+1:PAGE;for(let i=0;i<P.length;i++)if(P[i]>=PAGE&&P[i]<=p2)a.push(i);return a};
+function updHz(){const b=$('hzAllB');if(!b)return;const all=hzIds().every(i=>REV.has(i));b.textContent=all?t('hzHide'):t('hzAll');if(all)b.dataset.h='1';else delete b.dataset.h}
+/* ---------- verse image ---------- */
+let IMGO=Object.assign({f:'45',c:'navy'},LS.get('imgo',{})),IMGIDS=[],IMGC=null;
+const IMGST={navy:{bg:['#0f1b38','#1f3266'],fr:'#c9a24a',ar:'#f3e3b5',ml:'#e9edf6',sub:'#c9a24a',ft:'#aab6d3'},
+  paper:{bg:['#fbf4e2','#f1e4c4'],fr:'#b08a3a',ar:'#16264d',ml:'#2a2a2a',sub:'#8a6a26',ft:'#7a6a4a'},
+  green:{bg:['#0a3a2f','#14584a'],fr:'#d2ac55',ar:'#f6e7bd',ml:'#e8f1ec',sub:'#d2ac55',ft:'#a9c7bb'}};
+function ayImg(ids){ids=[...ids].sort((a,b)=>a-b);ids=ids.filter(i=>SUR[i]===SUR[ids[0]]);if(ids.length>12){toast(t('imgLong'));return}IMGIDS=ids;
+  const [s,a]=sa(ids[0]);const o=(k,v,l)=>`<button data-act="imgO" data-k="${k}" data-v="${v}" class="${IMGO[k]===v?'on':''}">${l}</button>`;
+  modal(`<div class="hd"><b>${t('imgT')} · ${esc(refRange(ids))}</b><button class="ib" data-act="close">${ic('x')}</button></div>
+  <div class="aiw"><div class="aip"><canvas id="aiCv"></canvas></div><div class="aio">
+  <label>${t('imgFmt')}</label><div class="seg">${o('f','11','1:1')}${o('f','45','4:5')}${o('f','916','9:16')}</div>
+  <label>${t('imgSt')}</label><div class="seg">${o('c','navy',t('stNavy'))}${o('c','paper',t('stPaper'))}${o('c','green',t('stGreen'))}</div>
+  <div class="aib"><button class="btn" data-act="imgSh">${ic('share')} ${t('imgSh')}</button><button class="btn s" data-act="imgDl">${ic('dl')} ${t('imgDl')}</button></div></div></div>`,'wide');
+  drawImg()}
+function wrapT(c,words,maxW,join){const lines=[];let cur='';for(const w of words){const tr=cur?cur+join+w:w;if(cur&&c.measureText(tr).width>maxW){lines.push(cur);cur=w}else cur=tr}if(cur)lines.push(cur);return lines}
+async function drawImg(){const ids=IMGIDS;if(!ids.length)return;const cv=$('aiCv');if(!cv)return;
+  document.querySelectorAll('[data-act="imgO"]').forEach(b=>b.classList.toggle('on',IMGO[b.dataset.k]===b.dataset.v));
+  const W=1080,H={11:1080,45:1350,916:1920}[IMGO.f]||1350,st=IMGST[IMGO.c]||IMGST.navy;
+  const [s1]=sa(ids[0]);
+  const arTxt=ids.map(i=>`${D.t[i]} ﴿${arD(sa(i)[1])}﴾`).join(' ');
+  const ml=[];for(const i of ids){const m=mealTxt(i);if(m&&!ml.some(x=>x[1]===m))ml.push([sa(i)[1],m])}
+  const mlTxt=ml.map(([a,m])=>ids.length>1?`(${a}) ${m}`:m).join(' ');
+  const ttl=`${sn(s1)} · ${refRange(ids).replace(sn(s1)+' ','')}`,brand=S.lang==='en'?'Kuran Sudar':'Куран Судар';
+  try{await Promise.race([Promise.all([document.fonts.load('60px "Amiri Quran"',arTxt),document.fonts.load('40px Literata',mlTxt||'а'),document.fonts.load('600 40px "Cormorant Garamond"',ttl),document.fonts.load('500 30px "Golos Text"','kuransudar.com')]),new Promise(r=>setTimeout(r,2500))])}catch(e){}
+  if(IMGIDS!==ids)return;
+  cv.width=W;cv.height=H;const c=cv.getContext('2d');
+  const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,st.bg[0]);g.addColorStop(1,st.bg[1]);c.fillStyle=g;c.fillRect(0,0,W,H);
+  const M=48;c.strokeStyle=st.fr;c.lineWidth=3;c.strokeRect(M,M,W-2*M,H-2*M);c.lineWidth=1.2;c.strokeRect(M+12,M+12,W-2*M-24,H-2*M-24);
+  c.fillStyle=st.fr;for(const [x,y] of [[M,M],[W-M,M],[M,H-M],[W-M,H-M]]){c.save();c.translate(x,y);c.rotate(Math.PI/4);c.fillRect(-11,-11,22,22);c.restore()}
+  c.textAlign='center';c.textBaseline='alphabetic';
+  c.fillStyle=st.sub;c.font='600 46px "Cormorant Garamond",Georgia,serif';c.fillText(ttl,W/2,M+92);
+  c.fillRect(W/2-60,M+116,120,2);
+  c.fillStyle=st.ft;c.font='500 28px "Golos Text",sans-serif';c.fillText(`${brand} · kuransudar.com`,W/2,H-M-44);
+  const top=M+160,bot=H-M-100,avail=bot-top,maxW=W-2*M-110;
+  const isAr=ch=>/[\u0621-\u064A\u0671-\u06D3]/.test(ch);const arW=[];for(const w of arTxt.split(/\s+/)){if(arW.length&&!isAr(w)&&!/^﴿/.test(w))arW[arW.length-1]+=' '+w;else arW.push(w)}
+  const mlW=mlTxt.split(/\s+/).filter(Boolean);
+  let lay=null;for(let k=1.6;k>=0.34;k-=0.03){const af=Math.round(66*k),mf=Math.round(38*Math.min(1.3,k*1.15));
+    c.font=`${af}px "Amiri Quran",serif`;c.direction='rtl';const al=wrapT(c,arW,maxW,' ');c.direction='ltr';
+    c.font=`${mf}px Literata,Georgia,serif`;const mlL=mlW.length?wrapT(c,mlW,maxW,' '):[];
+    const alh=af*2.05,mlh=mf*1.5,gap=mlL.length?Math.max(40,af*0.9):0,h=al.length*alh+gap+mlL.length*mlh;
+    lay={af,mf,al,mlL,alh,mlh,gap,h};if(h<=avail)break;if(k<0.37){lay.over=true}}
+  if(lay.over&&ids.length>1){toast(t('imgLong'))}
+  let y=top+Math.max(0,(avail-lay.h)/2);
+  c.fillStyle=st.ar;c.font=`${lay.af}px "Amiri Quran",serif`;c.direction='rtl';
+  for(const l of lay.al){c.fillText(l,W/2,y+lay.alh*0.68);y+=lay.alh}c.direction='ltr';
+  if(lay.mlL.length){y+=lay.gap/2;c.fillStyle=st.fr;c.globalAlpha=.6;c.fillRect(W/2-90,y-1,180,1.5);c.globalAlpha=1;y+=lay.gap/2;
+    c.fillStyle=st.ml;c.font=`${lay.mf}px Literata,Georgia,serif`;for(const l of lay.mlL){c.fillText(l,W/2,y+lay.mlh*0.72);y+=lay.mlh}}
+  IMGC=cv}
+function imgSave(share){const cv=IMGC;if(!cv)return;const [s,a]=sa(IMGIDS[0]);const nm=`kuransudar-${s}-${a}${IMGIDS.length>1?'-'+sa(IMGIDS[IMGIDS.length-1])[1]:''}.png`;
+  cv.toBlob(b=>{if(!b)return;const f=new File([b],nm,{type:'image/png'});
+    try{if(share&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:t('app')}).catch(()=>{});return}}catch(e){}
+    const u=URL.createObjectURL(b);const x=document.createElement('a');x.href=u;x.download=nm;document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)},'image/png')}
 function shareLink(hash){return location.href.split('#')[0]+'#'+hash}
 function doShare(text,hash){const url=shareLink(hash);const data={title:t('app'),text,url};
   try{if(navigator.share&&!INL){navigator.share(data).catch(()=>{});return}}catch(e){}
@@ -789,7 +844,7 @@ let tt;function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on'
 function startMulti(first){MSEL=new Set(first!=null?[first]:[]);LASTMS=first!=null?first:-1;closeAll();if(VIEW==='read')renderPage();updSelbar()}
 function endMulti(){if(!MSEL)return;MSEL=null;$('selbar').classList.remove('on');if(VIEW==='read')renderPage()}
 function updSelbar(){const b=$('selbar');if(!MSEL){b.classList.remove('on');return}
-  b.innerHTML=`<b>${MSEL.size?MSEL.size+' '+t('nsel'):t('selHint')}</b><button data-act="mplay">${t('play')}</button><button data-act="mcopy">${t('copy')}</button><button data-act="msave">${t('save')}</button><button data-act="mshare">${t('share')}</button><button data-act="mend">✕</button>`;b.classList.add('on')}
+  b.innerHTML=`<b>${MSEL.size?MSEL.size+' '+t('nsel'):t('selHint')}</b><button data-act="mplay">${t('play')}</button><button data-act="mcopy">${t('copy')}</button><button data-act="msave">${t('save')}</button><button data-act="mshare">${t('share')}</button><button data-act="mimg">${t('img')}</button><button data-act="mend">✕</button>`;b.classList.add('on')}
 function toggleMulti(i){if(MSEL.has(i))MSEL.delete(i);else MSEL.add(i);LASTMS=i;document.querySelectorAll(`#v-read [data-i="${i}"]`).forEach(e=>e.classList.toggle('ms',MSEL.has(i)));updSelbar()}
 function rangeMulti(i){const from=LASTMS>=0?LASTMS:(SEL>=0?SEL:i);if(!MSEL)MSEL=new Set();const a=Math.min(from,i),b=Math.max(from,i);for(let x=a;x<=b;x++)MSEL.add(x);LASTMS=i;if(VIEW==='read')renderPage();updSelbar()}
 
@@ -843,6 +898,12 @@ document.addEventListener('click',e=>{
     else if(a==='sv'){const k3=SV.a.indexOf(i);if(k3>=0)SV.a.splice(k3,1);else SV.a.push(i);saveSV();openSheet(i)}
     else if(a==='saveMenu')saveMenu();
     else if(a==='shr'){const [s,ay]=sa(i);doShare(`${D.t[i]}\n${mealTxt(i)}\n— ${sn(s)} ${s}:${ay}`,`a-${s}-${ay}`)}
+    else if(a==='aimg'){ayImg([i])}
+    else if(a==='mimg'){const ids=selIds();if(ids.length)ayImg(ids)}
+    else if(a==='imgO'){IMGO[act.dataset.k]=act.dataset.v;LS.set('imgo',IMGO);drawImg()}
+    else if(a==='imgDl'){imgSave(false)}else if(a==='imgSh'){imgSave(true)}
+    else if(a==='hzT'){S.hifz=!S.hifz;REV.clear();applySet();closeAll();if(S.hifz&&VIEW!=='read')goPage(PAGE);else rerender()}
+    else if(a==='hzAll'){const show=!act.dataset.h;REV.clear();if(show)hzIds().forEach(i=>REV.add(i));rerender();updHz()}
     else if(a==='shrPage'){closeAll();doShare(`${t('app')} — ${t('page')} ${PAGE}`,`p-${PAGE}`)}
     else if(a==='nt')noteModal(i);
     else if(a==='goAy'){closeAll();goAyah(i)}
@@ -878,7 +939,8 @@ document.addEventListener('click',e=>{
     return}
   const sc=e.target.closest('[data-s]');if(sc){goAyah(START[+sc.dataset.s-1]);return}
   const di=e.target.closest('[data-i]');if(di){const i=+di.dataset.i;
-    if(di.matches('.ay,.it,.qw')){
+    if(di.matches('.ay,.it,.qw,.ts')){
+      if(S.hifz&&VIEW==='read'&&!MSEL&&!REV.has(i)&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){REV.add(i);document.querySelectorAll(`#v-read [data-i="${i}"]`).forEach(x=>x.classList.add('rv'));updHz();return}
       if(e.ctrlKey||e.metaKey){if(!MSEL){MSEL=new Set();updSelbar()}toggleMulti(i);return}
       if(e.shiftKey){rangeMulti(i);return}
       if(MSEL){toggleMulti(i);return}

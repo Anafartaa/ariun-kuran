@@ -196,6 +196,14 @@ Birebir kopya değil, daha iyisi isteniyor. Diyanet logosu ve adı kullanılmıy
   JSON-LD `sameAs`. Gizlilik listesine YouTube satırı. Kanalda yinelenen yüklemeler: 87, 90, 93 (×3), 95, 96 (ilk geçen kullanıldı).
 - Sure sayfası düzeltmesi: «Аудио тоглуулж чадсангүй» uyarısı CSS önceliği yüzünden hep görünüyordu (`#bar #er`).
 
+## Ayet görseli + ezber modu (18.12.2026, kullanıcı isteği)
+- Ayet görseli (`ayImg`, `drawImg`, `imgSave`): âyet menüsünde «Зураг», çoklu seçimde de (en çok 12 âyet, yalnız ilk surenin âyetleri).
+  Canvas 1080 geniş; boy 1:1 / 4:5 / 9:16; renk navy/paper/green (`IMGST`, seçim LS `imgo`). Arapça Amiri Quran + ﴿no﴾, altında seçili meal (`mealTxt`,
+  aynı birleşik metin bir kez), altta «Куран Судар · kuransudar.com». Yazı boyu sığana kadar küçülür/büyür. Paylaş: `navigator.share` dosya, yoksa PNG indirir.
+- Ezber modu (`S.hifz`, body `.hz`): okuma ekranında Arapça bulanık (Medine `.qw`/`.ay`/`.it .ar`); Osmanlı mushafta `.ts` alanları parşömen rengiyle örtülür.
+  Dokununca âyet açılır (`REV`, `.rv`), açık âyete dokununca normal menü. Üstte `.hzb` çubuğu: Бүгдийг нээх / Дахин нуух (`hzIds` = sayfadaki âyetler), Хаах.
+  Aç/kapa: sayfa altı çipi ve «…» menüsü (`hzT`). Osmanlı mushafta âyete dokununca artık menü açılıyor (`.ts` tıklama listesine eklendi).
+
 ## Ses ve izinler (10.11.2026)
 - Kural: yalnızca kullanım izni açıkça yazılı kayıtlar. Dayanak: alquran.cloud şartları §IV (son güncelleme 14.06.2026):
   kayıtlar hafızlar/vârislerince ücretsiz, ticari olmayan yeniden dağıtım için lisanslı; akış/gömme/indirme serbest.
