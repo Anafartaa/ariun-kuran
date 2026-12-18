@@ -347,18 +347,22 @@ let DEFERRED_INSTALL=null;
 function renderHome(){
   const d=new Date();const seed=(d.getFullYear()*372+d.getMonth()*31+d.getDate())*2654435761>>>0;const vi=seed%N;const [vs,va]=sa(vi);
   let n=0;for(let p=1;p<=604;p++)if(isRead(p))n++;
-  const quick=[36,67,18,55,56,1,2,112].map(s=>sCard(s)).join('');
   const cards=[['read','book','quran'],['meal','note','meal'],['surahs','list','surahs'],['juz','layers','juzs'],['elifba','abc','elifba'],['topics','tag','topics']];
   const vt=mealTxt(vi);
-  $('v-home').innerHTML=`<div class="hero"><div class="ttl">${BISM}</div><p>${t('welcome')}</p>
+  const li=PFIRST[Math.min(604,Math.max(1,LAST|0||1))],ls=li>=0?SUR[li]+1:1;
+  $('v-home').innerHTML=`<div class="hero"><div class="eyb"><span>${S.lang==='en'?'Kuran Sudar':'Куран Судар'}</span></div><div class="ttl">${BISM}</div><p>${t('welcome')}</p>
   <div class="btns"><button data-act="cont">${t('cont')} · ${t('page')} ${LAST}</button>${BM?`<button class="g" data-act="bmgo">${ic('bm',16)} ${t('bmGo')} · ${BM.p}</button>`:''}</div>
   <form class="hsearch" id="hs"><input id="hsq" placeholder="${t('searchPh')}" autocomplete="off"><button type="submit" aria-label="${t('search')}">${ic('search')}</button></form></div>
   <div class="cards6">${cards.map(c=>`<button class="c6" ${c[0]==='meal'?'data-act="mealview"':`data-go="${c[0]}"`}><span class="ic">${ic(c[1],24)}</span>${t(c[2])}</button>`).join('')}</div>
-  <div class="two"><div class="card"><b>${t('hatim')}</b><div class="muted" style="font-size:13px;margin-top:4px">${n} / 604 ${t('hatimP')}</div><div class="bar" style="height:9px;margin-top:10px"><i style="width:${n/604*100}%"></i></div></div>
-  <div class="card votd" data-i="${vi}" style="cursor:pointer"><b>${t('votd')}</b> <span class="muted" style="font-size:13px">· ${esc(sn(vs))} ${vs}:${va}</span><div class="ar">${D.t[vi]}</div>${vt?`<div class="mt">${esc(vt)}</div>`:''}</div></div>
+  <div class="two"><div class="col">
+  <div class="card ccard"><div class="cch"><span class="cca">${ls}</span><div class="cct"><small>${t('cont')}</small><b>${esc(sn(ls))}</b><span>${t('page')} ${LAST} · ${t('juz')} ${li>=0?J[li]:1}</span></div><span class="ccar">${D.an[ls-1]}</span></div>
+  <div class="ccp"><span>${t('hatim')}</span><span>${n} / 604</span></div><div class="bar"><i style="width:${n/604*100}%"></i></div>
+  <button class="btn" data-act="cont">${ic('book',16)} ${t('read')}</button></div>
+  ${INL?'':`<div class="card vidc"><div class="vidl"><span class="vidi">${ic('yt',30)}</span><div><b>${t('vid')}</b><div class="muted" style="font-size:13px;margin-top:2px">${t('vidSub')}</div></div></div><button class="btn" data-act="ytall">${ic('play',14)} ${t('vidAll')}</button>${socRow()}</div>`}</div>
+  <div class="card votd" data-i="${vi}"><div class="vh"><span class="vst">✦</span><b>${t('votd')}</b><span class="vref">${esc(sn(vs))} ${vs}:${va}</span></div><div class="ar">${D.t[vi]} <span class="am">${arD(va)}</span></div>${vt?`<div class="mt">${esc(vt)}</div>`:''}
+  <div class="vact"><button data-act="plAy" data-i="${vi}">${ic('play',16)} ${t('play')}</button>${INL?'':`<button data-act="aimg" data-i="${vi}">${ic('img',16)} ${t('img')}</button>`}<button data-act="shr" data-i="${vi}">${ic('share',16)} ${t('share')}</button></div></div></div>
   ${installCard()}
-  <div class="card vidc"><div class="vidl"><span class="vidi">${ic('yt',30)}</span><div><b>${t('vid')}</b><div class="muted" style="font-size:13px;margin-top:2px">${t('vidSub')}</div></div></div><div class="vidb"><button class="btn" data-act="ytall">${ic('play',14)} ${t('vidAll')}</button></div>${socRow()}</div>
-  <h3>${t('quick')}</h3><div class="grid">${quick}</div>
+  <div class="bkh"><h3>${t('quick')}</h3><button class="lnk" data-go="surahs">${t('surahs')} ${ic('cr',14)}</button></div><div class="qgrid">${[36,67,18,55,56,1,2,112].map(s=>`<button class="qs" data-s="${s}"><span class="qa">${D.an[s-1]}</span><b>${esc(sn(s))}</b><small>${s} · ${C[s-1]} ${t('ayahs')}</small></button>`).join('')}</div>
   ${homeShelf()}`;
   $('hs').onsubmit=e=>{e.preventDefault();SQ=$('hsq').value;show('search')};
 }

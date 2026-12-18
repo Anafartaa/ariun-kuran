@@ -207,6 +207,11 @@ Birebir kopya değil, daha iyisi isteniyor. Diyanet logosu ve adı kullanılmıy
   Dokununca âyet açılır (`REV`, `.rv`), açık âyete dokununca normal menü. Üstte `.hzb` çubuğu: Бүгдийг нээх / Дахин нуух (`hzIds` = sayfadaki âyetler), Хаах.
   Aç/kapa: sayfa altı çipi ve «…» menüsü (`hzT`). Osmanlı mushafta âyete dokununca artık menü açılıyor (`.ts` tıklama listesine eklendi).
 
+## Ana sayfa yenilendi (18.12.2026, kullanıcı: «Ana sayfayı da güzelleştir»)
+- Hero üstünde «КУРАН СУДАР» başlık çizgisi (`.eyb`). Altında sol sütun (`.col`): «kaldığın yer» kartı (`.ccard`: sure no yuvarlağı, ad, sayfa/cüz, Arapça ad,
+  hatim çubuğu, Унших) + video/sosyal kartı; sağda günün âyeti (`.votd`: başlık çizgisi, ortalı Arapça + meal, Сонсох / Зураг / Хуваалцах).
+  Telefonda tek sütun, sıra: kaldığın yer → günün âyeti → video. Popüler sureler kompakt kartlar (`.qgrid .qs`, 4/2 sütun) + «Сурегийн жагсаалт ›».
+
 ## Ses ve izinler (10.11.2026)
 - Kural: yalnızca kullanım izni açıkça yazılı kayıtlar. Dayanak: alquran.cloud şartları §IV (son güncelleme 14.06.2026):
   kayıtlar hafızlar/vârislerince ücretsiz, ticari olmayan yeniden dağıtım için lisanslı; akış/gömme/indirme serbest.

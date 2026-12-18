@@ -673,3 +673,38 @@ body.hz #v-read .tw{display:none}
 .pfoot .pinf::before,.pfoot .pinf::after{content:"";flex:1;max-width:80px;height:1px;background:color-mix(in srgb,var(--gold) 45%,transparent)}
 @media (max-width:700px){.pfoot{display:grid;grid-template-columns:1fr 1fr;gap:7px}.pfoot .chip{font-size:13.5px;padding:8px 10px;gap:6px}
   #selS{padding-left:10px}#selA{width:70px}}
+
+/* ---- ana sayfa (18.12.2026) ---- */
+.hero .eyb{display:flex;align-items:center;justify-content:center;gap:14px;margin:-6px 0 2px;color:var(--gold2);font:600 15px/1 var(--disp);letter-spacing:.32em;text-transform:uppercase}
+.hero .eyb::before,.hero .eyb::after{content:"";width:46px;height:1px;background:linear-gradient(90deg,transparent,var(--gold2))}.hero .eyb::after{transform:scaleX(-1)}
+.two{grid-template-columns:1fr 1.5fr;gap:14px;margin-top:14px}
+.two .col{display:flex;flex-direction:column;gap:14px;min-width:0}.two .col .vidc{margin-top:0}
+.ccard{display:flex;flex-direction:column;gap:12px;background:linear-gradient(160deg,var(--card),color-mix(in srgb,var(--gold) 9%,var(--card)))}
+.cch{display:flex;align-items:center;gap:14px}
+.cca{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:600 21px/1 var(--ui);color:var(--gold2,var(--gold));background:var(--night);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--gold) 70%,transparent),inset 0 0 0 5px var(--night),inset 0 0 0 6px color-mix(in srgb,var(--gold) 35%,transparent)}
+.ccar{margin-left:auto;font:30px/1.6 'Amiri Quran',Amiri,serif;color:var(--lapis);opacity:.85}[data-theme="dark"] .ccar{color:var(--gold2,var(--gold))}
+.qs .qa{margin-bottom:4px}
+.cct{display:flex;flex-direction:column;gap:2px;min-width:0}.cct small{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cct b{font:600 24px/1.15 var(--disp);color:var(--ink)}.cct span{font-size:13px;color:var(--muted)}
+.ccp{display:flex;justify-content:space-between;font-size:13px;color:var(--ink2);margin-bottom:-4px}.ccard .bar{height:8px}
+.ccard .btn{align-self:flex-start}
+.vidc{grid-template-columns:1fr;gap:12px}.vidc .btn{justify-self:start}
+.votd{cursor:pointer;position:relative;padding:20px 24px}
+.votd .vh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid color-mix(in srgb,var(--gold) 35%,transparent)}
+.votd .vh b{font:600 21px/1.2 var(--disp)}.votd .vst{color:var(--gold)}
+.votd .vref{margin-left:auto;font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.votd .ar{text-align:center;text-align-last:center;margin:14px 0 8px;font-size:calc(var(--arfs)*.86)}
+.votd .mt{text-align:center;font-family:var(--book);color:var(--ink2);line-height:1.75;padding:12px 8px 0;border-top:1px dashed color-mix(in srgb,var(--gold) 30%,transparent)}
+.vact{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:16px}
+.vact button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--paper2);color:var(--ink);border-radius:999px;padding:7px 14px;font-size:13.5px}
+.vact button:hover{border-color:var(--gold)}.vact svg{color:var(--gold2,var(--gold))}
+.qgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.qs{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:16px 10px 14px;border:1px solid var(--line);border-radius:var(--r2);background:var(--card);color:var(--ink);text-align:center;overflow:hidden}
+.qs::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.7}
+.qs:hover{border-color:var(--gold);transform:translateY(-1px)}
+.qs .qa{font:30px/1.7 'Amiri Quran',Amiri,serif;color:var(--lapis)}.qs b{font-size:15px;font-weight:600}.qs small{font-size:12px;color:var(--muted)}
+[data-theme="dark"] .qs .qa{color:var(--gold2,var(--gold))}
+@media (max-width:900px){.two{grid-template-columns:1fr}.two .col{display:contents}.two .vidc{order:3}}
+@media (max-width:700px){.qgrid{grid-template-columns:1fr 1fr;gap:8px}.qs{padding:12px 8px 10px}.qs .qa{font-size:26px}
+  .hero .eyb{font-size:13px;letter-spacing:.26em}.hero .eyb::before,.hero .eyb::after{width:28px}
+  .votd{padding:16px}.cca{width:52px;height:52px;font-size:18px}.cct b{font-size:21px}}
