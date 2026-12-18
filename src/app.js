@@ -22,7 +22,7 @@ tr:"Fâtiha|Bakara|Âl-i İmrân|Nisâ|Mâide|En'âm|A'râf|Enfâl|Tevbe|Yûnus|
 en:D.en||[]};
 NM.kk=I18X.kk.sn;NM.ky=I18X.ky.sn;
 const T={
-mn:{musL:"Мусхаф",musMed:"Мадина",musTr:"Осман хэв маяг",musErr:"Мусхафын хуудсыг ачаалж чадсангүй. Интернэт холболтоо шалгана уу.",qcfL:"Хэвлэмэл Мадина мусхафын хуудас (15 мөр)",app:"Куран Судар",home:"Нүүр",read:"Унших",search:"Хайлт",surahs:"Сурегийн жагсаалт",juzs:"Жузууд",saved:"Хадгалсан",notes:"Тэмдэглэл",help:"Тусламж",settings:"Тохиргоо",
+mn:{vid:"Видео",vidSub:"Суре бүрийг монгол орчуулгатай видеогоор үзэх",vidAll:"Бүх видео",ytOpen:"YouTube-ээс үзэх",follow2:"Биднийг дагаарай",musL:"Мусхаф",musMed:"Мадина",musTr:"Осман хэв маяг",musErr:"Мусхафын хуудсыг ачаалж чадсангүй. Интернэт холболтоо шалгана уу.",qcfL:"Хэвлэмэл Мадина мусхафын хуудас (15 мөр)",app:"Куран Судар",home:"Нүүр",read:"Унших",search:"Хайлт",surahs:"Сурегийн жагсаалт",juzs:"Жузууд",saved:"Хадгалсан",notes:"Тэмдэглэл",help:"Тусламж",settings:"Тохиргоо",
 elifba:"Элифба",dict:"Кураны толь",topics:"Сэдвийн жагсаалт",intro:"Удиртгал",books:"Номын сан",
 page:"Хуудас",juz:"Жуз",ayah:"Айлдвар",surah:"Суре",ayahs:"айлдвар",quran:"Куран",both:"Хамт",meal:"Орчуулга",cmp:"Харьцуулах",
 bm:"Уншсан газраа тэмдэглэх",bmSet:"Тэмдэг тавигдлаа",cont:"Үргэлжлүүлэн унших",bmGo:"Тэмдэг рүү очих",hatim:"Хатм",hatimP:"хуудас уншсан",
@@ -39,7 +39,7 @@ backup:"Нөөцлөх / сэргээх",backupH:"Тэмдэглэл, хадга
 kb:"Гар",words:"Үгээр",root:"Язгуур",lemma:"Үгийн үндэс",occ:"удаа",noRoot:"Язгуургүй",dictH:"Куран дахь үгсийг язгуур (үндэс)-аар нь хайж, хаана хэдэн удаа орсныг харна. Утгын тайлбар одоогоор байхгүй.",dictPh:"Язгуур эсвэл үг (араб)…",
 pos:{n:"нэр үг",v:"үйл үг",p:"сул үг",k:"оноосон нэр"},more:"Цааш нь",back:"Буцах",
 lessons:"Хичээлүүд",slide:"Слайд",prev:"Өмнөх",next:"Дараах",iso:"Ганцаар",ini:"Эхэнд",med:"Дунд",fin:"Төгсгөлд",
-priv:"Нууцлал",privL:["Энэ сайт хувийн мэдээлэл цуглуулдаггүй, бүртгэл шаарддаггүй.","Тохиргоо, хадгалсан айлдвар, тэмдэглэл зөвхөн таны хөтөч (браузер) дээр хадгалагдана.","Уншлагын дуу болон үсгийн хэлбэр (фонт) гадны серверээс ачаалагддаг тул тэдгээр сервер таны IP хаягийг харж болно."],src:"Эх сурвалж",loading:"Ачаалж байна…",
+priv:"Нууцлал",privL:["Энэ сайт хувийн мэдээлэл цуглуулдаггүй, бүртгэл шаарддаггүй.","Тохиргоо, хадгалсан айлдвар, тэмдэглэл зөвхөн таны хөтөч (браузер) дээр хадгалагдана.","Уншлагын дуу болон үсгийн хэлбэр (фонт) гадны серверээс ачаалагддаг тул тэдгээр сервер таны IP хаягийг харж болно.","YouTube видео зөвхөн та тоглуулах товч дарсны дараа ачаалагдана."],src:"Эх сурвалж",loading:"Ачаалж байна…",
 plMin:"Жижигрүүлэх",plMax:"Томруулах",capT:"Орчуулгыг доор харуулах",backToCur:"Уншиж буй айлдвар руу",notPrinted:"Энэ айлдварын орчуулга хэвлэлд байхгүй",fnotes:"Тайлбар",mealErr:"Орчуулгыг ачаалж чадсангүй",play:"Сонсох",pause:"Зогсоох",listenSurah:"Бисмиллахтай эхнээс нь сонсох",reciter:"Уншигч",speed:"Хурд",repAyah:"Айлдвар давтах",repRange:"Хүрээ давтах",none:"Үгүй",inf:"Тасралтгүй",rangeT:"Хүрээ",rgPage:"Хуудас дуустал",rgSurah:"Суре дуустал",rgAll:"Тасралтгүй",follow:"Дагаж гүйлгэх",audioErr:"Аудио тоглуулж чадсангүй. Интернэт холболтоо шалгана уу (claude.ai урьдчилсан харагдацад аудио ажиллахгүй).",
 plist:"Сонсох жагсаалт",plMake:"Жагсаалт үүсгэх",plFav:"Хадгалсан жагсаалтууд",plName:"Жагсаалтын нэр",plFrom:"Эхлэх",plTo:"Дуусах",plEmpty:"Юу ч сонгоогүй байна",plAyR:"Айлдварын хүрээ",
 saveT:"Хадгалах",svPage:"Энэ хуудсыг хадгалах",svAyah:"Сонгосон айлдварыг хадгалах",svSurah:"Энэ сурег хадгалах",svJuz:"Энэ жузыг хадгалах",svDone:"Хадгалагдлаа",tPages:"Хуудас",tAyahs:"Айлдвар",tSurahs:"Суре",tJuzs:"Жуз",
@@ -53,7 +53,7 @@ srcList:["Араб эх: Хафс уншлагын Усмани бичвэр (Ф
 faqL:[["Тэмдэглэл маань хаана хадгалагдах вэ?","Зөвхөн энэ төхөөрөмжийн хөтөч дээр. Өөр төхөөрөмж рүү шилжүүлэхийн тулд «Нөөцлөх» хэсгээс файл татаж аваад нөгөө төхөөрөмж дээрээ оруулна."],["Интернэтгүй ашиглаж болох уу?","Сайтыг нэг удаа бүрэн нээсний дараа араб эх, орчуулга интернэтгүй ажиллана. Аудио сонсоход интернэт хэрэгтэй."],["Сонсох функцийг хэрхэн ашиглах вэ?","Доод мөрний ▶ товч эсвэл айлдвар дээр дараад «Сонсох». Уншигч, хурд, давталтыг тоглуулагчаас сонгоно."],["Зарим айлдварт «хамт орчуулагдсан» гэж яагаад бичсэн бэ?","Хэвлэмэл орчуулгад тэр хоёр айлдварыг нэг өгүүлбэрээр орчуулсан тул текст нь өмнөх айлдварт байгаа."],["Хуудасны дугаар яагаад миний мусхафтай таарахгүй байна?","Энэ сайт Мадина мусхафын 604 хуудасны хуваалтыг ашигладаг."]],
 helpTx:["Айлдвар дээр дарж сонсох, хуулах, хадгалах, хуваалцах, тэмдэглэл бичих цэсийг нээнэ.","Компьютер дээр айлдвар дээр давхар дарвал тэндээс уншиж эхэлнэ.","Ctrl (⌘) дарж байгаад олон айлдвар, Shift дарж байгаад хүрээг сонгоно. Утсан дээр «Олон айлдвар сонгох»-ыг ашиглана.","Утсан дээр хуудсыг баруун тийш шудрахад дараагийн хуудас, зүүн тийш өмнөх хуудас нээгдэнэ.","Хуудас бүрийг «Уншсан» гэж тэмдэглэн хатмын явцаа хянана."],
 keys:[["← / →","Дараагийн / өмнөх хуудас"],["Space","Сонсох / зогсоох"],["/","Хайлт"],["Esc","Цонх хаах"]]},
-en:{musL:"Mushaf",musMed:"Madinah",musTr:"Ottoman style",musErr:"Could not load the mushaf pages. Check your connection.",qcfL:"Printed Madinah mushaf page (15 lines)",app:"The Holy Qur'an",home:"Home",read:"Read",search:"Search",surahs:"Surahs",juzs:"Juz",saved:"Saved",notes:"Notes",help:"Help",settings:"Settings",
+en:{vid:"Video",vidSub:"Watch each surah with Mongolian translation",vidAll:"All videos",ytOpen:"Watch on YouTube",follow2:"Follow us",musL:"Mushaf",musMed:"Madinah",musTr:"Ottoman style",musErr:"Could not load the mushaf pages. Check your connection.",qcfL:"Printed Madinah mushaf page (15 lines)",app:"The Holy Qur'an",home:"Home",read:"Read",search:"Search",surahs:"Surahs",juzs:"Juz",saved:"Saved",notes:"Notes",help:"Help",settings:"Settings",
 elifba:"Alphabet",dict:"Qur'an dictionary",topics:"Topic index",intro:"Introduction",books:"Library",
 page:"Page",juz:"Juz",ayah:"Verse",surah:"Surah",ayahs:"verses",quran:"Qur'an",both:"Both",meal:"Translation",cmp:"Compare",
 bm:"Bookmark this place",bmSet:"Bookmark set",cont:"Continue reading",bmGo:"Go to bookmark",hatim:"Khatm",hatimP:"pages read",
@@ -70,7 +70,7 @@ backup:"Backup / restore",backupH:"Download your notes, saved items, bookmark an
 kb:"Keyboard",words:"Word by word",root:"Root",lemma:"Lemma",occ:"times",noRoot:"No root",dictH:"Look up Qur'anic words by root and see where and how often they occur. Meanings are not included yet.",dictPh:"Root or word (Arabic)…",
 pos:{n:"noun",v:"verb",p:"particle",k:"proper noun"},more:"More",back:"Back",
 lessons:"Lessons",slide:"Slides",prev:"Previous",next:"Next",iso:"Isolated",ini:"Initial",med:"Medial",fin:"Final",
-priv:"Privacy",privL:["This site collects no personal data and needs no account.","Settings, saved verses and notes are stored only in your browser.","Recitation audio and fonts load from third-party servers, which can see your IP address."],src:"Sources",loading:"Loading…",
+priv:"Privacy",privL:["This site collects no personal data and needs no account.","Settings, saved verses and notes are stored only in your browser.","Recitation audio and fonts load from third-party servers, which can see your IP address.","YouTube videos load only after you press play."],src:"Sources",loading:"Loading…",
 plMin:"Minimize",plMax:"Expand",capT:"Show translation below",backToCur:"Back to current verse",notPrinted:"This verse is not translated in the printed edition",fnotes:"Notes",mealErr:"Could not load the translation",play:"Listen",pause:"Pause",listenSurah:"Listen from the start with basmala",reciter:"Reciter",speed:"Speed",repAyah:"Repeat verse",repRange:"Repeat range",none:"No",inf:"Endless",rangeT:"Range",rgPage:"To end of page",rgSurah:"To end of surah",rgAll:"Continuous",follow:"Follow",audioErr:"Audio could not be played. Check your connection (audio does not work in the claude.ai preview).",
 plist:"Playlist",plMake:"Create list",plFav:"Saved lists",plName:"List name",plFrom:"From",plTo:"To",plEmpty:"Nothing selected",plAyR:"Verse range",
 saveT:"Save",svPage:"Save this page",svAyah:"Save selected verse",svSurah:"Save this surah",svJuz:"Save this juz",svDone:"Saved",tPages:"Pages",tAyahs:"Verses",tSurahs:"Surahs",tJuzs:"Juz",
@@ -131,7 +131,7 @@ async function idbSet(k,v){try{const db=await idb();await new Promise(r=>{const 
 /* ---------- icons ---------- */
 const IC={vol:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12"/>',cdn:'<path d="M6 9l6 6 6-6"/>',cup:'<path d="M6 15l6-6 6 6"/>',cc:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 11h10M7 15h6"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',book:'<path d="M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5c-3-.5-6 0-8 1.5z"/><path d="M12 6v14.5"/>',list:'<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',bm:'<path d="M6 3h12v18l-6-4-6 4z"/>',star:'<path d="M12 3l2.8 6 6.2.6-4.8 4.2 1.4 6.2L12 16.8 6.4 20l1.4-6.2L3 9.6 9.2 9z"/>',note:'<path d="M5 3h10l4 4v14H5z"/><path d="M14 3v5h5M8 13h8M8 17h5"/>',copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h8"/>',set:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',fs:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',cl:'<path d="M15 5l-7 7 7 7"/>',cr:'<path d="M9 5l7 7-7 7"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 0c0 2-2.5 2-2.5 4M12 17h.01"/>',check:'<path d="M5 12l5 5 9-10"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',up:'<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>',
 dbl:'<rect x="2.5" y="5" width="8.5" height="14" rx="1.2"/><rect x="13" y="5" width="8.5" height="14" rx="1.2"/>',zoom:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/>',ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>',lib:'<path d="M4 4h4v16H4zM10 4h4v16h-4zM15 5.2l3.6-1 3.3 15.3-3.6 1z"/>',abc:'<text x="12" y="17.4" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor" stroke="none" style="font-family:Amiri,\'Amiri Quran\',serif">ا ب</text>',dict:'<path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h11"/><path d="M9 8h6"/>',tag:'<rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>',kb:'<rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',sel:'<rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M15 17.5l2 2 3.5-4"/>',sv:'<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>',
-play:'<path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/>',pause:'<path d="M7 4.5h3.5v15H7zM13.5 4.5H17v15h-3.5z" fill="currentColor"/>',prevT:'<path d="M18 5v14l-9-7zM6 5v14"/>',nextT:'<path d="M6 5v14l9-7zM18 5v14"/>',dots:'<circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/>',share:'<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',head:'<path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>',rep:'<path d="M4 11V9a3 3 0 013-3h12M16 3l3 3-3 3M20 13v2a3 3 0 01-3 3H5M8 21l-3-3 3-3"/>',dl:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'};
+play:'<path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/>',yt:'<path d="M21.6 7.2a2.6 2.6 0 00-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 002.4 7.2 27 27 0 002 12a27 27 0 00.4 4.8 2.6 2.6 0 001.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 001.8-1.8A27 27 0 0022 12a27 27 0 00-.4-4.8z" fill="currentColor" stroke="none"/><path d="M10 15.2V8.8l5.4 3.2z" fill="#fff" stroke="none"/>',fb:'<path d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.6C16.6 2.5 15.6 2.4 14.4 2.4 11.9 2.4 10.4 3.9 10.4 6.6v1.9H7.8v3.2h2.6v9.9H14v-9.9h2.7l.4-3.2z" fill="currentColor" stroke="none"/>',ig:'<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/>',pause:'<path d="M7 4.5h3.5v15H7zM13.5 4.5H17v15h-3.5z" fill="currentColor"/>',prevT:'<path d="M18 5v14l-9-7zM6 5v14"/>',nextT:'<path d="M6 5v14l9-7zM18 5v14"/>',dots:'<circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/>',share:'<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',head:'<path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>',rep:'<path d="M4 11V9a3 3 0 013-3h12M16 3l3 3-3 3M20 13v2a3 3 0 01-3 3H5M8 21l-3-3 3-3"/>',dl:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'};
 const ic=(n,s)=>`<svg class="i" viewBox="0 0 24 24"${s?` style="width:${s}px;height:${s}px"`:''}>${IC[n]}</svg>`;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -216,7 +216,7 @@ function ovClosed(){if(!OVPUSH)return;OVPUSH=false;OVSTALE=true;
   setTimeout(()=>{if(!OVSTALE)return;OVSTALE=false;try{if(history.state&&history.state.ov){SKIPPOP=true;history.back()}}catch(e){}},0)}
 const anyOv=()=>$('modal').classList.contains('on')||$('sheet').classList.contains('on')||$('side').classList.contains('open');
 addEventListener('popstate',e=>{if(SKIPPOP){SKIPPOP=false;return}
-  if(anyOv()){OVPUSH=false;OVSTALE=false;$('ov').classList.remove('on');$('sheet').classList.remove('on');$('modal').classList.remove('on');$('side').classList.remove('open');$('scrim').classList.remove('on');return}
+  if(anyOv()){killYT();OVPUSH=false;OVSTALE=false;$('ov').classList.remove('on');$('sheet').classList.remove('on');$('modal').classList.remove('on');$('side').classList.remove('open');$('scrim').classList.remove('on');return}
   OVPUSH=false;OVSTALE=false;const st=e.state;if(!st||!st.v||st.ov&&!st.v)return;
   RESTORING=true;try{TOPIC=st.tp||null;if(st.els){ELS.les=st.els.les;ELS.sub=st.els.sub}
     if(st.bk){BKR.id=st.bk.id;BKR.p=st.bk.p}
@@ -234,7 +234,7 @@ function surahHead(s){
   const m=curMeal();const mv=S.view!=='quran';
   let h=`<div class="sban"><div class="nm">سُورَةُ ${D.an[s-1]}</div></div><div class="smeta">${M(`${s}. ${esc(sn(s))}`,`${C[s-1]} ${t('ayahs')}`,placeName(s),ORD[s-1]?ORD[s-1]+' '+t('revOrd'):'')}</div>`;
   if(mv&&m&&m.lang==='mn')h+=`<div class="smeal">${D.r[s-1]==='M'?'Мекке':'Мадина'}-д илгээгдсэн. ${C[s-1]} айлдвар.</div>`;
-  h+=`<div class="sact"><button class="chip sm" data-act="playSurah" data-s="${s}">${ic('play',14)} ${t('listenSurah')}</button></div>`;
+  h+=`<div class="sact"><button class="chip sm" data-act="playSurah" data-s="${s}">${ic('play',14)} ${t('listenSurah')}</button>${YTV[s]&&!INL?`<button class="chip sm" data-act="ytv" data-s="${s}">${ic('yt',14)} ${t('vid')}</button>`:''}</div>`;
   if(s!==1&&s!==9){h+=`<div class="bsm" data-qfb="1">${BISM}</div>`;if(mv&&m&&m.bism)h+=`<div class="bsmm">${esc(m.bism)}</div>`}
   return h;
 }
@@ -247,6 +247,7 @@ function mealOf(i){const m=curMeal();if(!m)return `<span class="nomeal">${t('loa
 function cls(i){return (i===SEL?' sel':'')+(MSEL&&MSEL.has(i)?' ms':'')+(PL.cur===i?' pl':'')}
 function trImg(k){const d=TRM.pg[k];let h='';const f=x=>x.toFixed(2);
   for(const [g,rs] of d.a)for(const r of rs)h+=`<span class="ts${cls(g)}" data-i="${g}" style="left:${r[0]}%;top:${r[1]}%;width:${f(r[2]-r[0])}%;height:${f(r[3]-r[1])}%"></span>`;
+  if(d.w)for(const [g,ws] of d.w)ws.forEach((r,k)=>{h+=`<span class="tw" data-i="${g}" data-w="${k}" style="left:${r[0]}%;top:${r[1]}%;width:${f(r[2]-r[0])}%;height:${f(r[3]-r[1])}%"></span>`});
   for(const b of d.b)h+=`<span class="tb${PL.inBism&&PL.cur>=0&&SUR[PL.cur]+1===b[0]?' pl':''}" data-bs="${b[0]}" style="left:${b[1]}%;top:${b[2]}%;width:${f(b[3]-b[1])}%;height:${f(b[4]-b[2])}%"></span>`;
   return `<div class="trim${k<=2?' op':''}" style="--ar:${TRM.ar}"><div class="trin"><img src="mushaf/tr/${pad3(k)}.webp" alt="" decoding="async"><div class="tov">${h}</div></div></div>`}
 function trPage(pg){const ks=pg===1?[1,2]:[pg+1];return `<div class="trpg${ks.length>1?' two':''}">${ks.map(trImg).join('')}</div>`}
@@ -313,7 +314,7 @@ function renderPage(){
   const rd=isRead(PAGE);
   const pages=dbl&&PAGE<604?`<div class="dbl">${pageBody(PAGE)}${pageBody(PAGE+1)}</div>`:pageBody(PAGE);
   $('v-read').innerHTML=mealHead()+`<div id="pgwrap" class="${FLIPDIR>0?'flip-n':FLIPDIR<0?'flip-p':''}">${pages}</div>
-  <div class="pfoot"><button class="chip${rd?' on':''}" data-act="read">${ic('check',18)} ${rd?t('isRead'):t('markRead')}</button><button class="chip${BM&&BM.p===PAGE?' on':''}" data-act="bm">${ic('bm',18)} ${t('bmHere')}</button><button class="chip${MSEL?' on':''}" data-act="multi">${ic('sel',18)} ${t('multi')}</button><button class="chip" data-act="saveMenu">${ic('star',18)} ${t('saveT')}</button><span class="chip" style="cursor:default">${t('page')} ${PAGE}${dbl&&PAGE<604?'–'+(PAGE+1):''} ${t('of')} 604 · ${t('juz')} ${J[PFIRST[PAGE]]}</span></div>`;
+  <div class="pfoot"><button class="chip${rd?' on':''}" data-act="read">${ic('check',18)} ${rd?t('isRead'):t('markRead')}</button><button class="chip${BM&&BM.p===PAGE?' on':''}" data-act="bm">${ic('bm',18)} ${t('bmHere')}</button><button class="chip${MSEL?' on':''}" data-act="multi">${ic('sel',18)} ${t('multi')}</button><button class="chip" data-act="saveMenu">${ic('star',18)} ${t('saveT')}</button>${(()=>{const s=SUR[PFIRST[PAGE]]+1;return YTV[s]&&!INL?`<button class="chip" data-act="ytv" data-s="${s}">${ic('yt',18)} ${t('vid')} · ${esc(sn(s))}</button>`:''})()}<span class="chip" style="cursor:default">${t('page')} ${PAGE}${dbl&&PAGE<604?'–'+(PAGE+1):''} ${t('of')} 604 · ${t('juz')} ${J[PFIRST[PAGE]]}</span></div>`;
   FLIPDIR=0;
   document.querySelectorAll('#v-read [data-qp]').forEach(el=>fillQCF(el,+el.dataset.qp));
   if(isTR()&&S.view==='quran')[PAGE+1,PAGE-1].forEach(x=>{if(x>=1&&x<=604)(x===1?[1,2]:[x+1]).forEach(k=>{const im=new Image();im.src=`mushaf/tr/${pad3(k)}.webp`})});
@@ -331,6 +332,13 @@ async function setMus(m){if(m===(isTR()?'tr':'med'))return;
   if(BM&&BM.i!=null){BM.p=P[BM.i];LS.set('bm',BM)}
   PAGE=P[i];LAST=PAGE;LS.set('last',PAGE);if(isDbl()&&PAGE%2===0)PAGE--;
   applySet();updHatim();closeAll();rerender()}
+/* YouTube: oynatıcı yalnız tıklanınca yüklenir (youtube-nocookie) */
+function ytModal(s){const v=s&&YTV[s];const src=v?`https://www.youtube-nocookie.com/embed/${v}?autoplay=1&rel=0`:`https://www.youtube-nocookie.com/embed/videoseries?list=${SOC.ytl}&rel=0`;
+  if(PL.playing)stopPlay();
+  modal(`<div class="hd"><b>${ic('yt',18)} ${v?esc(s+'. '+sn(s)):t('vid')}</b><button class="ib" data-act="close">${ic('x')}</button></div>
+  <div class="ytbox"><iframe src="${src}" title="YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  <div class="btns"><a class="btn s" href="${v?'https://www.youtube.com/watch?v='+v+'&list='+SOC.ytl:SOC.yt}" target="_blank" rel="noopener">${ic('yt',16)} ${t('ytOpen')}</a></div>`,'wide')}
+const socRow=()=>`<div class="soc"><a href="${SOC.yt}" target="_blank" rel="noopener" class="s-yt">${ic('yt',20)}<span>YouTube</span></a><a href="${SOC.fb}" target="_blank" rel="noopener" class="s-fb">${ic('fb',20)}<span>Facebook</span></a><a href="${SOC.ig}" target="_blank" rel="noopener" class="s-ig">${ic('ig',20)}<span>Instagram</span></a></div>`;
 let DEFERRED_INSTALL=null;
 function renderHome(){
   const d=new Date();const seed=(d.getFullYear()*372+d.getMonth()*31+d.getDate())*2654435761>>>0;const vi=seed%N;const [vs,va]=sa(vi);
@@ -345,6 +353,7 @@ function renderHome(){
   <div class="two"><div class="card"><b>${t('hatim')}</b><div class="muted" style="font-size:13px;margin-top:4px">${n} / 604 ${t('hatimP')}</div><div class="bar" style="height:9px;margin-top:10px"><i style="width:${n/604*100}%"></i></div></div>
   <div class="card votd" data-i="${vi}" style="cursor:pointer"><b>${t('votd')}</b> <span class="muted" style="font-size:13px">· ${esc(sn(vs))} ${vs}:${va}</span><div class="ar">${D.t[vi]}</div>${vt?`<div class="mt">${esc(vt)}</div>`:''}</div></div>
   ${installCard()}
+  <div class="card vidc"><div class="vidl"><span class="vidi">${ic('yt',30)}</span><div><b>${t('vid')}</b><div class="muted" style="font-size:13px;margin-top:2px">${t('vidSub')}</div></div></div><div class="vidb"><button class="btn" data-act="ytall">${ic('play',14)} ${t('vidAll')}</button></div>${socRow()}</div>
   <h3>${t('quick')}</h3><div class="grid">${quick}</div>
   ${homeShelf()}`;
   $('hs').onsubmit=e=>{e.preventDefault();SQ=$('hsq').value;show('search')};
@@ -461,6 +470,7 @@ function renderNotes(){
 function renderHelp(){const fq=t('faqL'),hk=t('keys');
   $('v-help').innerHTML=`<h2>${t('help')}</h2>
   <div class="card"><b>${t('about')}</b><p class="mt" style="margin:6px 0 0">${esc(t('aboutTx'))}</p></div>
+  <h3>${t('follow2')}</h3><div class="card">${socRow()}</div>
   <h3>${t('usage')}</h3><div class="card help"><ul>${t('helpTx').map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
   <h3>${t('faq')}</h3><div class="card">${fq.map(q=>`<details class="faq"><summary>${esc(q[0])}</summary><p class="mt">${esc(q[1])}</p></details>`).join('')}</div>
   <h3>${t('shortcuts')}</h3><div class="card">${hk.map(k=>`<div class="sgn" style="padding:6px 0"><kbd>${k[0]}</kbd><span>${esc(k[1])}</span></div>`).join('')}</div>
@@ -564,7 +574,9 @@ const ayURL=(i,rec)=>{const r=recOf(rec||S.rec);if(r[6]){const [s,a]=sa(i);retur
 const bismURL=i=>{const r=recOf(S.rec);return r[6]?`${DIB_SND}${r[6]}/${sa(i)[0]}_0.mp3`:ayURL(0)};
 /* kelime takibi: Diyanet hafızlarında o an okunan kelime (data/wt/<klasör>.json: âyet → kelime başlangıç ms) */
 const WT={};let WTK=-1;
-const wtOf=()=>{const r=recOf(S.rec);if(!r[6]||INL)return null;const k=r[6];if(!(k in WT)){WT[k]=null;fetch('data/wt/'+k+'.json').then(x=>x.ok?x.json():null).then(j=>{WT[k]=j}).catch(()=>{})}return WT[k]};
+/* kelime zamanlaması: quran.com segmentleri; ses dosyaları cdn.islamic.network'tekilerle birebir aynı olan 5 hafız (data/wt/<id>.json: âyet → kelime başlangıç ms) */
+const WTREC=new Set(['ar.alafasy','ar.minshawi','ar.abdulbasitmurattal','ar.abdurrahmaansudais','ar.shaatree']);
+const wtOf=()=>{const r=recOf(S.rec);const k=r[6]||(WTREC.has(r[0])?r[0]:null);if(!k||INL)return null;if(!(k in WT)){WT[k]=null;fetch('data/wt/'+k+'.json').then(x=>x.ok?x.json():null).then(j=>{WT[k]=j}).catch(()=>{})}return WT[k]};
 function wordSync(){const w=wtOf();const i=PL.cur;let k=-1;
   if(w&&i>=0&&!PL.inBism&&PL.playing){const ts=w[i];if(ts&&ts.length){const ms=AU.currentTime*1000;k=0;for(let j=0;j<ts.length;j++)if(ts[j]<=ms+60)k=j}}
   if(k===WTK&&document.querySelector('.qwp')||k===-1&&WTK===-1)return;WTK=k;
@@ -670,7 +682,8 @@ function plCollect(){let q=[];
 
 /* ---------- sheet & modal ---------- */
 function openOv(){$('ov').classList.add('on');ovOpened()}
-function closeAll(){const was=$('modal').classList.contains('on')||$('sheet').classList.contains('on');$('ov').classList.remove('on');$('sheet').classList.remove('on');$('modal').classList.remove('on');if(was&&!$('side').classList.contains('open'))ovClosed()}
+const killYT=()=>{$('modal').querySelectorAll('iframe').forEach(f=>f.remove())};
+function closeAll(){killYT();const was=$('modal').classList.contains('on')||$('sheet').classList.contains('on');$('ov').classList.remove('on');$('sheet').classList.remove('on');$('modal').classList.remove('on');if(was&&!$('side').classList.contains('open'))ovClosed()}
 function openSheet(i){
   SEL=i;document.querySelectorAll('.ay.sel,.it.sel,.qw.sel').forEach(e=>e.classList.remove('sel'));document.querySelectorAll(`#v-read [data-i="${i}"]`).forEach(e=>e.classList.add('sel'));
   if(VIEW==='read')syncSel();
@@ -817,7 +830,7 @@ document.addEventListener('click',e=>{
     else if(a==='read'){setRead(PAGE,!isRead(PAGE));if(isDbl()&&PAGE<604)setRead(PAGE+1,isRead(PAGE));renderPage()}
     else if(a==='bm'||a==='bmNow'){BM={p:PAGE,i:SEL>=0&&onPage(SEL)?SEL:PFIRST[PAGE]};LS.set('bm',BM);toast(t('bmSet'));closeAll();if(VIEW==='read')renderPage();else syncSel()}
     else if(a==='bma'){BM={p:P[i],i};LS.set('bm',BM);toast(t('bmSet'));closeAll();syncSel()}
-    else if(a==='cont')goPage(LAST);else if(a==='bmgo'&&BM)goAyah(BM.i);
+    else if(a==='ytv'){ytModal(+act.dataset.s)}else if(a==='ytall'){ytModal(0)}else if(a==='cont')goPage(LAST);else if(a==='bmgo'&&BM)goAyah(BM.i);
     else if(a==='book'){const b=BOOKS.find(x=>x.id==+act.dataset.id);if(b)bookModal(b)}
     else if(a==='bkopen'){closeAll();openBook(+act.dataset.id)}
     else if(a==='bknext')bkGo(1);else if(a==='bkprev')bkGo(-1);

@@ -59,12 +59,15 @@ else:
     names = re.search(r'const NM=\{mn:"([^"]*)"', rd(SRC/'app.js')).group(1).split('|'); assert len(names) == 114
     recs = [(m[0], m[1], int(m[2]), m[3] == '1', m[4] or '') for m in re.findall(r"\['([a-z.]+)',\"([^\"]+)\",\"[^\"]*\",\"[^\"]*\",(\d+)(?:,(\d))?(?:,'([^']+)')?\]", rd(SRC/'content.js'))]
     assert len(recs) >= 12, recs
-    tools_seo.build(SITE, quran, meals[0], names, recs)
+    cj = rd(SRC/'content.js')
+    ytv = json.loads(re.search(r'const YTV=(\{[^}]*\});', cj).group(1))
+    soc = json.loads(re.sub(r'(\w+):"', r'"\1":"', re.search(r'const SOC=(\{[^}]*\});', cj).group(1)))
+    tools_seo.build(SITE, quran, meals[0], names, recs, ytv, soc)
     U = tools_seo.SITE_URL
     seo = (f'<link rel="canonical" href="{U}/">\n<meta property="og:type" content="website"><meta property="og:site_name" content="Куран Судар">'
            f'<meta property="og:title" content="Куран Судар — Ариун Куран монгол хэлээр"><meta property="og:description" content="Кураны араб эх ба монгол утга агуулга. Унших, сонсох, хайх, тэмдэглэх.">'
            f'<meta property="og:url" content="{U}/"><meta property="og:image" content="{U}/icons/og.jpg"><meta name="twitter:card" content="summary_large_image">'
-           '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "WebSite", "name": "Куран Судар", "alternateName": ["Ариун Куран", "Куран монгол хэлээр", "Коран", "Quran in Mongolian"], "url": U + "/", "inLanguage": "mn"}, ensure_ascii=False) + '</script>')
+           '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "WebSite", "name": "Куран Судар", "sameAs": [soc["yt"], soc["fb"], soc["ig"]], "alternateName": ["Ариун Куран", "Куран монгол хэлээр", "Коран", "Quran in Mongolian"], "url": U + "/", "inLanguage": "mn"}, ensure_ascii=False) + '</script>')
     ns = '<noscript><div style="padding:16px"><h1>Куран Судар — Ариун Куран монгол хэлээр</h1><p><a href="s/">Сурегийн жагсаалт</a></p><ol>' + ''.join(f'<li><a href="s/{i+1}/">{n}</a></li>' for i, n in enumerate(names)) + '</ol></div></noscript>'
     html = re.sub(r'<noscript>.*?</noscript>', lambda m: ns, html, count=1, flags=re.S)
     html = html.replace('<meta name="robots" content="noindex, nofollow">', seo)

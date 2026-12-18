@@ -183,6 +183,19 @@ Birebir kopya değil, daha iyisi isteniyor. Diyanet logosu ve adı kullanılmıy
   Mushaf değişince sayfa numaralı kayıtlar ayrı tutulur: `SV.p`↔`SV.px`, LS `read`↔`readx`, `BM.p=P[BM.i]`, sayfa aynı âyete çevrilir. Önizlemede (INL) seçenek yok.
 - Kelime kelime vurgu yok (PDF metni özel glif kodlu; Medine kelime sırasıyla eşleme yapılmadı).
 
+## Kelime takibi + YouTube/sosyal (18.12.2026, kullanıcı isteği)
+- Kelime zamanlaması `data/wt/<edition>.json` (6236 uzunluk; âyet başına kelime başlangıç ms veya null): quran.com API v4
+  `recitations/{id}/by_chapter/{s}?fields=segments` (curl; urllib 403). Yalnız ses dosyası quran.com'unkiyle aynı çıkan 5 hafız (`WTREC`):
+  Afâsî, Minşâvî, Abdulbâsit murattal, Sudeys, Şâtırî (40 rastgele âyette dosya boyu birebir). Husarî ve Şureym farklı → yok.
+  QCF kelime sayısı tutmayan 10:1, 13:1, 37:130, 50:34 null. Betik scratchpad `wt/dl.py`.
+- Osmanlı mushafta kelime alanları `trm.json` `pg[].w` (5424 âyet): kelime sayısı Medine ile eşit VE her kelimenin genişlik/harf payı oranı 0,4–2,6.
+  Kalan âyetlerde yalnız âyet vurgusu. `.tw[data-i][data-w]`; çalan âyet `.ts.pl` altın dolgu + alt çizgi, okunan kelime turuncu çerçeve.
+- YouTube/Facebook/Instagram: `content.js` → `SOC`, `YTV` (sure → video id; 1–99 var, 100–114 yok; yeni video yüklenince elle eklenir).
+  Ana sayfada video kartı + sosyal düğmeler, Yardım'da «Биднийг дагаарай», sure başında ve sayfa altında «Видео» çipi → `ytModal` (youtube-nocookie;
+  açılınca okuma durur; kapanınca `killYT` iframe'i siler). Sure sayfalarında (`tools_seo`) tıklayınca yüklenen video kutusu (`.ytf`), altbilgide sosyal bağlantılar,
+  JSON-LD `sameAs`. Gizlilik listesine YouTube satırı. Kanalda yinelenen yüklemeler: 87, 90, 93 (×3), 95, 96 (ilk geçen kullanıldı).
+- Sure sayfası düzeltmesi: «Аудио тоглуулж чадсангүй» uyarısı CSS önceliği yüzünden hep görünüyordu (`#bar #er`).
+
 ## Ses ve izinler (10.11.2026)
 - Kural: yalnızca kullanım izni açıkça yazılı kayıtlar. Dayanak: alquran.cloud şartları §IV (son güncelleme 14.06.2026):
   kayıtlar hafızlar/vârislerince ücretsiz, ticari olmayan yeniden dağıtım için lisanslı; akış/gömme/indirme serbest.

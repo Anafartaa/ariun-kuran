@@ -7,9 +7,11 @@ SITE_URL = os.environ.get('SITE_URL', 'https://kuransudar.com').rstrip('/')  # a
 UI = {'app': 'Куран Судар', 'home': 'Нүүр', 'read': 'Унших', 'surahs': 'Сурегийн жагсаалт', 'ayahs': 'айлдвар',
       'mecca': 'Мекке', 'medina': 'Мадина', 'prev': 'Өмнөх', 'next': 'Дараах', 'page': 'Хуудас', 'sure': 'суре',
       'sub': 'Кураны араб эх ба монгол утга агуулга', 'play': 'Сонсох', 'pause': 'Зогсоох', 'reciter': 'Уншигч',
-      'aerr': 'Аудио тоглуулж чадсангүй. Интернэт холболтоо шалгана уу.'}
+      'vid': 'Энэ сурег видеогоор үзэх', 'aerr': 'Аудио тоглуулж чадсангүй. Интернэт холболтоо шалгана уу.'}
 PLAY = '<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>'
 PAUSE = '<svg viewBox="0 0 24 24"><path d="M7 4.5h3.5v15H7zM13.5 4.5H17v15h-3.5z" fill="currentColor"/></svg>'
+YT = '<svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.6 2.6 0 00-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 002.4 7.2 27 27 0 002 12a27 27 0 00.4 4.8 2.6 2.6 0 001.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 001.8-1.8A27 27 0 0022 12a27 27 0 00-.4-4.8z" fill="#e62117"/><path d="M10 15.2V8.8l5.4 3.2z" fill="#fff"/></svg>'
+SOCF = ''
 PA = f'<button class="pa" type="button" aria-label="Сонсох">{PLAY}</button>'
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Cormorant+Garamond:wght@600&family=Golos+Text:wght@400;500&family=Literata:wght@400&display=swap" rel="stylesheet">')
@@ -27,13 +29,16 @@ h1{font:600 38px/1.2 'Cormorant Garamond',serif;margin:8px 0 4px;text-align:cent
 .pn a{text-decoration:none;color:var(--mut)}ol.sl{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
 ol.sl a{display:flex;justify-content:space-between;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-decoration:none}
 ol.sl small{color:var(--mut)}
+.ytf{max-width:640px;margin:0 auto 22px;text-align:center}.ytf button{display:inline-flex;align-items:center;gap:10px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:9px 18px;font:500 15px 'Golos Text',sans-serif;cursor:pointer}
+.ytf button svg{width:22px;height:22px}.ytf .yb{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}.ytf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+footer .so{display:flex;justify-content:center;gap:16px;margin-top:8px}footer .so a{color:var(--mut)}
 .ay{position:relative;scroll-margin:90px 0 120px}.ay.on{border-color:var(--gold);box-shadow:0 0 0 2px rgba(201,162,74,.35);background:color-mix(in srgb,var(--card) 88%,var(--gold))}
 .pa{float:left;margin:6px 12px 4px 0;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0}
 .pa svg{width:14px;height:14px}.ay.on .pa{background:var(--nav);color:#e8c77a;border-color:var(--nav)}a.n{text-decoration:none}
 #bar{position:sticky;bottom:0;z-index:5;background:var(--nav);color:#fff;padding:10px 12px;padding-bottom:max(10px,env(safe-area-inset-bottom));box-shadow:0 -4px 18px rgba(0,0,0,.18)}
 #bar .w{display:flex;align-items:center;gap:10px}#pb{flex:none;display:flex;align-items:center;gap:8px;background:#e8c77a;color:#0f1b38;border:0;border-radius:999px;padding:9px 18px;font:600 15px 'Golos Text',sans-serif;cursor:pointer}
 #pb svg{width:16px;height:16px}#rc{flex:1;min-width:0;max-width:300px;background:#1b2a4f;color:#fff;border:1px solid #33467a;border-radius:10px;padding:8px;font:14px 'Golos Text',sans-serif}
-#cur{margin-left:auto;font-size:14px;color:#d9e0ee;white-space:nowrap}#er{display:none;color:#ffb4a8;font-size:13px;padding-top:6px}
+#cur{margin-left:auto;font-size:14px;color:#d9e0ee;white-space:nowrap}#bar #er{display:none;color:#ffb4a8;font-size:13px;padding-top:6px}
 @media(max-width:520px){#cur{display:none}#pb{padding:9px 14px}}ol.sl .a{font:20px 'Amiri Quran',serif}footer{text-align:center;color:var(--mut);font-size:13px;padding:20px}"""
 
 AD = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
@@ -48,9 +53,12 @@ def page(title, desc, path, body, pre, lang='mn', bar='', ld=''):
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0f1b38"><link rel="icon" href="{pre}icons/icon-192.png">
 {FONTS}<style>{CSS}</style>{ld}</head><body>
 <header><div class="w"><a href="{pre}">{UI['app']}</a><nav><a href="{pre}">{UI['home']}</a><a href="{pre}s/">{UI['surahs']}</a></nav></div></header>
-<main class="w">{body}</main>{bar}<footer>{UI['app']} · {UI['sub']}</footer></body></html>"""
+<main class="w">{body}</main>{bar}<footer>{UI['app']} · {UI['sub']}{SOCF}</footer></body></html>"""
 
-def build(SITE, quran, meal, names, recs=()):
+def build(SITE, quran, meal, names, recs=(), ytv=None, soc=None):
+    ytv = ytv or {}; soc = soc or {}
+    global SOCF
+    SOCF = ('<div class="so">' + ''.join(f'<a href="{soc[k]}" target="_blank" rel="noopener">{n}</a>' for k, n in (('yt', 'YouTube'), ('fb', 'Facebook'), ('ig', 'Instagram')) if k in soc) + '</div>') if soc else ''
     T, C, R, P = quran['t'], quran['c'], quran['r'], quran['p']
     arr, bism = meal['arr'], meal.get('bism', '')
     merged = {(s, b): a for s, a, b in meal.get('merged', [])}
@@ -75,7 +83,9 @@ def build(SITE, quran, meal, names, recs=()):
                + (f'<a href="../{s+1}/">{s+1}. {e(names[s])} →</a>' if s < 114 else '<span></span>') + '</div>')
         body = (f'<p class="ar1">سُورَةُ {e(an)}</p><h1>{s}. {e(nm)}</h1>'
                 f'<div class="meta">{place} · {n} {UI["ayahs"]} · {UI["page"]} {P[i0]}</div>'
-                f'<p class="cta"><a class="btn" href="../../#a-{s}-1">{UI["read"]}</a></p>' + ''.join(rows) + nav)
+                f'<p class="cta"><a class="btn" href="../../#a-{s}-1">{UI["read"]}</a></p>'
+                + (f'<div class="ytf" data-v="{ytv[str(s)]}" data-l="{soc.get("ytl","")}"><button type="button">{YT}<span>{UI["vid"]}</span></button></div>' if str(s) in ytv else '')
+                + ''.join(rows) + nav)
         d = SITE/'s'/str(s); d.mkdir(parents=True, exist_ok=True)
         title = f'{s}. {nm} {UI["sure"]} — Куран монгол хэлээр | {UI["app"]}'
         ld = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -123,5 +133,6 @@ au.onplay=au.onpause=ui;au.onerror=()=>{if(au.src){er.style.display='block';ui()
 pb.onclick=()=>{if(!au.paused)au.pause();else if(au.src)au.play().catch(()=>{});else go(a)};
 document.querySelectorAll('.ay .pa').forEach(b=>b.onclick=()=>{const k=+b.closest('.ay').dataset.a;if(k===a&&!au.paused)au.pause();else if(k===a&&au.src)au.play().catch(()=>{});else go(k)});
 if('mediaSession' in navigator)try{navigator.mediaSession.setActionHandler('nexttrack',()=>{if(a<P.n)go(a+1)});navigator.mediaSession.setActionHandler('previoustrack',()=>{if(a>(P.b?0:1))go(a-1)})}catch(e){}
+const yf=document.querySelector('.ytf');if(yf)yf.querySelector('button').onclick=()=>{au.pause();yf.innerHTML=`<div class="yb"><iframe src="https://www.youtube-nocookie.com/embed/${yf.dataset.v}?autoplay=1&rel=0" title="YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`};
 const h=+location.hash.slice(1);if(h>=1&&h<=P.n)a=h;
 })();"""
