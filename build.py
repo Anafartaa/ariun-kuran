@@ -56,7 +56,9 @@ if os.environ.get('GITHUB_ACTIONS'):
 else:
     import re, tools_seo
     names = re.search(r'const NM=\{mn:"([^"]*)"', rd(SRC/'app.js')).group(1).split('|'); assert len(names) == 114
-    tools_seo.build(SITE, quran, meals[0], names)
+    recs = [(m[0], m[1], int(m[2]), m[3] == '1', m[4] or '') for m in re.findall(r"\['([a-z.]+)',\"([^\"]+)\",\"[^\"]*\",\"[^\"]*\",(\d+)(?:,(\d))?(?:,'([^']+)')?\]", rd(SRC/'content.js'))]
+    assert len(recs) >= 12, recs
+    tools_seo.build(SITE, quran, meals[0], names, recs)
     U = tools_seo.SITE_URL
     seo = (f'<link rel="canonical" href="{U}/">\n<meta property="og:type" content="website"><meta property="og:site_name" content="Куран Судар">'
            f'<meta property="og:title" content="Куран Судар — Ариун Куран монгол хэлээр"><meta property="og:description" content="Кураны араб эх ба монгол утга агуулга. Унших, сонсох, хайх, тэмдэглэх.">'

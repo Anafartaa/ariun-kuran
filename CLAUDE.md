@@ -153,6 +153,9 @@ Birebir kopya değil, daha iyisi isteniyor. Diyanet logosu ve adı kullanılmıy
 - Alan adı: **kuransudar.com** (kullanıcı seçti 18.12.2026; «Куран судар» = Moğolca mealin başlığındaki ve metnindeki en yaygın ad). Cloudflare Registrar'dan (~11,17 $/yıl).
   Arama: başlık «Куран Судар — Ариун Куран монгол хэлээр», açıklamada «Коран» yazımı ve «Quran in Mongolian»; JSON-LD alternateName; ana sayfa <noscript> içinde 114 sure bağlantısı;
   sure sayfası başlığı «N. Ad суре — Куран монгол хэлээр | Куран Судар».
+  Sure sayfalarında ses (18.12.2026): altta yapışkan çubuk «Сонсох» + hafız seçici (15 hafız, uygulamadaki sırayla; seçim `qk_set.rec` ile uygulamayla ortak),
+  her âyet kartında ▶; Besmele (1 ve 9 hariç) sonra âyet âyet ilerler, okunan kart altın çerçeve + ekrana kaydırılır; kilit ekranı kontrolleri (MediaSession).
+  Kod `tools_seo.py` → `P_JS` → `site/s/p.js`; hafızlar build.py'de content.js RECITERS'tan okunur. Âyet no bağlantısı uygulamada o âyeti açar. BreadcrumbList JSON-LD.
   Google Search Console: alan adı mülkü DNS TXT (google-site-verification) ile doğrulandı (18.12.2026).
   `SITE_URL`=https://kuransudar.com (tools_seo.py varsayılanı + cloudflare.yml).
   Alan adı alındı (18.12.2026, NS Cloudflare). İş akışının son adımı API ile kuransudar.com + www'yi Pages projesine bağlar ve CNAME (proxied) açar;
