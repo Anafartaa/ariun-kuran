@@ -708,3 +708,12 @@ body.hz #v-read .tw{display:none}
 @media (max-width:700px){.qgrid{grid-template-columns:1fr 1fr;gap:8px}.qs{padding:12px 8px 10px}.qs .qa{font-size:26px}
   .hero .eyb{font-size:13px;letter-spacing:.26em}.hero .eyb::before,.hero .eyb::after{width:28px}
   .votd{padding:16px}.cca{width:52px;height:52px;font-size:18px}.cct b{font-size:21px}}
+/* Ana sayfa: Osmanlı hattı (mushaf/tr) — sure adı ve Besmele maske, günün âyeti sayfa kırpıntısı */
+.sni{display:inline-block;height:1.1em;max-width:100%;vertical-align:middle;background:currentColor;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
+.bsi{display:block;width:min(600px,92%);margin:6px auto 0;background:currentColor;-webkit-mask:url(mushaf/tr/bsm.webp) center/contain no-repeat;mask:url(mushaf/tr/bsm.webp) center/contain no-repeat}
+.hero .ttl:has(.bsi){line-height:1;padding:18px 0 8px}
+.ccar .sni{height:50px;max-width:170px}
+.qs .qa:has(.sni){display:flex;justify-content:center;width:100%;height:54px;align-items:center}.qs .qa .sni{height:50px;max-width:100%}
+.trc{display:flex;flex-direction:column;align-items:center;gap:0;margin:10px 0 14px;padding:14px 10px;border-radius:10px;background:#fff8db;box-shadow:inset 0 0 0 1px rgba(156,122,44,.25)}
+.trc i{display:block;max-width:100%;background-repeat:no-repeat}
+[data-theme=dark] .trc{filter:brightness(.9)}

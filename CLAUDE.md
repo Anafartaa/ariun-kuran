@@ -211,6 +211,11 @@ Birebir kopya değil, daha iyisi isteniyor. Diyanet logosu ve adı kullanılmıy
 - Hero üstünde «КУРАН СУДАР» başlık çizgisi (`.eyb`). Altında sol sütun (`.col`): «kaldığın yer» kartı (`.ccard`: sure no yuvarlağı, ad, sayfa/cüz, Arapça ad,
   hatim çubuğu, Унших) + video/sosyal kartı; sağda günün âyeti (`.votd`: başlık çizgisi, ortalı Arapça + meal, Сонсох / Зураг / Хуваалцах).
   Telefonda tek sütun, sıra: kaldığın yer → günün âyeti → video. Popüler sureler kompakt kartlar (`.qgrid .qs`, 4/2 sütun) + «Сурегийн жагсаалт ›».
+- **Ana sayfada Osmanlı hattı** (18.12.2026, kullanıcı: «Ana ekrandaki Arapça eski»): `isTR()` iken hero Besmele `mushaf/tr/bsm.webp`, sure adları
+  (devam kartı `.ccar`, popüler sure kartları `.qs .qa`) `mushaf/tr/sn/<s>.webp` — beyaz RGBA, alfa = mürekkep, CSS mask + currentColor (`snA`, `bsmA`, `.sni`, `.bsi`).
+  Oranlar `trm.json` → `sn` (114 genişlik/yükseklik), `bsm`. Günün âyeti sayfa resminden satır satır kırpılır (`trCrop`, `.trc`; satır tam genişliği ≈69,2%).
+  Medine seçiliyse veya önizlemede eski Amiri metni. Sure adları PDF'teki kartuşlardan çıkarıldı (scratchpad `hm/names13.py`, `txtonly.py`:
+  yalnız metin çizimi × görünürlük maskesi; kartuş altındaki gizli metin atılır), Besmele PDF s.50'den.
 
 ## Ses ve izinler (10.11.2026)
 - Kural: yalnızca kullanım izni açıkça yazılı kayıtlar. Dayanak: alquran.cloud şartları §IV (son güncelleme 14.06.2026):
