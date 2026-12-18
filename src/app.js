@@ -498,8 +498,7 @@ function bookInfo(b){const sub=bkSub(b);
   ${b.meal?`<div class="bktag">${ic('check',14)} ${bkT('meal')}</div>`:''}
   <div class="bkm muted">${esc(bkMeta(b))}</div>
   ${b.by?`<div class="bkm"><span class="muted">${bkT('by')}:</span> ${esc(b.by)}</div>`:''}${b.tl?`<div class="bkm"><span class="muted">${bkT('tl')}:</span> ${esc(b.tl)}</div>`:''}
-  ${b.isbn?`<div class="bkm muted">ISBN ${b.isbn}</div>`:''}
-  <div class="bkb">${bkRead(b)}<a class="btn s" href="${bkPdf(b)}" target="_blank" rel="noopener">${ic('sv',16)} PDF</a></div>`}
+  <div class="bkb">${bkRead(b)}</div>`}
 function bookHTML(b){return `<div class="bk">${bkCover(b)}<div class="bki">${bookInfo(b)}</div></div>`}
 function bookModal(b){modal(`<div class="hd"><span></span><button class="ib" data-act="close" aria-label="${t('close')}">${ic('x')}</button></div><div class="bkd"><img class="bkdi" src="${bkImg(b)}" alt="" width="360" height="532"><div class="bki">${bookInfo(b)}</div></div>`,'bkmod')}
 /* ---- kitap okuyucu (#b-<id>-<sayfa>): sayfa resimleri, kaydırma/ok tuşu/tıklama ile çevirme; geniş yatay ekranda çift sayfa ---- */
@@ -523,7 +522,7 @@ function renderBread(){const b=bkBook();if(!b||!bkHas(b)){show('books');return}
   <div class="bkvh"><button class="ib" data-act="bkback" aria-label="${t('close')}">${ic('x')}</button><b>${esc(bkTitle(b))}</b>
    ${bkWide()&&!BKR.zoom?`<button class="ib${bkDbl()?' on':''}" data-act="bkdbl" title="${bkT('dbl')}" aria-label="${bkT('dbl')}">${ic('dbl')}</button>`:''}
    <button class="ib${BKR.zoom?' on':''}" data-act="bkzoom" title="${bkT('zoom')}" aria-label="${bkT('zoom')}">${ic('zoom')}</button>
-   <a class="ib" href="${bkPdf(b)}" target="_blank" rel="noopener" title="PDF" aria-label="PDF">${ic('sv')}</a></div>
+   </div>
   <div class="bkvs" id="bkvs"><div class="bkvp n${sp.length}${dir?' fl'+(dir>0?'n':'p'):''}">${sp.map(p=>`<img src="${bkSrc(b,p)}" alt="${p}" width="900" height="${Math.round(900*b.ar)}" decoding="async">`).join('')}</div>
    <button class="bkvz prev" data-act="bkprev" aria-label="${t('prev')}"${sp[0]<=1?' disabled':''}>${ic('cl',26)}</button><button class="bkvz next" data-act="bknext" aria-label="${t('next')}"${sp[sp.length-1]>=b.n?' disabled':''}>${ic('cr',26)}</button></div>
   <div class="bkvf"><input type="range" id="bkrg" min="1" max="${b.n}" value="${BKR.p}" aria-label="${t('page')}"><span id="bkrl">${lab}</span></div></div>`;

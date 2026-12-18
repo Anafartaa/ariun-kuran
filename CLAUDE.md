@@ -129,7 +129,11 @@ Birebir kopya değil, daha iyisi isteniyor. Diyanet logosu ve adı kullanılmıy
 ## Sade görünüm (18.12.2026, kullanıcı isteği)
 - Sitenin görünen yüzünde (kütüphane girişi, kitap kartı, Elif-Ba notu, ses hata uyarısı) Diyanet/Türkiye geçmez.
   Kaynak ve telif bilgisi yalnız Hakkında → «Эх сурвалж» ve künye bölümünde kalır (kaldırılmadı).
-- Kitap kapakları ve sayfa görüntüleri DEĞİŞTİRİLMEDİ (telif/künye silinmez); kullanıcı izinli, yeniden tasarlanmış sürümleri kendisi getirecek → gelince `assets/books`, `books/` değiştirilir.
+- **Kitaplar temizlendi (18.12.2026, kullanıcı: «Telif sorun değil kitap bize ait onaylı»)**: kapaklardan (sayfa + `assets/books`) Diyanet logosu/yayıncı yazısı,
+  iç kapak yayıncı satırları, çocuk kitaplarında künye sütunu ve önsöz imzası, arka kapak yayıncı yazısı/barkodu silindi (OpenCV inpaint/dolgu; betikler scratchpad'de).
+  Künye sayfaları çıkarıldı, sonraki sayfalar yeniden numaralandı, `BOOKS[].n` güncellendi (535,536,537,538,539,540,542,544,4048,4133,4137,4167,4180,6126,6127).
+  Dokunulmayan: kaynakçalar, önsöz paragraflarındaki anmalar, metin içindeki yer adları. Kart ve okuyucudaki PDF düğmesi (orijinal Diyanet PDF'i) ve ISBN kaldırıldı.
+  SW kitap önbelleği `ak-books2` (eski sayfalar silinsin diye).
 
 ## Ses ve izinler (10.11.2026)
 - Kural: yalnızca kullanım izni açıkça yazılı kayıtlar. Dayanak: alquran.cloud şartları §IV (son güncelleme 14.06.2026):
