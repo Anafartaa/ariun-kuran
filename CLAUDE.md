@@ -168,6 +168,21 @@ Birebir kopya değil, daha iyisi isteniyor. Diyanet logosu ve adı kullanılmıy
 - Yardım/Hakkında'da «Нууцлал» (gizlilik) kartı 4 dilde (`priv`, `privL`; kk/ky i18n). `_headers`: books/mushaf/icons/s önbellek süreleri, nosniff, no-referrer.
 - Temiz kopyadan `python3 -S build.py` ile denendi: ek paket gerekmez; 5.756 dosya (Cloudflare sınırı 20.000, dosya başına 25 MiB). Paylaşım görseli `assets/og.jpg` (1200×630). Sure sayfalarında bağlantılar göreli; «Унших» → `../../#a-<s>-1`.
 
+## Osmanlı hattı mushaf (19.12.2026; kullanıcı izin aldığını bildirdi, PDF'i kendisi verdi)
+- Kaynak: kullanıcının yüklediği rahle boy mushaf PDF'i (InDesign, vektör, 616 sayfa; PDF depoya konmaz). Ayarlar → «Мусхаф»: Мадина / «Осман хэв маяг»
+  (en Ottoman style; kk Осман үлгісі; ky Осмон үлгүсү). Sitede Diyanet/Türkiye adı geçmez; kapak (PDF s.0), dualar (606–614) ve künye (615) alınmadı.
+- Sayfalar `mushaf/tr/NNN.webp` (NNN = PDF sayfa indeksi 1–605, 1200px, WebP q68, ~68 MB). Uygulama sayfa no: açılış çifti (PDF 1 Fâtiha + 2 Bakara başı) = sayfa 1,
+  PDF k (k≥3) = sayfa k−1 → basılı numarayla aynı, 1–604. Sayfa 1 iki resim yan yana (telefonda alt alta).
+- `data/trm.json`: `p` (âyet indeksi → sayfa), `ar` (yükseklik/genişlik), `pg[NNN]` = `a:[[âyet, [[x0,y0,x1,y1]%…]]…]`, `b:[[sure, x0,y0,x1,y1]]` (Besmele satırı).
+  Üretim (scratchpad `tm/seq.py`, `seg.py`): âyet durakları PDF'te 86 öğeli vektör gül (tam 6236 adet); okuma sırasına dizilip içlerindeki rakam çizimleri
+  beklenen âyet no ile karşılaştırıldı — 6236/6236 hane sayısı tutuyor, 13 rakam şekli her biri tek rakama denk (çelişki 0). Satır ızgarası 93+42.857k pt (15 satır),
+  açılış sayfalarında 36 pt; sure başlığı = 70–90 pt yükseklikte renkli dolgu (2 satır); Besmele başlıktan sonraki satır (9. sure hariç). Her satır tam kaplanıyor (boşluk/çakışma yok;
+  s.452 son satırı tek satırlık başlık, âyet yok). Âyet bölgesi = önceki duraktan bu durağa (durak dahil).
+- Kod: `isTR()`, `loadTRM`, `applyMus` (P/PFIRST seçili mushafa göre; `PMED` Medine), `trPage/trImg` (resim + `.ts[data-i]` alanları, `.tb` Besmele), `trBism`, `setMus`.
+  `.ts` mevcut `data-i` tıklama/seçim/`.pl` çalan âyet mantığını kullanır; fare üstünde tüm âyet `.hv`. Çift sayfa kapalı (`isDbl` tr'de false). Telefonda (≤700px) kenarlar kırpılır.
+  Mushaf değişince sayfa numaralı kayıtlar ayrı tutulur: `SV.p`↔`SV.px`, LS `read`↔`readx`, `BM.p=P[BM.i]`, sayfa aynı âyete çevrilir. Önizlemede (INL) seçenek yok.
+- Kelime kelime vurgu yok (PDF metni özel glif kodlu; Medine kelime sırasıyla eşleme yapılmadı).
+
 ## Ses ve izinler (10.11.2026)
 - Kural: yalnızca kullanım izni açıkça yazılı kayıtlar. Dayanak: alquran.cloud şartları §IV (son güncelleme 14.06.2026):
   kayıtlar hafızlar/vârislerince ücretsiz, ticari olmayan yeniden dağıtım için lisanslı; akış/gömme/indirme serbest.
@@ -194,8 +209,7 @@ Birebir kopya değil, daha iyisi isteniyor. Diyanet logosu ve adı kullanılmıy
 - [ ] **Yayın izni**: Moğolca meal © Diyanet İşleri Başkanlığı — Dini Yayınlar GM, Yabancı Dil ve Lehçelerde Yayınlar Daire Bşk.
 - [x] **Yayına alma**: GitHub Pages — https://anafartaa.github.io/ariun-kuran/ (Anafartaa/ariun-kuran, `main`'e push → otomatik yayın).
 - [ ] `CONTACT_EMAIL` (src/content.js).
-- [ ] **Türkiye mushafı sayfa düzeni**: kuran.diyanet.gov.tr verisi şifreli API'de (çözülmeyecek). Diyanet Bilgi İşlem / Dini Yayınlar'dan resmî olarak
-      sayfa→ayet eşlemesi + mushaf fontu (ShaikhHamdullahMushaf) istenmeli; gelince `mushaf/pages` biçimine dönüştürülüp ikinci düzen olarak eklenir.
+- [x] **Osmanlı hattı mushaf**: kullanıcının verdiği PDF'ten eklendi (19.12.2026) — aşağıda «Osmanlı hattı mushaf».
 - [ ] Moğolca meal sesi, kelime takibi, Elifba sesleri: ses kaydı/zamanlama verisi yok.
 - [x] Kütüphane: Diyanet'in Moğolca kitaplarına bağlantılı «Номын сан» (v11). Aşr-ı Şerif, Mukabele videoları: içerik Diyanet'e ait.
 - [ ] Tefsir: bilerek yok.

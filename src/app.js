@@ -3,7 +3,7 @@
 const INL=window.__INLINE__||null;
 async function getJSON(name){if(INL&&INL[name]!==undefined)return INL[name];const r=await fetch('data/'+name+'.json');if(!r.ok)throw new Error(name);return r.json()}
 const D=await getJSON('quran');
-const N=D.t.length, C=D.c, P=D.p, J=D.j, ORD=D.o||[];
+const N=D.t.length, C=D.c, J=D.j, ORD=D.o||[];let P=D.p;const PMED=D.p;
 const START=[];{let s=0;for(const c of C){START.push(s);s+=c}}
 const SUR=new Uint8Array(N);for(let s=0;s<114;s++)for(let a=0;a<C[s];a++)SUR[START[s]+a]=s;
 const PFIRST=new Array(606).fill(-1);for(let i=N-1;i>=0;i--)PFIRST[P[i]]=i;PFIRST[605]=N;
@@ -22,7 +22,7 @@ tr:"Fâtiha|Bakara|Âl-i İmrân|Nisâ|Mâide|En'âm|A'râf|Enfâl|Tevbe|Yûnus|
 en:D.en||[]};
 NM.kk=I18X.kk.sn;NM.ky=I18X.ky.sn;
 const T={
-mn:{qcfL:"Хэвлэмэл Мадина мусхафын хуудас (15 мөр)",app:"Куран Судар",home:"Нүүр",read:"Унших",search:"Хайлт",surahs:"Сурегийн жагсаалт",juzs:"Жузууд",saved:"Хадгалсан",notes:"Тэмдэглэл",help:"Тусламж",settings:"Тохиргоо",
+mn:{musL:"Мусхаф",musMed:"Мадина",musTr:"Осман хэв маяг",musErr:"Мусхафын хуудсыг ачаалж чадсангүй. Интернэт холболтоо шалгана уу.",qcfL:"Хэвлэмэл Мадина мусхафын хуудас (15 мөр)",app:"Куран Судар",home:"Нүүр",read:"Унших",search:"Хайлт",surahs:"Сурегийн жагсаалт",juzs:"Жузууд",saved:"Хадгалсан",notes:"Тэмдэглэл",help:"Тусламж",settings:"Тохиргоо",
 elifba:"Элифба",dict:"Кураны толь",topics:"Сэдвийн жагсаалт",intro:"Удиртгал",books:"Номын сан",
 page:"Хуудас",juz:"Жуз",ayah:"Айлдвар",surah:"Суре",ayahs:"айлдвар",quran:"Куран",both:"Хамт",meal:"Орчуулга",cmp:"Харьцуулах",
 bm:"Уншсан газраа тэмдэглэх",bmSet:"Тэмдэг тавигдлаа",cont:"Үргэлжлүүлэн унших",bmGo:"Тэмдэг рүү очих",hatim:"Хатм",hatimP:"хуудас уншсан",
@@ -53,7 +53,7 @@ srcList:["Араб эх: Хафс уншлагын Усмани бичвэр (Ф
 faqL:[["Тэмдэглэл маань хаана хадгалагдах вэ?","Зөвхөн энэ төхөөрөмжийн хөтөч дээр. Өөр төхөөрөмж рүү шилжүүлэхийн тулд «Нөөцлөх» хэсгээс файл татаж аваад нөгөө төхөөрөмж дээрээ оруулна."],["Интернэтгүй ашиглаж болох уу?","Сайтыг нэг удаа бүрэн нээсний дараа араб эх, орчуулга интернэтгүй ажиллана. Аудио сонсоход интернэт хэрэгтэй."],["Сонсох функцийг хэрхэн ашиглах вэ?","Доод мөрний ▶ товч эсвэл айлдвар дээр дараад «Сонсох». Уншигч, хурд, давталтыг тоглуулагчаас сонгоно."],["Зарим айлдварт «хамт орчуулагдсан» гэж яагаад бичсэн бэ?","Хэвлэмэл орчуулгад тэр хоёр айлдварыг нэг өгүүлбэрээр орчуулсан тул текст нь өмнөх айлдварт байгаа."],["Хуудасны дугаар яагаад миний мусхафтай таарахгүй байна?","Энэ сайт Мадина мусхафын 604 хуудасны хуваалтыг ашигладаг."]],
 helpTx:["Айлдвар дээр дарж сонсох, хуулах, хадгалах, хуваалцах, тэмдэглэл бичих цэсийг нээнэ.","Компьютер дээр айлдвар дээр давхар дарвал тэндээс уншиж эхэлнэ.","Ctrl (⌘) дарж байгаад олон айлдвар, Shift дарж байгаад хүрээг сонгоно. Утсан дээр «Олон айлдвар сонгох»-ыг ашиглана.","Утсан дээр хуудсыг баруун тийш шудрахад дараагийн хуудас, зүүн тийш өмнөх хуудас нээгдэнэ.","Хуудас бүрийг «Уншсан» гэж тэмдэглэн хатмын явцаа хянана."],
 keys:[["← / →","Дараагийн / өмнөх хуудас"],["Space","Сонсох / зогсоох"],["/","Хайлт"],["Esc","Цонх хаах"]]},
-en:{qcfL:"Printed Madinah mushaf page (15 lines)",app:"The Holy Qur'an",home:"Home",read:"Read",search:"Search",surahs:"Surahs",juzs:"Juz",saved:"Saved",notes:"Notes",help:"Help",settings:"Settings",
+en:{musL:"Mushaf",musMed:"Madinah",musTr:"Ottoman style",musErr:"Could not load the mushaf pages. Check your connection.",qcfL:"Printed Madinah mushaf page (15 lines)",app:"The Holy Qur'an",home:"Home",read:"Read",search:"Search",surahs:"Surahs",juzs:"Juz",saved:"Saved",notes:"Notes",help:"Help",settings:"Settings",
 elifba:"Alphabet",dict:"Qur'an dictionary",topics:"Topic index",intro:"Introduction",books:"Library",
 page:"Page",juz:"Juz",ayah:"Verse",surah:"Surah",ayahs:"verses",quran:"Qur'an",both:"Both",meal:"Translation",cmp:"Compare",
 bm:"Bookmark this place",bmSet:"Bookmark set",cont:"Continue reading",bmGo:"Go to bookmark",hatim:"Khatm",hatimP:"pages read",
@@ -94,6 +94,11 @@ const FONTS_OK=['qcf','amiri','sch','amiri2'];
 const DEF={qcf:true,theme:'light',fs:100,lh:2.3,font:'qcf',mfs:16,view:'quran',lang:'mn',meal:'',dbl:false,flip:true,rec:'ar.hudhaify',rate:1,repA:1,repR:1,range:'all',follow:true,plMin:false,cap:true};
 let S=Object.assign({},DEF,LS.get('set',{}));if(S.view==='cmp')S.view='both';if(!FONTS_OK.includes(S.font))S.font='qcf';if(S.lang==='tr')S.lang='mn';
 /* v6 tek seferlik: mushaf hattı ve tek sayfa yeni varsayılan */if((S.setV|0)<2){S.font='qcf';S.dbl=false;S.setV=2}
+/* ikinci mushaf (Osmanlı hattı, 604 sayfa; sayfa resmi + âyet alanları data/trm.json). P/PFIRST seçili mushafa göre */
+let TRM=null;const isTR=()=>S.mus==='tr'&&!!TRM;
+async function loadTRM(){if(!TRM){const r=await fetch('data/trm.json');if(!r.ok)throw new Error('trm');TRM=await r.json()}return TRM}
+function applyMus(){P=isTR()?TRM.p:PMED;PFIRST.fill(-1);for(let i=N-1;i>=0;i--)PFIRST[P[i]]=i;PFIRST[605]=N}
+if(S.mus==='tr'){if(INL)S.mus='med';else try{await loadTRM();applyMus()}catch(e){S.mus='med'}}
 let SV=LS.get('sv',null);if(!SV){SV={p:[],a:LS.get('saved',[]),s:[],j:[]}}
 /* bozuk/eski kayıtlar sayfayı çökertmesin */for(const k of ['p','a','s','j'])if(!Array.isArray(SV[k]))SV[k]=[];
 let NOTES=LS.get('notes',{}), BM=LS.get('bm',null), LAST=LS.get('last',1), PLS=LS.get('pls',[]);
@@ -133,7 +138,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 
 /* ---------- state ---------- */
 let VIEW='home', PAGE=Math.min(604,Math.max(1,LAST|0||1)), SEL=-1, MSEL=null, FLIPDIR=0, LASTMS=-1;
-const isDbl=()=>S.dbl&&S.view==='quran'&&innerWidth>=1500;
+const isDbl=()=>S.dbl&&S.view==='quran'&&innerWidth>=1500&&!isTR();
 
 function applySet(){
   document.documentElement.dataset.theme=S.theme;
@@ -240,7 +245,16 @@ function mealOf(i){const m=curMeal();if(!m)return `<span class="nomeal">${t('loa
   const x=mealTxt(i,m);if(!x)return `<span class="nomeal">${MEALS_LOADED?t('noMeal'):t('loading')}</span>`;
   const fn=m.notes[i];return esc(x)+(fn&&fn.length?`<details class="fnd"><summary>${t('fnotes')} (${fn.length})</summary><ol>${fn.map(n=>`<li>${esc(n)}</li>`).join('')}</ol></details>`:'')}
 function cls(i){return (i===SEL?' sel':'')+(MSEL&&MSEL.has(i)?' ms':'')+(PL.cur===i?' pl':'')}
+function trImg(k){const d=TRM.pg[k];let h='';const f=x=>x.toFixed(2);
+  for(const [g,rs] of d.a)for(const r of rs)h+=`<span class="ts${cls(g)}" data-i="${g}" style="left:${r[0]}%;top:${r[1]}%;width:${f(r[2]-r[0])}%;height:${f(r[3]-r[1])}%"></span>`;
+  for(const b of d.b)h+=`<span class="tb${PL.inBism&&PL.cur>=0&&SUR[PL.cur]+1===b[0]?' pl':''}" data-bs="${b[0]}" style="left:${b[1]}%;top:${b[2]}%;width:${f(b[3]-b[1])}%;height:${f(b[4]-b[2])}%"></span>`;
+  return `<div class="trim${k<=2?' op':''}" style="--ar:${TRM.ar}"><div class="trin"><img src="mushaf/tr/${pad3(k)}.webp" alt="" decoding="async"><div class="tov">${h}</div></div></div>`}
+function trPage(pg){const ks=pg===1?[1,2]:[pg+1];return `<div class="trpg${ks.length>1?' two':''}">${ks.map(trImg).join('')}</div>`}
+let TRHV=-1;document.addEventListener('mouseover',e=>{const x=e.target.closest&&e.target.closest('.ts');const i=x?+x.dataset.i:-1;if(i===TRHV)return;
+  document.querySelectorAll('#v-read .ts.hv').forEach(z=>z.classList.remove('hv'));TRHV=i;if(i>=0)document.querySelectorAll(`#v-read .ts[data-i="${i}"]`).forEach(z=>z.classList.add('hv'))});
+function trBism(){let on=false;document.querySelectorAll('#v-read .tb').forEach(e=>{const v=PL.inBism&&PL.cur>=0&&+e.dataset.bs===SUR[PL.cur]+1;e.classList.toggle('pl',v);on=on||v});if(on)document.querySelectorAll('#v-read .ts.pl').forEach(e=>e.classList.remove('pl'))}
 function pageBody(pg){
+  if(S.view==='quran'&&isTR())return trPage(pg);
   const a=PFIRST[pg],b=PFIRST[pg+1];let body='';
   if(S.view==='quran'&&useQCF()){body=`<div class="qp" data-qp="${pg}" style="font-family:QCF${pg}"><div class="qload">${t('loading')}</div></div>`}
   else if(S.view==='quran'){
@@ -302,10 +316,21 @@ function renderPage(){
   <div class="pfoot"><button class="chip${rd?' on':''}" data-act="read">${ic('check',18)} ${rd?t('isRead'):t('markRead')}</button><button class="chip${BM&&BM.p===PAGE?' on':''}" data-act="bm">${ic('bm',18)} ${t('bmHere')}</button><button class="chip${MSEL?' on':''}" data-act="multi">${ic('sel',18)} ${t('multi')}</button><button class="chip" data-act="saveMenu">${ic('star',18)} ${t('saveT')}</button><span class="chip" style="cursor:default">${t('page')} ${PAGE}${dbl&&PAGE<604?'–'+(PAGE+1):''} ${t('of')} 604 · ${t('juz')} ${J[PFIRST[PAGE]]}</span></div>`;
   FLIPDIR=0;
   document.querySelectorAll('#v-read [data-qp]').forEach(el=>fillQCF(el,+el.dataset.qp));
+  if(isTR()&&S.view==='quran')[PAGE+1,PAGE-1].forEach(x=>{if(x>=1&&x<=604)(x===1?[1,2]:[x+1]).forEach(k=>{const im=new Image();im.src=`mushaf/tr/${pad3(k)}.webp`})});
   if(useQF())upgradeFlow($('pgwrap'));
   if(PL.cur>=0&&S.follow&&followOK()&&onPage(PL.cur))requestAnimationFrame(()=>{const e=document.querySelector('#v-read .pl');if(e)e.scrollIntoView({block:'center'})});
   syncSel();
 }
+/* mushaf değişimi: sayfa numarasına bağlı kayıtlar (kaldığı sayfa, hatim, kayıtlı sayfalar, yer imi) her mushafa ayrı tutulur */
+async function setMus(m){if(m===(isTR()?'tr':'med'))return;
+  if(m==='tr'){try{await loadTRM()}catch(e){toast(t('musErr'));return}}
+  const i=SEL>=0?SEL:PFIRST[PAGE];
+  S.mus=m;applyMus();
+  const x=SV.p;SV.p=Array.isArray(SV.px)?SV.px:[];SV.px=x;saveSV();
+  const r=READ;READ=LS.get('readx','');LS.set('readx',r);LS.set('read',READ);
+  if(BM&&BM.i!=null){BM.p=P[BM.i];LS.set('bm',BM)}
+  PAGE=P[i];LAST=PAGE;LS.set('last',PAGE);if(isDbl()&&PAGE%2===0)PAGE--;
+  applySet();updHatim();closeAll();rerender()}
 let DEFERRED_INSTALL=null;
 function renderHome(){
   const d=new Date();const seed=(d.getFullYear()*372+d.getMonth()*31+d.getDate())*2654435761>>>0;const vi=seed%N;const [vs,va]=sa(vi);
@@ -557,9 +582,9 @@ function playCur(allowBism){const i=PL.queue[PL.pos];if(i==null){stopPlay();retu
   PL.playing=true;setCur(i);renderPlayer();preloadNext();mediaMeta(i)}
 function preloadNext(){const n=PL.queue[PL.pos+1];if(n!=null)try{PRE.src=ayURL(n)}catch(e){}}
 const followOK=()=>!FPAUSE;
-function setCur(i){const prev=PL.cur;PL.cur=i;elfSync(i);document.querySelectorAll('#v-read .pl').forEach(e=>e.classList.remove('pl'));
+function setCur(i){const prev=PL.cur;PL.cur=i;elfSync(i);document.querySelectorAll('#v-read .pl').forEach(e=>e.classList.remove('pl'));if(isTR())requestAnimationFrame(trBism);
   if(VIEW==='read'){if(!onPage(i)&&S.follow&&followOK()){goPage(P[i],null,false);return}document.querySelectorAll(`#v-read [data-i="${i}"]`).forEach(e=>{e.classList.add('pl');if(S.follow&&followOK()){const r=e.getBoundingClientRect(),cp=$('plcap'),lim=innerHeight-(cp&&cp.classList.contains('on')?cp.offsetHeight+60:140);if(r.top<70||r.bottom>lim)e.scrollIntoView({block:'center',behavior:'smooth'})}})}}
-AU.onended=()=>{if(PL.inBism){PL.inBism=false;const i=PL.queue[PL.pos];AU.src=ayURL(i);AU.playbackRate=S.rate;AU.play().catch(()=>{});return}
+AU.onended=()=>{if(PL.inBism){PL.inBism=false;if(isTR()){trBism();document.querySelectorAll(`#v-read [data-i="${PL.queue[PL.pos]}"]`).forEach(e=>e.classList.add('pl'))}const i=PL.queue[PL.pos];AU.src=ayURL(i);AU.playbackRate=S.rate;AU.play().catch(()=>{});return}
   PL.ayCnt++;if(PL.ayCnt<repN(S.repA)){AU.currentTime=0;AU.play().catch(()=>{});return}
   PL.ayCnt=0;PL.pos++;
   if(PL.pos>=PL.queue.length){PL.rgCnt++;if(PL.rgCnt<repN(S.repR)){PL.pos=0;playCur(true);return}stopPlay(true);return}
@@ -676,7 +701,7 @@ function settingsModal(){
   modal(`<div class="hd"><b>${t('settings')}</b><button class="ib" data-act="close">${ic('x')}</button></div>
   <div class="lbl">${t('lang')}</div><div class="seg langs" style="display:flex">${LANGS.map(l=>`<button data-lg="${l}" class="${S.lang===l?'on':''}" style="flex:1">${LANGN[l]}</button>`).join('')}</div>
   <div class="lbl">${t('theme')}</div><div class="themes">${th.map(x=>`<button data-th="${x[0]}" class="${S.theme===x[0]?'on':''}"><span class="sw" style="background:${x[1]}"></span>${t(x[0])}</button>`).join('')}</div>
-  <div class="lbl">${t('quran')}</div><div class="cols"><div><div class="muted" style="font-size:13px;margin-bottom:6px">${t('afs')}</div><div class="step"><button data-st="fs:-10">−</button><span>${S.fs}%</span><button data-st="fs:10">+</button></div></div>
+  <div class="lbl">${t('quran')}</div>${INL?'':`<div class="muted" style="font-size:13px;margin-bottom:6px">${t('musL')}</div><div class="seg" style="display:flex;margin-bottom:12px"><button data-mus="med" class="${!isTR()?'on':''}" style="flex:1">${t('musMed')}</button><button data-mus="tr" class="${isTR()?'on':''}" style="flex:1">${t('musTr')}</button></div>`}<div class="cols"><div><div class="muted" style="font-size:13px;margin-bottom:6px">${t('afs')}</div><div class="step"><button data-st="fs:-10">−</button><span>${S.fs}%</span><button data-st="fs:10">+</button></div></div>
   <div><div class="muted" style="font-size:13px;margin-bottom:6px">${t('alh')}</div><div class="step"><button data-st="lh:-0.1">−</button><span>${(+S.lh).toFixed(1)}</span><button data-st="lh:0.1">+</button></div></div></div>
   <div class="muted" style="font-size:13px;margin:12px 0 6px">${t('afont')}</div><select id="fontSel" style="width:100%">${Object.keys(FONTN).filter(k=>k!=='qcf'||QCF_OK).map(k=>`<option value="${k}"${S.font===k?' selected':''}>${FONTN[k]}</option>`).join('')}</select>
   ${QCF_OK?`<div style="margin-top:12px"><div class="muted" style="font-size:13px;margin-bottom:6px">${t('qcfL')}</div>${tog('qcf')}</div>`:''}
@@ -768,6 +793,7 @@ document.addEventListener('click',e=>{
   const kc=e.target.closest('[data-kbclose]');if(kc){$(kc.dataset.kbclose).classList.remove('on');return}
   const g=e.target.closest('[data-go]');if(g){closeAll();const v=g.dataset.go;if(v==='read')goPage(PAGE);else{if(v==='topics')TOPIC=null;show(v)}return}
   const st=e.target.closest('[data-st]');if(st){const [kk,d]=st.dataset.st.split(':');const lim={fs:[50,220],lh:[1.4,3.4],mfs:[12,28]}[kk];S[kk]=Math.round(Math.min(lim[1],Math.max(lim[0],+S[kk]+ +d))*10)/10;applySet();settingsModal();return}
+  const mu=e.target.closest('[data-mus]');if(mu){setMus(mu.dataset.mus);return}
   const tg=e.target.closest('[data-tg]');if(tg){const [kk,v]=tg.dataset.tg.split(':');S[kk]=v==='1';applySet();settingsModal();if(VIEW==='read')renderPage();return}
   const th=e.target.closest('[data-th]');if(th){S.theme=th.dataset.th;applySet();settingsModal();return}
   const lg=e.target.closest('[data-lg]');if(lg){const inMore=!!lg.closest('#modal .mgrid')||!$('fontSel');S.lang=lg.dataset.lg;applySet();buildChrome();show(VIEW);if($('modal').classList.contains('on')){if(document.querySelector('#modal .mgrid'))moreMenu();else settingsModal()}return}
