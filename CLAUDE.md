@@ -151,6 +151,8 @@ Birebir kopya değil, daha iyisi isteniyor. Diyanet logosu ve adı kullanılmıy
 - Yayın: `.github/workflows/cloudflare.yml` (Codex ekledi; wrangler `pages deploy site`, proje `ariun-kuran`, derleme `env -u GITHUB_ACTIONS SITE_URL=https://kuransudar.com`).
   GitHub secrets `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` yoksa yayın adımları atlanır (`HAS_CF`). Alan adı Cloudflare panelinde Pages → Custom domains'ten bağlanır.
 - Alan adı: **kuransudar.com** (kullanıcı seçti 18.12.2026; «Куран судар» = Moğolca mealin başlığındaki ve metnindeki en yaygın ad). Cloudflare Registrar'dan (~11,17 $/yıl).
+  Arama: başlık «Куран Судар — Ариун Куран монгол хэлээр», açıklamada «Коран» yazımı ve «Quran in Mongolian»; JSON-LD alternateName; ana sayfa <noscript> içinde 114 sure bağlantısı;
+  sure sayfası başlığı «N. Ad суре — Куран монгол хэлээр | Куран Судар».
   Google Search Console: alan adı mülkü DNS TXT (google-site-verification) ile doğrulandı (18.12.2026).
   `SITE_URL`=https://kuransudar.com (tools_seo.py varsayılanı + cloudflare.yml).
   Alan adı alındı (18.12.2026, NS Cloudflare). İş akışının son adımı API ile kuransudar.com + www'yi Pages projesine bağlar ve CNAME (proxied) açar;

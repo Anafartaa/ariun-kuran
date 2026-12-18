@@ -59,9 +59,11 @@ else:
     tools_seo.build(SITE, quran, meals[0], names)
     U = tools_seo.SITE_URL
     seo = (f'<link rel="canonical" href="{U}/">\n<meta property="og:type" content="website"><meta property="og:site_name" content="Куран Судар">'
-           f'<meta property="og:title" content="Куран Судар"><meta property="og:description" content="Кураны араб эх ба монгол утга агуулга. Унших, сонсох, хайх, тэмдэглэх.">'
+           f'<meta property="og:title" content="Куран Судар — Ариун Куран монгол хэлээр"><meta property="og:description" content="Кураны араб эх ба монгол утга агуулга. Унших, сонсох, хайх, тэмдэглэх.">'
            f'<meta property="og:url" content="{U}/"><meta property="og:image" content="{U}/icons/og.jpg"><meta name="twitter:card" content="summary_large_image">'
-           '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "WebSite", "name": "Куран Судар", "url": U + "/", "inLanguage": "mn"}, ensure_ascii=False) + '</script>')
+           '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "WebSite", "name": "Куран Судар", "alternateName": ["Ариун Куран", "Куран монгол хэлээр", "Коран", "Quran in Mongolian"], "url": U + "/", "inLanguage": "mn"}, ensure_ascii=False) + '</script>')
+    ns = '<noscript><div style="padding:16px"><h1>Куран Судар — Ариун Куран монгол хэлээр</h1><p><a href="s/">Сурегийн жагсаалт</a></p><ol>' + ''.join(f'<li><a href="s/{i+1}/">{n}</a></li>' for i, n in enumerate(names)) + '</ol></div></noscript>'
+    html = re.sub(r'<noscript>.*?</noscript>', lambda m: ns, html, count=1, flags=re.S)
     html = html.replace('<meta name="robots" content="noindex, nofollow">', seo)
     open(SITE/'index.html', 'w', encoding='utf-8').write(html)
 shutil.copy(SRC/'_headers', SITE/'_headers')

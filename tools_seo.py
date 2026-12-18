@@ -65,11 +65,11 @@ def build(SITE, quran, meal, names):
                 f'<div class="meta">{place} · {n} {UI["ayahs"]} · {UI["page"]} {P[i0]}</div>'
                 f'<p class="cta"><a class="btn" href="../../#a-{s}-1">{UI["read"]}</a></p>' + ''.join(rows) + nav)
         d = SITE/'s'/str(s); d.mkdir(parents=True, exist_ok=True)
-        (d/'index.html').write_text(page(f'{s}. {nm} {UI["sure"]} — {UI["app"]}', desc, f's/{s}/', body, '../../'), encoding='utf-8')
+        (d/'index.html').write_text(page(f'{s}. {nm} {UI["sure"]} — Куран монгол хэлээр | {UI["app"]}', desc, f's/{s}/', body, '../../'), encoding='utf-8')
         urls.append((f'{SITE_URL}/s/{s}/', '0.8'))
         items.append(f'<li><a href="{s}/"><span>{s}. {e(nm)}<br><small>{place} · {n} {UI["ayahs"]}</small></span><span class="a">{e(an)}</span></a></li>')
     body = f'<h1>{UI["surahs"]}</h1><div class="meta">{UI["sub"]}</div><ol class="sl">{"".join(items)}</ol>'
-    (SITE/'s'/'index.html').write_text(page(f'{UI["surahs"]} — {UI["app"]}', f'{UI["app"]}: 114 {UI["sure"]} — {UI["sub"]}.', 's/', body, '../'), encoding='utf-8')
+    (SITE/'s'/'index.html').write_text(page(f'{UI["surahs"]} — Ариун Куран монгол хэлээр | {UI["app"]}', f'{UI["app"]}: 114 {UI["sure"]} — {UI["sub"]}.', 's/', body, '../'), encoding='utf-8')
     sm = ''.join(f'<url><loc>{u}</loc><priority>{p}</priority></url>' for u, p in urls)
     (SITE/'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n', encoding='utf-8')
     (SITE/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n')
