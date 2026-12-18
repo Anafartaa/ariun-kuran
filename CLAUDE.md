@@ -1,6 +1,7 @@
 # Ариун Куръан — proje notları (Claude için)
 
-Kullanıcıyla **Türkçe** konuş. Uygulamanın varsayılan arayüz dili **Moğolca** (MN), ikinci dil **Türkçe** (TR).
+Kullanıcıyla **Türkçe** konuş. Uygulamanın varsayılan arayüz dili **Moğolca** (MN); diğerleri English, Қазақша, Кыргызча.
+**Türkçe arayüz 18.12.2026'da kaldırıldı** (kullanıcı: sitede Diyanet/Türkiye'yi andıran hiçbir şey olmasın; yalnız hafız adları kalsın).
 
 ## Amaç
 kuran.diyanet.gov.tr'deki Kur'an okuma deneyimini örnek alan, Moğolca konuşan kullanıcılar için bir Kur'an okuma sitesi.
@@ -134,6 +135,17 @@ Birebir kopya değil, daha iyisi isteniyor. Diyanet logosu ve adı kullanılmıy
   Künye sayfaları çıkarıldı, sonraki sayfalar yeniden numaralandı, `BOOKS[].n` güncellendi (535,536,537,538,539,540,542,544,4048,4133,4137,4167,4180,6126,6127).
   Dokunulmayan: kaynakçalar, önsöz paragraflarındaki anmalar, metin içindeki yer adları. Kart ve okuyucudaki PDF düğmesi (orijinal Diyanet PDF'i) ve ISBN kaldırıldı.
   SW kitap önbelleği `ak-books2` (eski sayfalar silinsin diye).
+
+## Diyanet/Türkiye izleri tamamen kaldırıldı (18.12.2026, kullanıcı: «Hepsini kaldır tek hoca adları kalsın»)
+- Arayüz dili `tr` çıkarıldı (`LANGS`, `T.tr` silindi; kayıtlı `lang:'tr'` → `mn`). content.js'teki `L3(mn,tr,en)` Türkçe argümanları kod içi anahtar olarak duruyor (ekranda görünmez).
+- Hakkında: `KUNYE` ve `EXTRA_MEALS[].kunye`, meal-kk/ky.json `kunye`, `srcList`'teki meal satırları silindi. Meal kaynağı sitede yazmıyor.
+- Elif-Ba: v13 (Diyanet kopyası, `data/elifba.json`) kaldırıldı; **v8 kendi Elif-Ba'mız geri geldi** (`src/elifba.js` = eb4309f sürümü). Diyanet wordTrack yedeği (`wtPage`) silindi.
+- Kitaplar: kaynakça sayfaları da çıkarıldı (4048, 4133, 4137, 4180); önsöz, dipnot ve kaynakçalardaki Diyanet/yayınevi ifadeleri, Diyanet URL'leri ve
+  yayın yeri (Анкара/Стамбул + yıl) PDF kelime konumlarından kelime kelime silindi (~70 sayfa). Tarihî/coğrafi anmalar (ör. «Стамбулда каза болгон», ülke listelerinde Түркия) bilerek bırakıldı.
+  BOOKS'tan `tr`, `isbn`, `pdf`, `slug`, `mb` alanları ve `DD` (dijital.diyanet.gov.tr) silindi; önizlemede sayfa yoksa kitap açılmaz.
+- Yayına açıklama gitmez: build.py `tools_strip.py` ile JS/CSS/HTML açıklamalarını siler (kaynakta kalır). netlify.toml/vercel.json artık site/'a kopyalanmıyor.
+- Kalan tek dış iz: Türk hafızların sesleri webdosya.diyanet.gov.tr'den çalınır (`DIB_SND`; tarayıcı ağ sekmesinde görünür). Hafız adları kullanıcı isteğiyle kalır.
+- Depo GitHub'da herkese açık; notlar/geçmiş orada görünür → gizli yapmak kullanıcının adımı.
 
 ## Ses ve izinler (10.11.2026)
 - Kural: yalnızca kullanım izni açıkça yazılı kayıtlar. Dayanak: alquran.cloud şartları §IV (son güncelleme 14.06.2026):

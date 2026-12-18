@@ -49,41 +49,10 @@ tAll:"Бүгд",tAr:"Араб",tMeal:"Орчуулга",tSur:"Суре",adv:"Н�
 sort:"Эрэмбэ",soMushaf:"Мусхафын дараалал",soRev:"Буусан дараалал",soName:"Нэрээр",soAr:"Араб нэрээр",soAy:"Айлдварын тоогоор",soPg:"Хуудасны тоогоор",revOrd:"буусан дараалал",pages:"хуудас",
 sentAt:"-д илгээгдсэн.",install:"Утсанд апп болгон суулгах",installIOS:"iPhone дээр: Safari-ийн «Хуваалцах» товч → «Нүүр дэлгэцэнд нэмэх».",
 about:"Сайтын тухай",aboutTx:"«Ариун Куран» нь Кураны араб эх, монгол утга агуулгыг уншиж, сонсож, судлах зорилготой үнэгүй вэб сайт юм. Утас, таблет, компьютер дээр адилхан ажиллана.",usage:"Хэрэглээ",faq:"Түгээмэл асуулт",readers:"Уншигчид",contact:"Санал хүсэлт",contactNone:"Санал хүсэлтийн хаяг удахгүй нэмэгдэнэ.",shortcuts:"Гарын товчлол",
-srcList:["Араб эх: Хафс уншлагын Усмани бичвэр (Фахд хааны Куран хэвлэх цогцолбор; fawazahmed0/quran-api).","Монгол утга агуулга: Түрк Улсын Шашны Хэрэг Эрхлэх Газар, Анкара, 2020.","Казах ба киргиз орчуулга: Түрк Улсын Шашны Хэрэг Эрхлэх Газар (Анкара 2015; Истанбул 2016).","Мусхафын хуудас: Фахд хааны цогцолборын QCF фонт, хуудасны бүтэц: zonetecde/mushaf-layout.","Суре буусан дараалал: quran-meta (MIT).","Аудио: Islamic Network CDN (alquran.cloud) — уншигчид буюу өв залгамжлагчдаас ашгийн бус, үнэгүй түгээх зөвшөөрөлтэй бичлэгүүд. Хузайфи, Аюуб, Ахдар: Фахд хааны Куран хэвлэх цогцолборын уншигчид."],
+srcList:["Араб эх: Хафс уншлагын Усмани бичвэр (Фахд хааны Куран хэвлэх цогцолбор; fawazahmed0/quran-api).","Мусхафын хуудас: Фахд хааны цогцолборын QCF фонт, хуудасны бүтэц: zonetecde/mushaf-layout.","Суре буусан дараалал: quran-meta (MIT).","Аудио: Islamic Network CDN (alquran.cloud) — уншигчид буюу өв залгамжлагчдаас ашгийн бус, үнэгүй түгээх зөвшөөрөлтэй бичлэгүүд. Хузайфи, Аюуб, Ахдар: Фахд хааны Куран хэвлэх цогцолборын уншигчид."],
 faqL:[["Тэмдэглэл маань хаана хадгалагдах вэ?","Зөвхөн энэ төхөөрөмжийн хөтөч дээр. Өөр төхөөрөмж рүү шилжүүлэхийн тулд «Нөөцлөх» хэсгээс файл татаж аваад нөгөө төхөөрөмж дээрээ оруулна."],["Интернэтгүй ашиглаж болох уу?","Сайтыг нэг удаа бүрэн нээсний дараа араб эх, орчуулга интернэтгүй ажиллана. Аудио сонсоход интернэт хэрэгтэй."],["Сонсох функцийг хэрхэн ашиглах вэ?","Доод мөрний ▶ товч эсвэл айлдвар дээр дараад «Сонсох». Уншигч, хурд, давталтыг тоглуулагчаас сонгоно."],["Зарим айлдварт «хамт орчуулагдсан» гэж яагаад бичсэн бэ?","Хэвлэмэл орчуулгад тэр хоёр айлдварыг нэг өгүүлбэрээр орчуулсан тул текст нь өмнөх айлдварт байгаа."],["Хуудасны дугаар яагаад миний мусхафтай таарахгүй байна?","Энэ сайт Мадина мусхафын 604 хуудасны хуваалтыг ашигладаг."]],
 helpTx:["Айлдвар дээр дарж сонсох, хуулах, хадгалах, хуваалцах, тэмдэглэл бичих цэсийг нээнэ.","Компьютер дээр айлдвар дээр давхар дарвал тэндээс уншиж эхэлнэ.","Ctrl (⌘) дарж байгаад олон айлдвар, Shift дарж байгаад хүрээг сонгоно. Утсан дээр «Олон айлдвар сонгох»-ыг ашиглана.","Утсан дээр хуудсыг баруун тийш шудрахад дараагийн хуудас, зүүн тийш өмнөх хуудас нээгдэнэ.","Хуудас бүрийг «Уншсан» гэж тэмдэглэн хатмын явцаа хянана."],
 keys:[["← / →","Дараагийн / өмнөх хуудас"],["Space","Сонсох / зогсоох"],["/","Хайлт"],["Esc","Цонх хаах"]]},
-tr:{qcfL:"Basılı Medine mushafı sayfası (15 satır)",app:"Kur'ân-ı Kerîm",home:"Anasayfa",read:"Oku",search:"Arama",surahs:"Sureler",juzs:"Cüzler",saved:"Kaydedilenler",notes:"Notlar",help:"Yardım",settings:"Ayarlar",
-elifba:"Elifba",dict:"Kur'an Sözlüğü",topics:"Fihrist",intro:"Mukaddime",books:"Kütüphane",
-page:"Sayfa",juz:"Cüz",ayah:"Ayet",surah:"Sure",ayahs:"ayet",quran:"Kur'an",both:"Birlikte",meal:"Meal",cmp:"Karşılaştır",
-bm:"Ayraç koy (kaldığın yeri işaretle)",bmSet:"Ayraç konuldu",cont:"Okumaya devam et",bmGo:"Ayraca git",hatim:"Hatim",hatimP:"sayfa okundu",
-markRead:"Okundu olarak işaretle",isRead:"Okundu",copy:"Kopyala",copied:"Kopyalandı",copyT:"Kopyalama seçenekleri",scopeSel:"Seçili ayet",scopePage:"Bu sayfa",cAr:"Arapça",cMeal:"Meal",cBoth:"İkisi",cTab:"Tablo",
-save:"Kaydet",unsave:"Çıkar",note:"Not",bmHere:"Ayraç koy",close:"Kapat",cancel:"Vazgeç",del:"Sil",ok:"Kaydet",go:"Git",
-noMeal:"Meal henüz yüklenmedi.",imp:"Meal yükle",impT:"Dosyadan meal yükle",impH:"Metin (.txt) veya JSON dosyası. Her satır bir ayet: «sure|ayet|metin» ya da sıralı 6236 satır.",impOk:"Meal yüklendi",impErr:"Dosya tanınamadı",choose:"Dosya seç",paste:"Ya da buraya yapıştırın",mName:"Meal adı",mLang:"Dil",meals:"Mealler",active:"Etkin",other:"Diğer",
-theme:"Tema",light:"Aydınlık",dark:"Karanlık",sepia:"Sepya",classic:"Klasik",afs:"Kur'an yazı boyutu",alh:"Satır aralığı",afont:"Kur'an fontu",mfs:"Meal yazı boyutu",reset:"Sıfırla",dblp:"Çift sayfa (geniş ekran)",flip:"Sayfa çevirme efekti",on:"Açık",off:"Kapalı",
-mecca:"Mekke",medina:"Medine",all:"Tümü",filter:"Sure ara…",searchPh:"Sure, ayet (2:255), Arapça veya meal kelimesi…",results:"sonuç",noRes:"Sonuç bulunamadı",minCh:"En az 2 karakter yazın",
-emSaved:"Burada kayıt yok.",emNotes:"Not yok. Bir ayete dokunup «Not»u seçin.",
-quick:"Sık okunan sureler",votd:"Günün ayeti",starts:"Başlangıç",fs:"Tam ekran",lang:"Dil",welcome:"Kur'an'ı sayfa sayfa, ayet ayet oku, dinle, ara ve not al.",
-notePh:"Bu ayetle ilgili notunuzu yazın…",of:"/",
-multi:"Birden çok ayet seç",nsel:"seçili",selHint:"Ayetlere dokunarak seçin",
-backup:"Yedekle / geri yükle",backupH:"Notları, kaydedilenleri, ayracı ve hatim ilerlemesini dosya olarak indirin ya da metin olarak kopyalayın. Diğer cihazda dosyayı yükleyin veya metni yapıştırıp «Geri yükle»ye basın.",restore:"Geri yükle",restored:"Geri yüklendi",dlFile:"Yedek dosyasını indir",upFile:"Yedek dosyası yükle",dlNote:"İndirme başlamazsa «Kopyala»yı kullanın.",
-kb:"Klavye",words:"Kelime kelime",root:"Kök",lemma:"Kelime kökü (lemma)",occ:"kez",noRoot:"Köksüz",dictH:"Kur'an'daki kelimeleri kökleriyle arayın, nerede ve kaç kez geçtiğini görün. Anlam açıklaması şimdilik yok.",dictPh:"Kök veya kelime (Arapça)…",
-pos:{n:"isim",v:"fiil",p:"harf",k:"özel isim"},more:"Devamı",back:"Geri",
-lessons:"Dersler",slide:"Slayt",prev:"Önceki",next:"Sonraki",iso:"Tek",ini:"Başta",med:"Ortada",fin:"Sonda",
-src:"Kaynaklar",loading:"Yükleniyor…",
-plMin:"Küçült",plMax:"Büyüt",capT:"Meali altta göster",backToCur:"Okunan âyete dön",notPrinted:"Bu âyetin çevirisi basılı mealde yok",fnotes:"Açıklama",mealErr:"Meal yüklenemedi",play:"Dinle",pause:"Durdur",listenSurah:"Sureyi besmeleyle baştan dinle",reciter:"Kari",speed:"Hız",repAyah:"Ayet tekrarı",repRange:"Aralık tekrarı",none:"Yok",inf:"Sürekli",rangeT:"Aralık",rgPage:"Sayfa sonuna kadar",rgSurah:"Sure sonuna kadar",rgAll:"Kesintisiz",follow:"Takip et",audioErr:"Ses çalınamadı. İnternet bağlantınızı kontrol edin (claude.ai önizlemesinde ses çalışmaz).",
-plist:"Dinleme listesi",plMake:"Liste oluştur",plFav:"Favori listeler",plName:"Liste adı",plFrom:"Başlangıç",plTo:"Bitiş",plEmpty:"Hiçbir şey seçilmedi",plAyR:"Ayet aralığı",
-saveT:"Kaydet",svPage:"Mevcut sayfayı kaydet",svAyah:"Seçili ayeti kaydet",svSurah:"Mevcut sureyi kaydet",svJuz:"Mevcut cüzü kaydet",svDone:"Kaydedildi",tPages:"Sayfalar",tAyahs:"Ayetler",tSurahs:"Sureler",tJuzs:"Cüzler",
-exWord:"Word dosyası",exExcel:"Excel (CSV) dosyası",share:"Paylaş",shared:"Bağlantı kopyalandı",
-wipe:"Tüm verileri sil",wipeQ:"Bu cihazdaki notlar, kaydedilenler, ayraç, hatim ilerlemesi, yüklenen mealler ve ayarlar silinecek. Geri alınamaz.",wipeDone:"Silindi",
-tAll:"Tümü",tAr:"Arapça",tMeal:"Meal",tSur:"Sure",adv:"Detaylı arama",whole:"Tam kelime",mic:"Sesli ara",micNo:"Bu tarayıcı sesli aramayı desteklemiyor",listening:"Dinleniyor…",
-sort:"Sıralama",soMushaf:"Mushaf sırası",soRev:"İniş sırası",soName:"Ada göre",soAr:"Arapça ada göre",soAy:"Ayet sayısına göre",soPg:"Sayfa sayısına göre",revOrd:"iniş sırası",pages:"sayfa",
-sentAt:"'de inmiştir.",install:"Telefona uygulama olarak kur",installIOS:"iPhone'da: Safari'de «Paylaş» → «Ana Ekrana Ekle».",
-about:"Site hakkında",aboutTx:"«Ariun Kuran», Kur'an'ın Arapça metnini ve Moğolca mealini okumak, dinlemek ve incelemek için ücretsiz bir web sitesidir. Telefon, tablet ve bilgisayarda aynı şekilde çalışır.",usage:"Kullanım",faq:"Sıkça sorulan sorular",readers:"Seslendirenler",contact:"İstek ve öneriler",contactNone:"İletişim adresi yakında eklenecek.",shortcuts:"Klavye kısayolları",
-srcList:["Arapça metin: Hafs rivayeti Osmanî hat (Kral Fahd Kur'an Kompleksi; fawazahmed0/quran-api).","Moğolca meal: Diyanet İşleri Başkanlığı, Ankara, 2020.","Kazakça ve Kırgızca meal: Diyanet İşleri Başkanlığı (Ankara 2015; İstanbul 2016).","Mushaf sayfası: Kral Fahd Kompleksi QCF fontları, sayfa düzeni: zonetecde/mushaf-layout.","Sure iniş sırası: quran-meta (MIT).","Ses: Islamic Network CDN (alquran.cloud) — hafızlar veya vârislerince ücretsiz, ticari olmayan dağıtım için lisanslı kayıtlar. Huzeyfî, Eyyûb, Ahdar: Kral Fahd Kur'an Kompleksi'nin tilavet listesindeki hafızlar."],
-faqL:[["Notlarım nerede saklanıyor?","Yalnızca bu cihazın tarayıcısında. Başka cihaza taşımak için «Yedekle» bölümünden dosyayı indirip diğer cihazda yükleyin."],["İnternetsiz kullanılabilir mi?","Site bir kez tamamen açıldıktan sonra Arapça metin ve meal internetsiz çalışır. Dinlemek için internet gerekir."],["Dinleme nasıl kullanılır?","Alt çubuktaki ▶ düğmesine basın ya da bir ayete dokunup «Dinle»yi seçin. Kari, hız ve tekrarı oynatıcıdan seçin."],["Bazı ayetlerde neden «birlikte çevrildi» yazıyor?","Basılı mealde bu iki ayet tek cümleyle çevrildiği için metin önceki ayettedir."],["Sayfa numaraları neden mushafımla uyuşmuyor?","Bu site Medine mushafının 604 sayfalık düzenini kullanır."]],
-helpTx:["Bir ayete dokunarak dinleme, kopyalama, kaydetme, paylaşma ve not menüsünü açın.","Bilgisayarda bir ayete çift tıklayınca okuma oradan başlar.","Ctrl (⌘) ile birden çok ayet, Shift ile aralık seçin. Telefonda «Birden çok ayet seç»i kullanın.","Telefonda sağa kaydırınca sonraki, sola kaydırınca önceki sayfa açılır.","Her sayfayı «Okundu» işaretleyerek hatim ilerlemenizi takip edin."],
-keys:[["← / →","Sonraki / önceki sayfa"],["Boşluk","Dinle / durdur"],["/","Arama"],["Esc","Pencereyi kapat"]]},
 en:{qcfL:"Printed Madinah mushaf page (15 lines)",app:"The Holy Qur'an",home:"Home",read:"Read",search:"Search",surahs:"Surahs",juzs:"Juz",saved:"Saved",notes:"Notes",help:"Help",settings:"Settings",
 elifba:"Alphabet",dict:"Qur'an dictionary",topics:"Topic index",intro:"Introduction",books:"Library",
 page:"Page",juz:"Juz",ayah:"Verse",surah:"Surah",ayahs:"verses",quran:"Qur'an",both:"Both",meal:"Translation",cmp:"Compare",
@@ -111,19 +80,19 @@ tAll:"All",tAr:"Arabic",tMeal:"Translation",tSur:"Surah",adv:"Advanced search",w
 sort:"Sort",soMushaf:"Mushaf order",soRev:"Revelation order",soName:"By name",soAr:"By Arabic name",soAy:"By verse count",soPg:"By page count",revOrd:"revelation order",pages:"pages",
 sentAt:"",install:"Install as an app",installIOS:"On iPhone: Safari «Share» → «Add to Home Screen».",
 about:"About",aboutTx:"«Ariun Kuran» is a free website for reading, listening to and studying the Arabic text of the Qur'an and its Mongolian translation. It works on phones, tablets and computers.",usage:"How to use",faq:"FAQ",readers:"Reciters",contact:"Feedback",contactNone:"A contact address will be added soon.",shortcuts:"Keyboard shortcuts",
-srcList:["Arabic text: Hafs, Uthmani script (King Fahd Complex; fawazahmed0/quran-api).","Mongolian translation: Presidency of Religious Affairs of Türkiye, Ankara, 2020.","Kazakh and Kyrgyz translations: Presidency of Religious Affairs of Türkiye (Ankara 2015; Istanbul 2016).","Mushaf pages: King Fahd Complex QCF fonts, page layout: zonetecde/mushaf-layout.","Revelation order: quran-meta (MIT).","Audio: Islamic Network CDN (alquran.cloud) — recitations licensed by the reciters or their estates for free, non-commercial redistribution. Hudhaify, Ayyoub, Akhdar: reciters of the King Fahd Qur'an Complex."],
+srcList:["Arabic text: Hafs, Uthmani script (King Fahd Complex; fawazahmed0/quran-api).","Mushaf pages: King Fahd Complex QCF fonts, page layout: zonetecde/mushaf-layout.","Revelation order: quran-meta (MIT).","Audio: Islamic Network CDN (alquran.cloud) — recitations licensed by the reciters or their estates for free, non-commercial redistribution. Hudhaify, Ayyoub, Akhdar: reciters of the King Fahd Qur'an Complex."],
 faqL:[["Where are my notes stored?","Only in this device's browser. To move them, download a backup file and upload it on the other device."],["Does it work offline?","After the site has fully loaded once, the Arabic text and translation work offline. Listening needs a connection."],["How do I listen?","Press ▶ in the bottom bar, or tap a verse and choose «Listen». Pick reciter, speed and repeat in the player."],["Why do some verses say «translated together»?","The printed translation renders those two verses in one sentence, so the text sits on the previous verse."],["Why don't page numbers match my mushaf?","This site uses the 604-page Madinah mushaf layout."]],
 helpTx:["Tap a verse to listen, copy, save, share or add a note.","On a computer, double-click a verse to start reading from it.","Hold Ctrl (⌘) to pick several verses, Shift for a range. On phones use «Select verses».","On phones swipe right for the next page and left for the previous one.","Mark each page as read to track your khatm."],
 keys:[["← / →","Next / previous page"],["Space","Play / pause"],["/","Search"],["Esc","Close dialogs"]]}
 };
 for(const l of ['kk','ky'])T[l]=Object.assign({},T.en,I18X[l].T);
-['mn','tr','en','kk','ky'].forEach(l=>{T[l].sentAt=T[l].sentAt??''});
+['mn','en','kk','ky'].forEach(l=>{T[l].sentAt=T[l].sentAt??''});
 
 /* ---------- storage ---------- */
 const LS={get(k,d){try{const v=localStorage.getItem('qk_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('qk_'+k,JSON.stringify(v))}catch(e){}}};
 const FONTS_OK=['qcf','amiri','sch','amiri2'];
 const DEF={qcf:true,theme:'light',fs:100,lh:2.3,font:'qcf',mfs:16,view:'quran',lang:'mn',meal:'',dbl:false,flip:true,rec:'ar.hudhaify',rate:1,repA:1,repR:1,range:'all',follow:true,plMin:false,cap:true};
-let S=Object.assign({},DEF,LS.get('set',{}));if(S.view==='cmp')S.view='both';if(!FONTS_OK.includes(S.font))S.font='qcf';
+let S=Object.assign({},DEF,LS.get('set',{}));if(S.view==='cmp')S.view='both';if(!FONTS_OK.includes(S.font))S.font='qcf';if(S.lang==='tr')S.lang='mn';
 /* v6 tek seferlik: mushaf hattı ve tek sayfa yeni varsayılan */if((S.setV|0)<2){S.font='qcf';S.dbl=false;S.setV=2}
 let SV=LS.get('sv',null);if(!SV){SV={p:[],a:LS.get('saved',[]),s:[],j:[]}}
 /* bozuk/eski kayıtlar sayfayı çökertmesin */for(const k of ['p','a','s','j'])if(!Array.isArray(SV[k]))SV[k]=[];
@@ -176,7 +145,7 @@ function applySet(){
 /* ---------- chrome ---------- */
 const NAVS=[['home','home'],['read','book'],['search','search'],['surahs','list'],['juz','layers'],null,['elifba','abc'],['topics','tag'],['intro','info'],['books','lib'],null,['saved','star'],['notes','note'],['help','help']];
 const LANGL={mn:'MN',tr:'TR',en:'EN',kk:'KK',ky:'KY'};
-const LANGS=['mn','tr','en','kk','ky'],LANGN={mn:'Монгол',tr:'Türkçe',en:'English',kk:'Қазақша',ky:'Кыргызча'};
+const LANGS=['mn','en','kk','ky'],LANGN={mn:'Монгол',en:'English',kk:'Қазақша',ky:'Кыргызча'};
 function buildChrome(){
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
   document.title=t('app');
@@ -473,26 +442,22 @@ function renderHelp(){const fq=t('faqL'),hk=t('keys');
   <h3>${t('readers')}</h3><div class="card">${RECITERS.map(r=>`<div class="sgn" style="padding:6px 0">${ic('head',16)}<span>${esc(recLbl(r))}</span></div>`).join('')}</div>
   <h3>${t('meals')}</h3><div class="card"><p class="mt" style="margin:0 0 10px">${MEALS.length?MEALS.map(m=>esc(m.name)).join(', '):t('noMeal')}</p><button class="btn s" data-act="backup">${ic('sv',16)} ${t('backup')}</button></div>
   <h3>${t('src')}</h3><div class="card"><ul class="muted" style="margin:0;padding-left:18px;font-size:13px">${t('srcList').map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
-  ${kunyeHTML()}
   <h3>${t('contact')}</h3><div class="card">${CONTACT_EMAIL?`<a href="mailto:${esc(CONTACT_EMAIL)}">${esc(CONTACT_EMAIL)}</a>`:`<span class="muted">${t('contactNone')}</span>`}</div>
   <div class="btns" style="justify-content:flex-start;margin-top:16px"><button class="btn d" data-act="wipe">${ic('trash',16)} ${t('wipe')}</button></div>`}
-function kunyeHTML(){const one=(title,lines)=>`<h3>${esc(title)}</h3><div class="card kunye">${lines.map(l=>`<div class="kl"><span class="muted">${esc(l[0])}</span><span>${esc(l[1])}</span></div>`).join('')}</div>`;
-  return one(L(KUNYE.title),KUNYE.lines)+EXTRA_MEALS.map(x=>one(x.name,x.kunye)).join('')}
 /* Номын сан: Diyanet'in Moğolca yayınları; PDF ve sayfa Diyanet'in resmî sitesinde açılır (kitap metni siteye konmaz). */
 const bkT=k=>L(BK_T[k]);
-const bkTitle=b=>b.nm||b.mn||b.tr;
+const bkTitle=b=>b.nm||b.mn||b.en;
 const bkLang=b=>b.lg||'mn';
 let BKLG=LS.get('bklg',null);  /* kütüphanede seçilen kitap dili; seçilmemişse arayüz dili (kk/ky) ya da Moğolca */
 const bkCur=()=>['mn','kk','ky'].includes(BKLG)?BKLG:(S.lang==='kk'||S.lang==='ky'?S.lang:'mn');
 const bkLangs=()=>{const f=S.lang==='kk'||S.lang==='ky'?S.lang:'mn';return [f].concat(['mn','kk','ky'].filter(x=>x!==f))};
-const bkSub=b=>{const o=S.lang==='mn'&&bkLang(b)==='mn'?'':S.lang==='mn'?b.en:S.lang==='tr'?b.tr:S.lang==='en'?b.en:b.tr;return o&&o!==bkTitle(b)?o:''};
+const bkSub=b=>{const o=S.lang==='mn'&&bkLang(b)==='mn'?'':b.en;return o&&o!==bkTitle(b)?o:''};
 const bkImg=b=>INL&&INL.covers?INL.covers[b.id]:'icons/books/'+b.id+'.webp';
-const bkPdf=b=>`${DD}File/Download?path=${encodeURIComponent(b.pdf)}&id=${b.id}`;
 const bkMeta=b=>[b.yr,(b.n||b.pg)?(b.n||b.pg)+' '+bkT('pg'):''].filter(Boolean).join(' · ');
 const bkHas=b=>!INL&&!!b.n;  /* önizlemede (claude.ai) sayfa resimleri yok → Diyanet PDF'i */
 const bkCover=(b,cls)=>bkHas(b)?`<button class="bkc${cls?' '+cls:''}" data-act="bkopen" data-id="${b.id}" aria-label="${esc(bkTitle(b))} — ${bkT('read')}"><img src="${bkImg(b)}" alt="" loading="lazy" width="360" height="532"></button>`
-  :`<a class="bkc${cls?' '+cls:''}" href="${bkPdf(b)}" target="_blank" rel="noopener" aria-label="${esc(bkTitle(b))}"><img src="${bkImg(b)}" alt="" loading="lazy" width="360" height="532"></a>`;
-const bkRead=b=>{const at=BKPOS[b.id];return bkHas(b)?`<button class="btn" data-act="bkopen" data-id="${b.id}">${ic('book',16)} ${at>1?bkT('cont')+' · '+at:bkT('read')}</button>`:`<a class="btn" href="${bkPdf(b)}" target="_blank" rel="noopener">${ic('book',16)} ${bkT('read')}</a>`};
+  :`<div class="bkc${cls?' '+cls:''}"><img src="${bkImg(b)}" alt="" loading="lazy" width="360" height="532"></div>`;
+const bkRead=b=>{const at=BKPOS[b.id];return bkHas(b)?`<button class="btn" data-act="bkopen" data-id="${b.id}">${ic('book',16)} ${at>1?bkT('cont')+' · '+at:bkT('read')}</button>`:''};
 function bookInfo(b){const sub=bkSub(b);
   return `<b class="bkn">${esc(bkTitle(b))}</b>${sub?`<div class="muted bkst">${esc(sub)}</div>`:''}
   ${b.meal?`<div class="bktag">${ic('check',14)} ${bkT('meal')}</div>`:''}
@@ -508,7 +473,7 @@ const bkWide=()=>innerWidth>=1000&&innerWidth>innerHeight*1.15;
 const bkDbl=()=>!BKR.zoom&&bkWide()&&BKR.dbl!==false;
 const bkSpread=(p,n)=>{if(!bkDbl()||p<=1)return [p];const a=p%2?p-1:p;return a+1<=n?[a,a+1]:[a]};
 const bkSrc=(b,p)=>'books/'+b.id+'/'+String(p).padStart(3,'0')+'.webp';
-function openBook(id,p){const b=BOOKS.find(x=>x.id==id);if(!b)return;if(!bkHas(b)){window.open(bkPdf(b),'_blank','noopener');return}
+function openBook(id,p){const b=BOOKS.find(x=>x.id==id);if(!b)return;if(!bkHas(b))return;
   BKR.id=b.id;BKR.p=Math.min(b.n,Math.max(1,p||BKPOS[b.id]||1));BKR.dir=0;BKR.zoom=false;show('bread')}
 function bkGo(d){const b=bkBook();if(!b)return;const sp=bkSpread(BKR.p,b.n);const p=d>0?sp[sp.length-1]+1:sp[0]-1;if(p<1||p>b.n)return;
   BKR.p=bkSpread(p,b.n)[0];BKR.dir=d;renderBread()}
@@ -538,7 +503,6 @@ function renderBooks(){
   $('v-books').querySelectorAll('.bklg button').forEach(x=>x.onclick=()=>{BKLG=x.dataset.l;LS.set('bklg',BKLG);renderBooks()})}
 function renderIntro(){const tx=INTRO[S.lang]||INTRO.mn;
   $('v-intro').innerHTML=`<h2>${t('intro')}</h2><div class="card"><div class="ar" style="text-align:center;text-align-last:center;font-size:34px;color:var(--pri)">${BISM}</div>${tx.map(p=>`<h4 class="ih">${esc(p[0])}</h4><p class="mt">${esc(p[1])}</p>`).join('')}</div>
-  ${kunyeHTML()}
   <h3>${L({mn:"Мусхаф дахь тэмдгүүд",tr:"Mushaftaki işaretler",en:"Signs in the mushaf"})}</h3><div class="card">${signsHTML()}</div>
   <h3>${t('src')}</h3><div class="card"><ul class="muted" style="margin:0;padding-left:18px;font-size:13px">${t('srcList').map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`}
 /* metin içindeki Arapça parçaları Kur'an fontuyla göster (açıklama fontunda Arapça yok → harekeler noktalı daireye düşüyordu) */
@@ -575,14 +539,7 @@ const ayURL=(i,rec)=>{const r=recOf(rec||S.rec);if(r[6]){const [s,a]=sa(i);retur
 const bismURL=i=>{const r=recOf(S.rec);return r[6]?`${DIB_SND}${r[6]}/${sa(i)[0]}_0.mp3`:ayURL(0)};
 /* kelime takibi: Diyanet hafızlarında o an okunan kelime (data/wt/<klasör>.json: âyet → kelime başlangıç ms) */
 const WT={};let WTK=-1;
-/* kelime zamanlaması: önce sitedeki data/wt/<klasör>.json; yoksa okunan sayfanın Diyanet XML'i (kuran.diyanet.gov.tr/wordTrack) tarayıcıdan */
-const WTP={};
-function wtPage(k,pg){const key=k+'/'+pg;if(key in WTP)return;WTP[key]=0;
-  fetch(`https://kuran.diyanet.gov.tr/wordTrack/${k}/sc/${pg}.xml`).then(x=>x.ok?x.text():'').then(tx=>{if(!tx)return;const d=new DOMParser().parseFromString(tx,'text/xml');const o=WT[k]||(WT[k]={});
-    d.querySelectorAll('a').forEach(a=>{const s=+a.getAttribute('s'),n=+a.getAttribute('a');if(!s||!n)return;const ts=[...a.querySelectorAll('t')].map(t=>[+t.getAttribute('k'),+t.getAttribute('s')]);
-      const i=gi(s,n),cur=o[i]||[];ts.forEach(([kk,ms])=>{if(kk>=1&&cur[kk-1]==null)cur[kk-1]=ms});o[i]=cur})}).catch(()=>{})}
-const wtOf=()=>{const r=recOf(S.rec);if(!r[6]||INL)return null;const k=r[6];if(!(k in WT)){WT[k]=null;fetch('data/wt/'+k+'.json').then(x=>x.ok?x.json():null).then(j=>{if(j)WT[k]=j;else WT[k]=WT[k]||{},WT[k].__x=1}).catch(()=>{WT[k]=WT[k]||{};WT[k].__x=1})}
-  const w=WT[k];if(w&&w.__x&&PL.cur>=0){const pg=P[PL.cur];wtPage(k,pg);if(P[PL.cur+1]!==pg)wtPage(k,pg+1)}return w};
+const wtOf=()=>{const r=recOf(S.rec);if(!r[6]||INL)return null;const k=r[6];if(!(k in WT)){WT[k]=null;fetch('data/wt/'+k+'.json').then(x=>x.ok?x.json():null).then(j=>{WT[k]=j}).catch(()=>{})}return WT[k]};
 function wordSync(){const w=wtOf();const i=PL.cur;let k=-1;
   if(w&&i>=0&&!PL.inBism&&PL.playing){const ts=w[i];if(ts&&ts.length){const ms=AU.currentTime*1000;k=0;for(let j=0;j<ts.length;j++)if(ts[j]<=ms+60)k=j}}
   if(k===WTK&&document.querySelector('.qwp')||k===-1&&WTK===-1)return;WTK=k;

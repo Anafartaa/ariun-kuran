@@ -2,7 +2,9 @@
 """Ариун Куран — derleme.
 python3 build.py        → site/ (yayınlanacak web sitesi) + preview/index.html (tek dosya önizleme)
 """
-import json, os, hashlib, shutil, pathlib
+import json, os, hashlib, shutil, pathlib, sys
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from tools_strip import strip_js, strip_css, strip_html
 R = pathlib.Path(__file__).parent
 SRC, DATA, SITE, PREV = R/'src', R/'data', R/'site', R/'preview'
 
@@ -12,13 +14,13 @@ def js(o): return json.dumps(o, ensure_ascii=False, separators=(',', ':')).repla
 quran = json.load(open(DATA/'quran.json', encoding='utf-8'))
 meals = json.load(open(DATA/'meals.json', encoding='utf-8'))
 extra = {p.stem: json.load(open(p, encoding='utf-8')) for p in sorted(DATA.glob('meal-*.json'))}  # seçilince yüklenen ek mealler
-extra['elifba'] = json.load(open(DATA/'elifba.json', encoding='utf-8'))  # Diyanet Elif-Ba ders verisi
-css = rd(SRC/'style.css')
-tpl = rd(SRC/'template.html').replace('/*CSS*/', css)
+css = strip_css(rd(SRC/'style.css'))
+tpl = strip_html(rd(SRC/'template.html')).replace('/*CSS*/', css)
 app, content = rd(SRC/'app.js'), rd(SRC/'content.js')
 i18x = {p.stem: json.load(open(p, encoding='utf-8')) for p in sorted((R/'i18n').glob('*.json'))}
-content = '/* Kazakça/Kırgızca arayüz (i18n/*.json) */\nconst I18X=' + js(i18x) + ';\n' + content
+content = 'const I18X=' + js(i18x) + ';\n' + content
 app = app.replace('/*@ELIFBA@*/', rd(SRC/'elifba.js'))  # Elifba modülü uygulamanın içine eklenir
+app, content = strip_js(app), strip_js(content)  # yayına açıklama satırları gitmez
 
 # ---------- site/ ----------
 if SITE.exists(): shutil.rmtree(SITE)
@@ -32,7 +34,6 @@ for f in (R/'assets').glob('*'):
 shutil.copytree(R/'assets'/'books', SITE/'icons'/'books')  # kitap kapakları (Diyanet Dijital)
 shutil.copytree(R/'mushaf', SITE/'mushaf')
 shutil.copytree(R/'books', SITE/'books')  # kitap sayfaları (Diyanet Dijital PDF'lerinden, 900px WebP)
-if (R/'elifba').exists(): shutil.copytree(R/'elifba', SITE/'elifba')  # Elif-Ba sesleri/resimleri (Diyanet)
 if (DATA/'wt').exists(): shutil.copytree(DATA/'wt', SITE/'data'/'wt')  # kelime zamanlamaları (Diyanet)
 ver = hashlib.sha1((app + content + css + tpl).encode() + open(SITE/'data'/'meals.json','rb').read()[:2000]).hexdigest()[:10]
 pwa = ('<link rel="manifest" href="manifest.webmanifest">\n<link rel="icon" href="icons/icon-192.png">\n'
@@ -46,10 +47,10 @@ manifest = {"name": "Ариун Куран", "short_name": "Ариун Кура�
                       {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
                       {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}
 open(SITE/'manifest.webmanifest', 'w', encoding='utf-8').write(json.dumps(manifest, ensure_ascii=False, indent=1))
-sw = rd(SRC/'sw.js').replace('__VER__', ver).replace('__APPV__', ver)
+sw = strip_js(rd(SRC/'sw.js')).replace('__VER__', ver).replace('__APPV__', ver)
 open(SITE/'sw.js', 'w', encoding='utf-8').write(sw)
 open(SITE/'robots.txt','w').write('User-agent: *\nDisallow: /\n'); open(SITE/'.nojekyll','w').write('')
-shutil.copy(SRC/'netlify.toml', SITE/'netlify.toml'); shutil.copy(SRC/'_headers', SITE/'_headers'); shutil.copy(SRC/'vercel.json', SITE/'vercel.json')
+shutil.copy(SRC/'_headers', SITE/'_headers')
 
 # ---------- preview/ (tek dosya, claude.ai önizlemesi için) ----------
 PREV.mkdir(exist_ok=True)

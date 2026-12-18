@@ -174,9 +174,6 @@ en:[["What is the Qur'an","The Holy Qur'an is the final revealed scripture, sent
 ["Etiquette of reading","It is customary to be in a state of purity and to begin with the ta'awwudh and the basmala. The Qur'an itself asks to be recited slowly and thoughtfully (73:4)."],
 ["About this edition","Arabic text: Hafs, Uthmani script (Madinah mushaf, 604 pages). The Mongolian translation of meanings does not replace the Arabic text. In six places two verses are translated together (11:96–97, 15:92–93, 20:29–30, 26:47–48, 40:30–31, 52:11–12)."]]
 };
-/* Mongolian meal colophon (from the printed edition) */
-const KUNYE={title:L3("Монгол утга агуулгын тухай","Moğolca meal künyesi","About the Mongolian translation"),
-lines:[["Хэвлэл","Түрк Улсын Шашны Хэрэг Эрхлэх Газар (Diyanet İşleri Başkanlığı), №1715, 1-р хэвлэл, Анкара, 2020"],["ISBN","978-625-7137-06-5"],["Монгол орчуулгыг бэлтгэсэн","Мархабагийн Салих (шашин судлалын магистр, араб хэл-уран зохиолын багш); Бэжээгийн Баттогтох (ислам судлаач)"],["Хянан тохиолдуулж, найруулан зассан","Проф. доктор (PhD) Таукейн Султан"],["Компьютерийн эх","Чойсүрэндоржийн Эрдэнэбулган"],["Ерөнхий зохион байгуулагч","Проф. док. Хуриe Марти"],["Хэвлэлийг хариуцсан эрхлэгч","Проф. док. Фатих Курт"],["Зохион байгуулагч","Юнус Иүксел"],["Зохиогчийн эрх","© Diyanet İşleri Başkanlığı"]]};
 /* Ses: yalnızca kullanım izni açıkça belirtilmiş kayıtlar. Kaynak: Islamic Network CDN (alquran.cloud) —
    kullanım şartları: kayıtlar hafızlar/vârisleri tarafından ücretsiz, ticari olmayan yeniden dağıtım için lisanslı.
    [edition, MN, TR, EN, bitrate, kfc] — kfc=1: Kral Fahd Kur'an Kompleksi'nin Hafs tilavet listesinde yer alan hafız (listede önce gelir). */
@@ -234,10 +231,10 @@ start:L3("Хичээлийг эхлэх","Derse başla","Start lesson"),lesson:L
 listen:L3("Айлдварыг сонсох","Âyeti dinle","Hear the verse"),open:L3("Куранд нээх","Kur'an'da aç","Open in Qur'an"),
 noAudio:L3("Үсгийн аудио бичлэг алга","Harf ses kaydı yok","No letter audio")};
 
-/* Ek mealler (Diyanet basılı mealleri; PDF'ten ayet ayet, metne dokunulmadan). Veri: data/meal-<id>.json, seçilince yüklenir. */
+/* Ek mealler (basılı meallerden ayet ayet, metne dokunulmadan). Veri: data/meal-<id>.json, seçilince yüklenir. */
 const EXTRA_MEALS=[
-{id:'kk',lang:'kk',name:"Қазақша аударма",label:L3("Казах орчуулга","Kazakça meal","Kazakh translation"),kunye:[["Баспа / Yayın", "Түркия Діни істер басқармасы баспалары / Diyanet İşleri Başkanlığı Yayınları: 1120; Библиографиялық кітаптар / Kaynak Eserler: 96"], ["Қазақша аудармасын дайындағандар / Çeviriyi hazırlayanlar", "Мұхаммед Шыңғыс Қажы, Ермек Мұхаммедқали"], ["Ғылыми кеңесші / Bilimsel danışman", "Ержан Қажы Малғажыұлы - Қазақстан мұсылмандары діни басқармасының төрағасы, бас мүфтиi"], ["Жоба жетекшісі / Proje başkanı", "Ораз Серікбай Қажы Сатыбалдыұлы"], ["Редакторы / Redaktör", "Имашев Болатбек Қалиұлы"], ["Құран Кәрім мәтінін зерттеу", "Құран Кәрім зерттеу және қыраат кеңесі"], ["ISBN", "978-975-19-6377-2"], ["", "1-басылым, Анкара 2015 · © Діни істер басқармасы"]]},
-{id:'ky',lang:'ky',name:"Ыйык Курандын кыргызча котормосу",label:L3("Киргиз орчуулга","Kırgızca meal","Kyrgyz translation"),kunye:[["Басылма / Yayın", "Дин иштери башкармалыгынын басылмалары / Diyanet İşleri Başkanlığı Yayınları: 1289; Негизги адабияттар / Kaynak Eserler: 150"], ["Котормону даярдагандар / Meali hazırlayanlar", "Абдышүкүр Исмаилов, Дүйшөн Абдылдаев, Садыбакас Доолов, Садык Гавай"], ["Техникалык редакторлор / Son kontrol", "Доц. док. Ферхат Гөкче; Саяс. илим. канд. Козукулов Тимур; Садырбеков Марат; Бегалы уулу Заурбек"], ["ISBN", "978-975-19-6631-5"], ["", "Биринчи басылма, Стамбул 2016 · © Дин иштери башкармалыгы / Diyanet İşleri Başkanlığı"]]}];
+{id:'kk',lang:'kk',name:"Қазақша аударма",label:L3("Казах орчуулга","Kazakça meal","Kazakh translation")},
+{id:'ky',lang:'ky',name:"Ыйык Курандын кыргызча котормосу",label:L3("Киргиз орчуулга","Kırgızca meal","Kyrgyz translation")}];
 
 /* Kazakça/Kırgızca: Mukaddime, harf adları (I18X'ten) */
 INTRO.kk=I18X.kk.intro;INTRO.ky=I18X.ky.intro;LNAME.kk=I18X.kk.lname;LNAME.ky=I18X.ky.lname;
@@ -245,30 +242,29 @@ INTRO.kk=I18X.kk.intro;INTRO.ky=I18X.ky.intro;LNAME.kk=I18X.kk.lname;LNAME.ky=I1
 /* Номын сан: Diyanet'in Moğolca yayınları (dijital.diyanet.gov.tr, «Yabancı Dil ve Lehçeler»; 11.12.2026 tarandı).
    Kullanıcı isteğiyle (11.12.2026) sayfalar sitede: books/<id>/NNN.webp (PDF'ten 900px). n=sayfa sayısı, ar=yükseklik/genişlik.
    Moğolca adlar kitap kapağından. Kapaklar: Diyanet Dijital'in kapak görselleri (assets/books/<id>.webp, 360px). */
-const DD='https://dijital.diyanet.gov.tr/';
 const BOOKS=[
-{id:6126,n:151,ar:1.6544,g:0,mn:"Ислам гэж юу вэ?",tr:"İslam Nedir",en:"What Is Islam?",by:"Проф. Др. Хурие Марты",tl:"Нурболат Изай",yr:2024,pg:152,isbn:"978-625-435-678-0",mb:.5,pdf:'6126_1.pdf',slug:'islam-nedir-mogolca',c:0},
-{id:6127,n:203,ar:1.6544,g:0,mn:"Би яагаад итгэдэг вэ?",tr:"Niçin İnanıyorum",en:"Why Do I Believe?",by:"Проф. Др. Хурие Марты",tl:"Жумагүль Кулайхан",yr:2024,pg:204,isbn:"978-625-435-842-5",mb:2.5,pdf:'6127_1.pdf',slug:'nicin-inaniyorum-mogolca',c:1},
-{id:4167,n:573,ar:1.5422,g:0,mn:"Куран Карим ба монгол утга агуулга",tr:"Kur'an-ı Kerim Moğolca Meali",en:"The Qur'an: Mongolian translation",yr:2020,isbn:"978-625-7137-06-5",mb:4.6,pdf:'4167_1.pdf',slug:'kuran-i-kerim-mogolca-meali',c:2,meal:1},
-{id:550,n:57,ar:1.3178,g:1,mn:"Би шашинаа сурч байна",tr:"Dinimi Öğreniyorum",en:"I Am Learning My Religion",pg:57,mb:21,pdf:'dinimi_ogreniyorum_mogolca.pdf',slug:'dinimi-ogreniyorum-mogolca',c:3},
-{id:551,n:81,ar:1.2956,g:1,mn:"Би залбирлуудаа сурч байна",tr:"Dualarımı Öğreniyorum",en:"I Am Learning My Prayers",mb:61,pdf:'dualarimi_ogreniyorum_mogolca.pdf',slug:'dualarimi-ogreniyorum-mogolca',c:4},
-{id:552,n:83,ar:1.2956,g:1,mn:"Би судраа сурч байна",tr:"Kitabımı Öğreniyorum",en:"I Am Learning My Book",pg:83,mb:27,pdf:'kitabimi_ogreniyorum_mogolca.pdf',slug:'kitabimi-ogreniyorum-mogolca',c:0},
-{id:553,n:81,ar:1.2956,g:1,mn:"Би элчийнхээ талаар суралцаж байна",tr:"Peygamberimi Öğreniyorum",en:"I Am Learning About My Prophet",mb:163,pdf:'553_1.pdf',slug:'peygamberimi-ogreniyorum-mogolca',c:1},
-{id:544,n:556,ar:1.4867,lg:'ky',g:0,nm:"Ыйык Куран жана кыргызча котормосу",tr:"Kur'an-ı Kerim ve Kırgızca Meali",en:"The Holy Qur'an and its Kyrgyz translation",yr:2016,isbn:"978-975-19-6631-5",mb:8.4,pdf:'544_1.pdf',slug:'kuran-i-kerim-ve-kirgizca-meali',meal:1},
-{id:542,n:591,ar:1.4122,lg:'ky',g:0,nm:"Ислам илмихали",tr:"İslami İlmihali",en:"Islamic catechism",by:"Lütfi Şentürk, Seyfettin Yazıcı",isbn:"978-975-19-4902-8",mb:9.1,pdf:'islami_ilmihali_kirgizca.pdf',slug:'islami-ilmihali-kirgizca'},
-{id:4137,n:168,ar:1.4067,lg:'ky',g:0,nm:"Ишеним",tr:"İnancım",en:"My Faith",isbn:"978-975-19-6861-6",mb:13,pdf:'4137_1.pdf',slug:'inancim-kirgizca'},
-{id:4133,n:160,ar:1.4156,lg:'ky',g:0,nm:"Ибадат",tr:"İbadetim",en:"My Worship",isbn:"978-975-19-6859-3",mb:12.9,pdf:'4133_1.pdf',slug:'ibadetim-kirgizca'},
-{id:4048,n:148,ar:1.4400,lg:'ky',g:0,nm:"Адеп-ахлак",tr:"Ahlakım",en:"My Morals",isbn:"978-975-19-6858-6",mb:12.3,pdf:'4048_1.pdf',slug:'ahlakim-kirgizca'},
-{id:4180,n:136,ar:1.4100,lg:'ky',g:0,nm:"Пайгамбарым",tr:"Peygamberim",en:"My Prophet",isbn:"978-975-19-6857-9",mb:11.9,pdf:'4180_1.pdf',slug:'peygamberim-kirgizca'},
-{id:540,n:57,ar:1.2856,lg:'ky',g:1,nm:"Динимди үйрөнөмүн",tr:"Dinimi Öğreniyorum",en:"I Am Learning My Religion",isbn:"975-19-3595-4",mb:3.9,pdf:'dinimi_ogreniyorum_kırgızca.pdf',slug:'dinimi-ogreniyorum-kirgizca'},
-{id:541,n:82,ar:1.2744,lg:'ky',g:1,nm:"Дубаларымды үйрөнөмүн",tr:"Dualarımı Öğreniyorum",en:"I Am Learning My Prayers",isbn:"975-19-4059-1",mb:7.7,pdf:'dualarimi_ogreniyorum_kirgizca.pdf',slug:'dualarimi-ogreniyorum-kirgizca'},
-{id:543,n:82,ar:1.2467,lg:'ky',g:1,nm:"Китебим Куранды үйрөнөм",tr:"Kitabımı Öğreniyorum",en:"I Am Learning My Book, the Qur'an",isbn:"975-19-3791-4",mb:10.6,pdf:'kitabimi_ogreniyorum_kirgizca.pdf',slug:'kitabimi-ogreniyorum-kirgizca'},
-{id:545,n:82,ar:1.4156,lg:'ky',g:1,nm:"Пайгамбарымды таанып-билем",tr:"Peygamberimi Öğreniyorum",en:"I Am Getting to Know My Prophet",isbn:"975-19-3707-8",mb:22.3,pdf:'peygamberimi_ogreniyorum_kirgizca.pdf',slug:'peygamberimi-ogreniyorum-kirgizca'},
-{id:537,n:448,ar:1.4878,lg:'kk',g:0,nm:"Құран Кәрім және қазақша аудармасы",tr:"Kur'an-ı Kerim Kazakça Meali",en:"The Holy Qur'an and its Kazakh translation",yr:2015,isbn:"978-975-19-6377-2",mb:6.6,pdf:'537_1.pdf',slug:'kurani-kerim-kazakca-meali',meal:1},
-{id:539,n:336,ar:1.4689,lg:'kk',g:0,nm:"Негізгі діни мағлұматтар",tr:"Temel Dini Bilgiler",en:"Basic Religious Knowledge",isbn:"978-975-19-6384-0",mb:20.7,pdf:'539_1.pdf',slug:'temel-dini-bilgiler-kazakca'},
-{id:538,n:123,ar:1.4233,lg:'kk',g:0,nm:"Құран оқуды үйренемін",tr:"Kur'an Öğreniyorum",en:"I Am Learning to Read the Qur'an",by:"Осман Эгин, Хүсеин Өресин",mb:12.6,pdf:'538_1.pdf',slug:'kuran-ogreniyorum-kazakca'},
-{id:535,n:143,ar:1.6622,lg:'kk',g:0,nm:"Имам Әбу Ханифа және Ханафи мәзһабы",tr:"Ebu Hanife",en:"Imam Abu Hanifa and the Hanafi school",by:"Проф. Док. Ахмет Өзел",yr:2016,isbn:"978-975-19-6573-8",mb:6.1,pdf:'535_1.pdf',slug:'ebu-hanife-kazakca'},
-{id:536,n:58,ar:1.4144,lg:'kk',g:0,nm:"Жастармен сұхбат",tr:"Gençlere Söyleşi",en:"Conversations with the young",by:"Мехмет Ердоған",yr:2009,isbn:"975-19-3510-5",mb:40.9,pdf:'genclere_soylesi_kazakca.pdf',slug:'genclere-soylesi-kazakca'}];
+{id:6126,n:151,ar:1.6544,g:0,mn:"Ислам гэж юу вэ?",en:"What Is Islam?",by:"Проф. Др. Хурие Марты",tl:"Нурболат Изай",yr:2024,pg:152,c:0},
+{id:6127,n:203,ar:1.6544,g:0,mn:"Би яагаад итгэдэг вэ?",en:"Why Do I Believe?",by:"Проф. Др. Хурие Марты",tl:"Жумагүль Кулайхан",yr:2024,pg:204,c:1},
+{id:4167,n:573,ar:1.5422,g:0,mn:"Куран Карим ба монгол утга агуулга",en:"The Qur'an: Mongolian translation",yr:2020,c:2,meal:1},
+{id:550,n:57,ar:1.3178,g:1,mn:"Би шашинаа сурч байна",en:"I Am Learning My Religion",pg:57,c:3},
+{id:551,n:81,ar:1.2956,g:1,mn:"Би залбирлуудаа сурч байна",en:"I Am Learning My Prayers",c:4},
+{id:552,n:83,ar:1.2956,g:1,mn:"Би судраа сурч байна",en:"I Am Learning My Book",pg:83,c:0},
+{id:553,n:81,ar:1.2956,g:1,mn:"Би элчийнхээ талаар суралцаж байна",en:"I Am Learning About My Prophet",c:1},
+{id:544,n:556,ar:1.4867,lg:'ky',g:0,nm:"Ыйык Куран жана кыргызча котормосу",en:"The Holy Qur'an and its Kyrgyz translation",yr:2016,meal:1},
+{id:542,n:591,ar:1.4122,lg:'ky',g:0,nm:"Ислам илмихали",en:"Islamic catechism",by:"Лүтфи Шентүрк, Сейфеттин Язычы"},
+{id:4137,n:167,ar:1.4067,lg:'ky',g:0,nm:"Ишеним",en:"My Faith"},
+{id:4133,n:158,ar:1.4156,lg:'ky',g:0,nm:"Ибадат",en:"My Worship"},
+{id:4048,n:146,ar:1.4400,lg:'ky',g:0,nm:"Адеп-ахлак",en:"My Morals"},
+{id:4180,n:134,ar:1.4100,lg:'ky',g:0,nm:"Пайгамбарым",en:"My Prophet"},
+{id:540,n:57,ar:1.2856,lg:'ky',g:1,nm:"Динимди үйрөнөмүн",en:"I Am Learning My Religion"},
+{id:541,n:82,ar:1.2744,lg:'ky',g:1,nm:"Дубаларымды үйрөнөмүн",en:"I Am Learning My Prayers"},
+{id:543,n:82,ar:1.2467,lg:'ky',g:1,nm:"Китебим Куранды үйрөнөм",en:"I Am Learning My Book, the Qur'an"},
+{id:545,n:82,ar:1.4156,lg:'ky',g:1,nm:"Пайгамбарымды таанып-билем",en:"I Am Getting to Know My Prophet"},
+{id:537,n:448,ar:1.4878,lg:'kk',g:0,nm:"Құран Кәрім және қазақша аудармасы",en:"The Holy Qur'an and its Kazakh translation",yr:2015,meal:1},
+{id:539,n:336,ar:1.4689,lg:'kk',g:0,nm:"Негізгі діни мағлұматтар",en:"Basic Religious Knowledge"},
+{id:538,n:123,ar:1.4233,lg:'kk',g:0,nm:"Құран оқуды үйренемін",en:"I Am Learning to Read the Qur'an",by:"Осман Эгин, Хүсеин Өресин"},
+{id:535,n:143,ar:1.6622,lg:'kk',g:0,nm:"Имам Әбу Ханифа және Ханафи мәзһабы",en:"Imam Abu Hanifa and the Hanafi school",by:"Проф. Док. Ахмет Өзел",yr:2016},
+{id:536,n:58,ar:1.4144,lg:'kk',g:0,nm:"Жастармен сұхбат",en:"Conversations with the young",by:"Мехмет Ердоған",yr:2009}];
 const BK_T={
 books:{mn:"Номын сан",tr:"Kütüphane",en:"Library",kk:"Кітапхана",ky:"Китепкана"},
 intro:{mn:"Монгол, казах, киргиз хэл дээрх ном, товхимлууд. Унших бол номын хавтас дээр дарна уу.",
