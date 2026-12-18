@@ -22,7 +22,7 @@ tr:"Fâtiha|Bakara|Âl-i İmrân|Nisâ|Mâide|En'âm|A'râf|Enfâl|Tevbe|Yûnus|
 en:D.en||[]};
 NM.kk=I18X.kk.sn;NM.ky=I18X.ky.sn;
 const T={
-mn:{img:"Зураг",imgT:"Айлдварын зураг",imgDl:"Татах",imgSh:"Хуваалцах",stNavy:"Хөх",stPaper:"Цаас",stGreen:"Ногоон",imgLong:"Хэт урт байна — цөөн айлдвар сонгоно уу",imgFmt:"Хэмжээ",imgSt:"Өнгө",hz:"Цээжлэх",hzOn:"Цээжлэх горим",hzHint:"Нуугдсан айлдвар дээр дарж нээнэ үү",hzAll:"Бүгдийг нээх",hzHide:"Дахин нуух",hzOff:"Хаах",vid:"Видео",vidSub:"Суре бүрийг монгол орчуулгатай видеогоор үзэх",vidAll:"Бүх видео",ytOpen:"YouTube-ээс үзэх",follow2:"Биднийг дагаарай",musL:"Мусхаф",musMed:"Мадина",musTr:"Осман хэв маяг",musErr:"Мусхафын хуудсыг ачаалж чадсангүй. Интернэт холболтоо шалгана уу.",qcfL:"Хэвлэмэл Мадина мусхафын хуудас (15 мөр)",app:"Куран Судар",home:"Нүүр",read:"Унших",search:"Хайлт",surahs:"Сурегийн жагсаалт",juzs:"Жузууд",saved:"Хадгалсан",notes:"Тэмдэглэл",help:"Тусламж",settings:"Тохиргоо",
+mn:{img:"Зураг",imgT:"Айлдварын зураг",imgDl:"Татах",imgSh:"Хуваалцах",stNavy:"Хөх",stPaper:"Цаас",stGreen:"Ногоон",imgLong:"Хэт урт байна — цөөн айлдвар сонгоно уу",imgFmt:"Хэмжээ",imgSt:"Өнгө",hz:"Цээжлэх",hzOn:"Цээжлэх горим",hzHint:"Нуугдсан айлдвар дээр дарж нээнэ үү",hzAll:"Бүгдийг нээх",hzHide:"Дахин нуух",hzOff:"Хаах",vid:"Видео",vidSub:"Суре бүрийг монгол орчуулгатай видеогоор үзэх",vidAll:"Бүх видео",ytOpen:"YouTube-ээс үзэх",follow2:"Биднийг дагаарай",musL:"Мусхаф",musMed:"Мадина хэв маяг",musTr:"Осман хэв маяг",musErr:"Мусхафын хуудсыг ачаалж чадсангүй. Интернэт холболтоо шалгана уу.",qcfL:"Хэвлэмэл Мадина мусхафын хуудас (15 мөр)",app:"Куран Судар",home:"Нүүр",read:"Унших",search:"Хайлт",surahs:"Сурегийн жагсаалт",juzs:"Жузууд",saved:"Хадгалсан",notes:"Тэмдэглэл",help:"Тусламж",settings:"Тохиргоо",
 elifba:"Элифба",dict:"Кураны толь",topics:"Сэдвийн жагсаалт",intro:"Удиртгал",books:"Номын сан",
 page:"Хуудас",juz:"Жуз",ayah:"Айлдвар",surah:"Суре",ayahs:"айлдвар",quran:"Куран",both:"Хамт",meal:"Орчуулга",cmp:"Харьцуулах",
 bm:"Уншсан газраа тэмдэглэх",bmSet:"Тэмдэг тавигдлаа",cont:"Үргэлжлүүлэн унших",bmGo:"Тэмдэг рүү очих",hatim:"Хатм",hatimP:"хуудас уншсан",
@@ -53,7 +53,7 @@ srcList:["Араб эх: Хафс уншлагын Усмани бичвэр (Ф
 faqL:[["Тэмдэглэл маань хаана хадгалагдах вэ?","Зөвхөн энэ төхөөрөмжийн хөтөч дээр. Өөр төхөөрөмж рүү шилжүүлэхийн тулд «Нөөцлөх» хэсгээс файл татаж аваад нөгөө төхөөрөмж дээрээ оруулна."],["Интернэтгүй ашиглаж болох уу?","Сайтыг нэг удаа бүрэн нээсний дараа араб эх, орчуулга интернэтгүй ажиллана. Аудио сонсоход интернэт хэрэгтэй."],["Сонсох функцийг хэрхэн ашиглах вэ?","Доод мөрний ▶ товч эсвэл айлдвар дээр дараад «Сонсох». Уншигч, хурд, давталтыг тоглуулагчаас сонгоно."],["Зарим айлдварт «хамт орчуулагдсан» гэж яагаад бичсэн бэ?","Хэвлэмэл орчуулгад тэр хоёр айлдварыг нэг өгүүлбэрээр орчуулсан тул текст нь өмнөх айлдварт байгаа."],["Хуудасны дугаар яагаад миний мусхафтай таарахгүй байна?","Энэ сайт Мадина мусхафын 604 хуудасны хуваалтыг ашигладаг."]],
 helpTx:["Айлдвар дээр дарж сонсох, хуулах, хадгалах, хуваалцах, тэмдэглэл бичих цэсийг нээнэ.","Компьютер дээр айлдвар дээр давхар дарвал тэндээс уншиж эхэлнэ.","Ctrl (⌘) дарж байгаад олон айлдвар, Shift дарж байгаад хүрээг сонгоно. Утсан дээр «Олон айлдвар сонгох»-ыг ашиглана.","Утсан дээр хуудсыг баруун тийш шудрахад дараагийн хуудас, зүүн тийш өмнөх хуудас нээгдэнэ.","Хуудас бүрийг «Уншсан» гэж тэмдэглэн хатмын явцаа хянана."],
 keys:[["← / →","Дараагийн / өмнөх хуудас"],["Space","Сонсох / зогсоох"],["/","Хайлт"],["Esc","Цонх хаах"]]},
-en:{img:"Image",imgT:"Verse image",imgDl:"Download",imgSh:"Share",stNavy:"Blue",stPaper:"Paper",stGreen:"Green",imgLong:"Too long — select fewer verses",imgFmt:"Size",imgSt:"Colour",hz:"Memorize",hzOn:"Memorize mode",hzHint:"Tap a hidden verse to reveal it",hzAll:"Show all",hzHide:"Hide again",hzOff:"Close",vid:"Video",vidSub:"Watch each surah with Mongolian translation",vidAll:"All videos",ytOpen:"Watch on YouTube",follow2:"Follow us",musL:"Mushaf",musMed:"Madinah",musTr:"Ottoman style",musErr:"Could not load the mushaf pages. Check your connection.",qcfL:"Printed Madinah mushaf page (15 lines)",app:"The Holy Qur'an",home:"Home",read:"Read",search:"Search",surahs:"Surahs",juzs:"Juz",saved:"Saved",notes:"Notes",help:"Help",settings:"Settings",
+en:{img:"Image",imgT:"Verse image",imgDl:"Download",imgSh:"Share",stNavy:"Blue",stPaper:"Paper",stGreen:"Green",imgLong:"Too long — select fewer verses",imgFmt:"Size",imgSt:"Colour",hz:"Memorize",hzOn:"Memorize mode",hzHint:"Tap a hidden verse to reveal it",hzAll:"Show all",hzHide:"Hide again",hzOff:"Close",vid:"Video",vidSub:"Watch each surah with Mongolian translation",vidAll:"All videos",ytOpen:"Watch on YouTube",follow2:"Follow us",musL:"Mushaf",musMed:"Madinah style",musTr:"Ottoman style",musErr:"Could not load the mushaf pages. Check your connection.",qcfL:"Printed Madinah mushaf page (15 lines)",app:"The Holy Qur'an",home:"Home",read:"Read",search:"Search",surahs:"Surahs",juzs:"Juz",saved:"Saved",notes:"Notes",help:"Help",settings:"Settings",
 elifba:"Alphabet",dict:"Qur'an dictionary",topics:"Topic index",intro:"Introduction",books:"Library",
 page:"Page",juz:"Juz",ayah:"Verse",surah:"Surah",ayahs:"verses",quran:"Qur'an",both:"Both",meal:"Translation",cmp:"Compare",
 bm:"Bookmark this place",bmSet:"Bookmark set",cont:"Continue reading",bmGo:"Go to bookmark",hatim:"Khatm",hatimP:"pages read",
@@ -98,7 +98,7 @@ let S=Object.assign({},DEF,LS.get('set',{}));if(S.view==='cmp')S.view='both';if(
 let TRM=null;const isTR=()=>S.mus==='tr'&&!!TRM;
 async function loadTRM(){if(!TRM){const r=await fetch('data/trm.json');if(!r.ok)throw new Error('trm');TRM=await r.json()}return TRM}
 function applyMus(){P=isTR()?TRM.p:PMED;PFIRST.fill(-1);for(let i=N-1;i>=0;i--)PFIRST[P[i]]=i;PFIRST[605]=N}
-if(S.mus==='tr'){if(INL)S.mus='med';else try{await loadTRM();applyMus()}catch(e){S.mus='med'}}
+if(S.mus==='tr'&&!INL){try{await loadTRM();applyMus()}catch(e){}}
 let SV=LS.get('sv',null);if(!SV){SV={p:[],a:LS.get('saved',[]),s:[],j:[]}}
 /* bozuk/eski kayıtlar sayfayı çökertmesin */for(const k of ['p','a','s','j'])if(!Array.isArray(SV[k]))SV[k]=[];
 let NOTES=LS.get('notes',{}), BM=LS.get('bm',null), LAST=LS.get('last',1), PLS=LS.get('pls',[]);
@@ -137,6 +137,10 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* ---------- state ---------- */
+/* 18.12.2026: Osmanlı hattı varsayılan. Hiç seçmemiş kullanıcının sayfa numaralı kayıtları Medine'den çevrilir (setMus ile aynı takas) */
+if(S.mus==null&&!INL){try{const i0=PFIRST[Math.min(604,Math.max(1,LAST|0||1))];await loadTRM();S.mus='tr';applyMus();
+  const x=SV.p;SV.p=Array.isArray(SV.px)?SV.px:[];SV.px=x;saveSV();const r=READ;READ=LS.get('readx','');LS.set('readx',r);LS.set('read',READ);
+  if(BM&&BM.i!=null){BM.p=P[BM.i];LS.set('bm',BM)}if(i0>=0){LAST=P[i0];LS.set('last',LAST)}LS.set('set',S)}catch(e){}}
 let VIEW='home', PAGE=Math.min(604,Math.max(1,LAST|0||1)), SEL=-1, MSEL=null, FLIPDIR=0, LASTMS=-1;
 const isDbl=()=>S.dbl&&S.view==='quran'&&innerWidth>=1500&&!isTR();
 
@@ -314,7 +318,7 @@ function renderPage(){
   const rd=isRead(PAGE);
   const pages=dbl&&PAGE<604?`<div class="dbl">${pageBody(PAGE)}${pageBody(PAGE+1)}</div>`:pageBody(PAGE);
   $('v-read').innerHTML=mealHead()+hzBar()+`<div id="pgwrap" class="${FLIPDIR>0?'flip-n':FLIPDIR<0?'flip-p':''}">${pages}</div>
-  <div class="pfoot"><button class="chip${rd?' on':''}" data-act="read">${ic('check',18)} ${rd?t('isRead'):t('markRead')}</button><button class="chip${BM&&BM.p===PAGE?' on':''}" data-act="bm">${ic('bm',18)} ${t('bmHere')}</button><button class="chip${MSEL?' on':''}" data-act="multi">${ic('sel',18)} ${t('multi')}</button><button class="chip" data-act="saveMenu">${ic('star',18)} ${t('saveT')}</button><button class="chip${S.hifz?' on':''}" data-act="hzT">${ic('hz',18)} ${t('hz')}</button>${(()=>{const s=SUR[PFIRST[PAGE]]+1;return YTV[s]&&!INL?`<button class="chip" data-act="ytv" data-s="${s}">${ic('yt',18)} ${t('vid')} · ${esc(sn(s))}</button>`:''})()}<span class="chip" style="cursor:default">${t('page')} ${PAGE}${dbl&&PAGE<604?'–'+(PAGE+1):''} ${t('of')} 604 · ${t('juz')} ${J[PFIRST[PAGE]]}</span></div>`;
+  <div class="pfoot"><button class="chip${rd?' on':''}" data-act="read">${ic('check',18)} ${rd?t('isRead'):t('markRead')}</button><button class="chip${BM&&BM.p===PAGE?' on':''}" data-act="bm">${ic('bm',18)} ${t('bmHere')}</button><button class="chip${MSEL?' on':''}" data-act="multi">${ic('sel',18)} ${t('multi')}</button><button class="chip" data-act="saveMenu">${ic('star',18)} ${t('saveT')}</button><button class="chip${S.hifz?' on':''}" data-act="hzT">${ic('hz',18)} ${t('hz')}</button>${(()=>{const s=SUR[PFIRST[PAGE]]+1;return YTV[s]&&!INL?`<button class="chip" data-act="ytv" data-s="${s}">${ic('yt',18)} ${t('vid')} · ${esc(sn(s))}</button>`:''})()}${INL?'':`<button class="chip" data-act="musT">${ic('book',18)} ${isTR()?t('musMed'):t('musTr')}</button>`}<span class="chip pinf">${t('page')} ${PAGE}${dbl&&PAGE<604?'–'+(PAGE+1):''} ${t('of')} 604 · ${t('juz')} ${J[PFIRST[PAGE]]}</span></div>`;
   FLIPDIR=0;updHz();
   document.querySelectorAll('#v-read [data-qp]').forEach(el=>fillQCF(el,+el.dataset.qp));
   if(isTR()&&S.view==='quran')[PAGE+1,PAGE-1].forEach(x=>{if(x>=1&&x<=604)(x===1?[1,2]:[x+1]).forEach(k=>{const im=new Image();im.src=`mushaf/tr/${pad3(k)}.webp`})});
@@ -898,6 +902,7 @@ document.addEventListener('click',e=>{
     else if(a==='sv'){const k3=SV.a.indexOf(i);if(k3>=0)SV.a.splice(k3,1);else SV.a.push(i);saveSV();openSheet(i)}
     else if(a==='saveMenu')saveMenu();
     else if(a==='shr'){const [s,ay]=sa(i);doShare(`${D.t[i]}\n${mealTxt(i)}\n— ${sn(s)} ${s}:${ay}`,`a-${s}-${ay}`)}
+    else if(a==='musT'){setMus(isTR()?'med':'tr')}
     else if(a==='aimg'){ayImg([i])}
     else if(a==='mimg'){const ids=selIds();if(ids.length)ayImg(ids)}
     else if(a==='imgO'){IMGO[act.dataset.k]=act.dataset.v;LS.set('imgo',IMGO);drawImg()}

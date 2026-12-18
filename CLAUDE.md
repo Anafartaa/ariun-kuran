@@ -182,6 +182,9 @@ Birebir kopya değil, daha iyisi isteniyor. Diyanet logosu ve adı kullanılmıy
   `.ts` mevcut `data-i` tıklama/seçim/`.pl` çalan âyet mantığını kullanır; fare üstünde tüm âyet `.hv`. Çift sayfa kapalı (`isDbl` tr'de false). Telefonda (≤700px) kenarlar kırpılır.
   Mushaf değişince sayfa numaralı kayıtlar ayrı tutulur: `SV.p`↔`SV.px`, LS `read`↔`readx`, `BM.p=P[BM.i]`, sayfa aynı âyete çevrilir. Önizlemede (INL) seçenek yok.
 - Kelime kelime vurgu yok (PDF metni özel glif kodlu; Medine kelime sırasıyla eşleme yapılmadı).
+- **18.12.2026: Osmanlı hattı varsayılan** (kullanıcı «Hala eski yazı var»). `S.mus` hiç seçilmemişse açılışta 'tr' olur; eski kullanıcının sayfa numaralı
+  kayıtları setMus'taki takasla çevrilir (`last` âyet üzerinden: Medine 300 → 299). trm.json yüklenemezse seçim silinmez, o oturum Medine gösterir.
+  Sayfa altında tek dokunuşla geçiş çipi (`musT`). Sayfa altı çipleri: telefonda 2 sütun ızgara, üstte çizgili sayfa bilgisi (`.pinf`); üst çubuk seçicileri yuvarlak, oklu.
 
 ## Kelime takibi + YouTube/sosyal (18.12.2026, kullanıcı isteği)
 - Kelime zamanlaması `data/wt/<edition>.json` (6236 uzunluk; âyet başına kelime başlangıç ms veya null): quran.com API v4
