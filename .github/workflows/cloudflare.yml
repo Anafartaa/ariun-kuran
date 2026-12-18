@@ -1,0 +1,40 @@
+name: Cloudflare Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # GitHub Pages'e özgü noindex modunu yalnızca bu derlemede devre dışı bırak.
+      - name: Siteyi arama motorlarına açık derle
+        run: env -u GITHUB_ACTIONS SITE_URL=https://ariun-kuran.pages.dev python3 build.py
+
+      - name: Cloudflare Pages projesi yoksa oluştur
+        continue-on-error: true
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages project create ariun-kuran --production-branch=main
+
+      - name: Cloudflare Pages'e yayınla
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy site --project-name=ariun-kuran --branch=main --commit-dirty=true
