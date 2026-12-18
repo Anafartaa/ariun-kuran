@@ -3,7 +3,7 @@ Metinler yalnız data/quran.json (Arapça) ve data/meals.json (Moğolca meal) �
 Arayüz kelimeleri uygulamanın Moğolca arayüzünden (T.mn) alındı."""
 import html, os, re
 
-SITE_URL = os.environ.get('SITE_URL', 'https://ariunkuran.com').rstrip('/')  # alan adı alınınca burası değişir
+SITE_URL = os.environ.get('SITE_URL', 'https://ariun-kuran.pages.dev').rstrip('/')  # alan adı alınınca burası değişir
 UI = {'app': 'Ариун Куран', 'home': 'Нүүр', 'read': 'Унших', 'surahs': 'Сурегийн жагсаалт', 'ayahs': 'айлдвар',
       'mecca': 'Мекке', 'medina': 'Мадина', 'prev': 'Өмнөх', 'next': 'Дараах', 'page': 'Хуудас', 'sure': 'суре',
       'sub': 'Кураны араб эх ба монгол утга агуулга'}
