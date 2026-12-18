@@ -251,7 +251,7 @@ function trImg(k){const d=TRM.pg[k];let h='';const f=x=>x.toFixed(2);
   for(const b of d.b)h+=`<span class="tb${PL.inBism&&PL.cur>=0&&SUR[PL.cur]+1===b[0]?' pl':''}" data-bs="${b[0]}" style="left:${b[1]}%;top:${b[2]}%;width:${f(b[3]-b[1])}%;height:${f(b[4]-b[2])}%"></span>`;
   return `<div class="trim${k<=2?' op':''}" style="--ar:${TRM.ar}"><div class="trin"><img src="mushaf/tr/${pad3(k)}.webp" alt="" decoding="async"><div class="tov">${h}</div></div></div>`}
 function trPage(pg){const ks=pg===1?[1,2]:[pg+1];return `<div class="trpg${ks.length>1?' two':''}">${ks.map(trImg).join('')}</div>`}
-const REV=new Set();let TRHV=-1;document.addEventListener('mouseover',e=>{const x=e.target.closest&&e.target.closest('.ts');const i=x?+x.dataset.i:-1;if(i===TRHV)return;
+const REV=new Set();let TRHV=-1;document.addEventListener('mouseover',e=>{if(!matchMedia('(hover:hover)').matches)return;const x=e.target.closest&&e.target.closest('.ts');const i=x?+x.dataset.i:-1;if(i===TRHV)return;
   document.querySelectorAll('#v-read .ts.hv').forEach(z=>z.classList.remove('hv'));TRHV=i;if(i>=0)document.querySelectorAll(`#v-read .ts[data-i="${i}"]`).forEach(z=>z.classList.add('hv'))});
 function trBism(){let on=false;document.querySelectorAll('#v-read .tb').forEach(e=>{const v=PL.inBism&&PL.cur>=0&&+e.dataset.bs===SUR[PL.cur]+1;e.classList.toggle('pl',v);on=on||v});if(on)document.querySelectorAll('#v-read .ts.pl').forEach(e=>e.classList.remove('pl'))}
 function pageBody(pg){

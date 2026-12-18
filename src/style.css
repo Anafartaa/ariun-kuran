@@ -84,7 +84,7 @@ h4.ih{font:600 21px/1.25 var(--disp);color:var(--pri);margin:22px 0 6px}
 .phead .pc button:hover{background:var(--paper2)}
 .ar{direction:rtl;font-family:var(--arfont);font-size:calc(var(--arfs)*var(--ms));line-height:var(--arlh);text-align:justify;text-align-last:center;word-spacing:.04em;color:var(--ink)}
 .ay{cursor:pointer;border-radius:.35em;transition:background .15s;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .04em}
-.ay:hover{background:color-mix(in srgb,var(--hl) 55%,transparent)}
+@media (hover:hover) and (pointer:fine){.ay:hover{background:color-mix(in srgb,var(--hl) 55%,transparent)}}
 .ay.sel,.it.sel{background:var(--hl)}
 .ay.ms,.it.ms{background:color-mix(in srgb,var(--pri) 16%,transparent);outline:2px solid color-mix(in srgb,var(--pri) 40%,transparent)}
 .ay.pl,.it.pl{background:color-mix(in srgb,var(--tile) 20%,transparent)}
@@ -124,7 +124,7 @@ h4.ih{font:600 21px/1.25 var(--disp);color:var(--pri);margin:22px 0 6px}
 .qp.meas .qln{justify-content:flex-start;width:max-content;gap:.22em}
 .qln.c{justify-content:center;gap:.35em}
 .qw{cursor:pointer;border-radius:.2em;padding:0 .02em;transition:background .15s}
-.qw:hover{background:color-mix(in srgb,var(--hl) 60%,transparent)}
+@media (hover:hover) and (pointer:fine){.qw:hover{background:color-mix(in srgb,var(--hl) 60%,transparent)}}
 .qw.sel{background:var(--hl)}.qw.ms{background:color-mix(in srgb,var(--pri) 18%,transparent)}
 .qhd{margin:6px auto;min-height:0;padding:2px 0}
 .qhd .nm{font-size:1.1em;line-height:2}
