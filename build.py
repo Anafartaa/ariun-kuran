@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ариун Куран — derleme.
+"""Куран Судар — derleme.
 python3 build.py        → site/ (yayınlanacak web sitesi) + preview/index.html (tek dosya önizleme)
 """
 import json, os, hashlib, shutil, pathlib, sys
@@ -38,10 +38,10 @@ if (DATA/'wt').exists(): shutil.copytree(DATA/'wt', SITE/'data'/'wt')  # kelime 
 ver = hashlib.sha1((app + content + css + tpl).encode() + open(SITE/'data'/'meals.json','rb').read()[:2000]).hexdigest()[:10]
 pwa = ('<link rel="manifest" href="manifest.webmanifest">\n<link rel="icon" href="icons/icon-192.png">\n'
        '<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">\n<meta name="apple-mobile-web-app-capable" content="yes">\n'
-       '<meta name="apple-mobile-web-app-title" content="Ариун Куран">')
+       '<meta name="apple-mobile-web-app-title" content="Куран Судар">')
 html = tpl.replace('<!--PWA-->', pwa).replace('<!--INLINE-->', '').replace('src="app.js"', f'src="app.js?v={ver}"').replace('src="content.js"', f'src="content.js?v={ver}"')
 open(SITE/'index.html', 'w', encoding='utf-8').write(html)
-manifest = {"name": "Ариун Куран", "short_name": "Ариун Куран", "description": "Кураны араб эх ба монгол утга агуулга",
+manifest = {"name": "Куран Судар", "short_name": "Куран Судар", "description": "Кураны араб эх ба монгол утга агуулга",
             "lang": "mn", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#f4efe2", "theme_color": "#0f5c4a",
             "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
                       {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
@@ -58,10 +58,10 @@ else:
     names = re.search(r'const NM=\{mn:"([^"]*)"', rd(SRC/'app.js')).group(1).split('|'); assert len(names) == 114
     tools_seo.build(SITE, quran, meals[0], names)
     U = tools_seo.SITE_URL
-    seo = (f'<link rel="canonical" href="{U}/">\n<meta property="og:type" content="website"><meta property="og:site_name" content="Ариун Куран">'
-           f'<meta property="og:title" content="Ариун Куран"><meta property="og:description" content="Кураны араб эх ба монгол утга агуулга. Унших, сонсох, хайх, тэмдэглэх.">'
+    seo = (f'<link rel="canonical" href="{U}/">\n<meta property="og:type" content="website"><meta property="og:site_name" content="Куран Судар">'
+           f'<meta property="og:title" content="Куран Судар"><meta property="og:description" content="Кураны араб эх ба монгол утга агуулга. Унших, сонсох, хайх, тэмдэглэх.">'
            f'<meta property="og:url" content="{U}/"><meta property="og:image" content="{U}/icons/og.jpg"><meta name="twitter:card" content="summary_large_image">'
-           '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "WebSite", "name": "Ариун Куран", "url": U + "/", "inLanguage": "mn"}, ensure_ascii=False) + '</script>')
+           '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "WebSite", "name": "Куран Судар", "url": U + "/", "inLanguage": "mn"}, ensure_ascii=False) + '</script>')
     html = html.replace('<meta name="robots" content="noindex, nofollow">', seo)
     open(SITE/'index.html', 'w', encoding='utf-8').write(html)
 shutil.copy(SRC/'_headers', SITE/'_headers')

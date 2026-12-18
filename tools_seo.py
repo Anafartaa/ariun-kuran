@@ -4,7 +4,7 @@ Arayüz kelimeleri uygulamanın Moğolca arayüzünden (T.mn) alındı."""
 import html, os, re
 
 SITE_URL = os.environ.get('SITE_URL', 'https://kuransudar.com').rstrip('/')  # alan adı alınınca burası değişir
-UI = {'app': 'Ариун Куран', 'home': 'Нүүр', 'read': 'Унших', 'surahs': 'Сурегийн жагсаалт', 'ayahs': 'айлдвар',
+UI = {'app': 'Куран Судар', 'home': 'Нүүр', 'read': 'Унших', 'surahs': 'Сурегийн жагсаалт', 'ayahs': 'айлдвар',
       'mecca': 'Мекке', 'medina': 'Мадина', 'prev': 'Өмнөх', 'next': 'Дараах', 'page': 'Хуудас', 'sure': 'суре',
       'sub': 'Кураны араб эх ба монгол утга агуулга'}
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'

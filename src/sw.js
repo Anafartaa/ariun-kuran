@@ -1,4 +1,4 @@
-/* Ариун Куран — service worker (çevrimdışı kullanım) */
+/* Куран Судар — service worker (çevrimdışı kullanım) */
 const VER = 'ak-__VER__';
 const CORE = ['./', 'index.html', 'mushaf/fonts/QCF_BSML.woff2', 'app.js?v=__APPV__', 'content.js?v=__APPV__', 'data/quran.json', 'data/meals.json', 'manifest.webmanifest', 'icons/icon-192.png'];
 self.addEventListener('install', e => {
