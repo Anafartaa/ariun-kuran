@@ -148,6 +148,8 @@ Birebir kopya değil, daha iyisi isteniyor. Diyanet logosu ve adı kullanılmıy
 - Depo GitHub'da herkese açık; notlar/geçmiş orada görünür → gizli yapmak kullanıcının adımı.
 
 ## Cloudflare Pages + arama motorları (18.12.2026, kullanıcı: «Cloudflare olsun, arama motorları kısmını sen yap»)
+- Yayın: `.github/workflows/cloudflare.yml` (Codex ekledi; wrangler `pages deploy site`, proje `ariun-kuran`, derleme `env -u GITHUB_ACTIONS SITE_URL=https://ariunkuran.com`).
+  GitHub secrets `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` yoksa yayın adımları atlanır (`HAS_CF`). Alan adı Cloudflare panelinde Pages → Custom domains'ten bağlanır.
 - Alan adı: **ariunkuran.com** (kullanıcı Cloudflare Registrar'dan alıyor, 18.12.2026; `SITE_URL` varsayılanı).
 - Cloudflare Pages ayarı (kullanıcı kurar): proje adı `ariun-kuran`, derleme komutu `python3 build.py`, çıktı klasörü `site`, ortam değişkeni `PYTHON_VERSION=3.12`.
   Proje adı farklı olursa veya alan adı alınınca `SITE_URL` ortam değişkeni (ya da `tools_seo.py` varsayılanı) değiştirilir.
