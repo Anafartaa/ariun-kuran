@@ -27,7 +27,7 @@ jobs:
 
       # GitHub Pages'e özgü noindex modunu yalnızca bu derlemede devre dışı bırak.
       - name: Siteyi arama motorlarına açık derle
-        run: env -u GITHUB_ACTIONS SITE_URL=https://ariun-kuran.pages.dev python3 build.py
+        run: env -u GITHUB_ACTIONS SITE_URL=https://kuransudar.com python3 build.py
 
       - name: Cloudflare Pages projesi yoksa oluştur
         if: env.HAS_CF == 'true'
