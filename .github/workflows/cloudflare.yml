@@ -14,7 +14,12 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    env:
+      # Cloudflare anahtarı GitHub'a girilmediyse yayın adımları hata vermeden atlanır
+      HAS_CF: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
     steps:
+      - if: env.HAS_CF != 'true'
+        run: echo "::notice::CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID henüz girilmedi; Cloudflare yayını atlandı."
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
@@ -22,9 +27,10 @@ jobs:
 
       # GitHub Pages'e özgü noindex modunu yalnızca bu derlemede devre dışı bırak.
       - name: Siteyi arama motorlarına açık derle
-        run: env -u GITHUB_ACTIONS SITE_URL=https://ariun-kuran.pages.dev python3 build.py
+        run: env -u GITHUB_ACTIONS SITE_URL=https://ariunkuran.com python3 build.py
 
       - name: Cloudflare Pages projesi yoksa oluştur
+        if: env.HAS_CF == 'true'
         continue-on-error: true
         uses: cloudflare/wrangler-action@v3
         with:
@@ -33,6 +39,7 @@ jobs:
           command: pages project create ariun-kuran --production-branch=main
 
       - name: Cloudflare Pages'e yayınla
+        if: env.HAS_CF == 'true'
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
