@@ -10,6 +10,7 @@ function lit(src,name){const m=new RegExp('(?:const|let) '+name+'=').exec(src);i
     if(c==='"'||c==="'"||c==='`'){q=c;continue}
     if(c==='{'||c==='['||c==='(')st.push(c);else if(c==='}'||c===']'||c===')'){st.pop();if(!st.length)return src.slice(s0,i+1)}}
   throw 'eof '+name}
+fs.mkdirSync(OUT,{recursive:true});
 const ev=(code,ctx={})=>Function(...Object.keys(ctx),'return ('+code+')')(...Object.values(ctx));
 const content=fs.readFileSync(R+'/src/content.js','utf8');
 const names=['TOPICS','LETTERS','LNAME','NONJOIN','ELIFBA','SIGNS','INTRO','RECITERS','REC_OLD','KB','ELF_T','EXTRA_MEALS','BOOKS','BK_T','SOC','YTV','CONTACT_EMAIL'];
