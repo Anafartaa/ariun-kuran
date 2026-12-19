@@ -1,11 +1,11 @@
 {
-    "name": "kuran_sudar",
-    "short_name": "kuran_sudar",
+    "name": "Куран Судар",
+    "short_name": "Куран Судар",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#101A33",
+    "theme_color": "#101A33",
+    "description": "Куран Судар",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

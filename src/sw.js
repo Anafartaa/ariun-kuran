@@ -16,6 +16,7 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (url.origin !== location.origin) return;
+  if (url.pathname.startsWith('/app/')) return; // Flutter web uygulaması kendi dosyalarını yönetir
   if (url.pathname.includes('/books/')) { // kitap sayfaları değişmez: okunan sayfa sürüm değişince yeniden inmesin, çevrimdışı açılsın
     e.respondWith(caches.open('ak-books2').then(c => c.match(req).then(hit => hit || fetch(req).then(r => { if (r.ok) c.put(req, r.clone()); return r; }))));
     return;

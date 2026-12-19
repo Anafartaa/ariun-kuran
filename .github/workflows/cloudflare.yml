@@ -31,6 +31,21 @@ jobs:
       - name: Siteyi arama motorlarına açık derle
         run: env -u GITHUB_ACTIONS SITE_URL=https://kuransudar.com python3 build.py
 
+      # Mobil uygulamanın web sürümü → kuransudar.com/app/ (iPhone'da Safari → Ana Ekrana Ekle)
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Uygulamanın web sürümü (/app/)
+        run: |
+          node app/tool/export.js
+          cd app && flutter pub get && flutter build web --release --base-href /app/ --dart-define=BASE=/
+          cd .. && rm -rf site/app && cp -r app/build/web site/app && rm -f site/app/*.map
+          find site -type f | wc -l
+
       - name: Cloudflare Pages projesi yoksa oluştur
         if: env.HAS_CF == 'true'
         continue-on-error: true

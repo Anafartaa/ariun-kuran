@@ -289,4 +289,6 @@ Birebir kopya değil, daha iyisi isteniyor. Diyanet logosu ve adı kullanılmıy
 - Android: compileSdk 37, desugaring, `com.kuransudar.app`, MainActivity = AudioServiceActivity. İmza `android/key.properties` + `upload.jks` (depoda yok);
   iş akışında GitHub secrets `ANDROID_KEYSTORE_B64` + `ANDROID_KEY_PASSWORD` (alias `kuransudar`) yoksa hata ayıklama anahtarı (güncellemeler üst üste kurulamaz).
 - `.github/workflows/app.yml`: app/ değişince APK'lar (arm64/arm32/x86_64 + evrensel) → GitHub Releases «app» etiketi; iOS imzasız derleme (App Store için Apple hesabı + imza gerekir).
+- **Web sürümü kuransudar.com/app/** (19.12.2026, kullanıcı iPhone'dan kontrol etmek istedi): cloudflare.yml Flutter kurar, `flutter build web --release --base-href /app/ --dart-define=BASE=/`
+  → `site/app`. noindex; `_headers` /app/* no-cache; site sw.js /app/'e karışmaz. iPhone: Safari → Paylaş → Ana Ekrana Ekle (bildirim yok).
 - Test: `flutter build web --profile --base-href /app/ --dart-define=BASE=/`, `site/app` → `app/build/web` bağlantısı, Playwright (scratchpad `ft/steps.js`). Emülatör yok (KVM yok).
