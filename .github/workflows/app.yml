@@ -66,6 +66,9 @@ jobs:
 
   ios:
     runs-on: macos-latest
+    env:
+      # App Store Connect API anahtarı GitHub secrets'a girilince TestFlight'a yükler
+      HAS_ASC: ${{ secrets.ASC_KEY_ID != '' && secrets.ASC_ISSUER_ID != '' && secrets.ASC_KEY_P8_B64 != '' && secrets.APPLE_TEAM_ID != '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -77,13 +80,41 @@ jobs:
           cache: true
       - name: Varlıklar
         run: node app/tool/export.js
-      - name: iOS (imzasız)
+      - name: iOS (imzasız IPA — Sideloadly/AltStore ile kurulur)
         working-directory: app
         run: |
           flutter pub get
-          flutter build ios --release --no-codesign
-          cd build/ios/iphoneos && zip -qr ../../../kuran-sudar-ios-unsigned.zip Runner.app
+          flutter build ios --release --no-codesign --build-number=${{ github.run_number }}
+          rm -rf Payload && mkdir Payload && cp -R build/ios/iphoneos/Runner.app Payload/
+          zip -qry kuran-sudar-ios.ipa Payload
       - uses: actions/upload-artifact@v4
         with:
-          name: kuran-sudar-ios-unsigned
-          path: app/kuran-sudar-ios-unsigned.zip
+          name: kuran-sudar-ios
+          path: app/kuran-sudar-ios.ipa
+      - name: IPA → GitHub Releases (app)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view app >/dev/null 2>&1 || gh release create app --title "Куран Судар — Android / iOS" --notes "Android: kuran-sudar-arm64.apk. iPhone: kuran-sudar-ios.ipa (Sideloadly ile)." --latest || true
+          sleep 5
+          gh release upload app app/kuran-sudar-ios.ipa --clobber
+      - name: TestFlight (imzalı, App Store Connect)
+        if: env.HAS_ASC == 'true'
+        working-directory: app/ios
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8_B64: ${{ secrets.ASC_KEY_P8_B64 }}
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          KEY=$RUNNER_TEMP/AuthKey_$ASC_KEY_ID.p8
+          echo "$ASC_KEY_P8_B64" | base64 -d > "$KEY"
+          AUTH="-allowProvisioningUpdates -authenticationKeyPath $KEY -authenticationKeyID $ASC_KEY_ID -authenticationKeyIssuerID $ASC_ISSUER_ID"
+          # yalnız Runner hedefine ekip kimliği
+          sed -i '' "s/PRODUCT_BUNDLE_IDENTIFIER = com.kuransudar.app;/PRODUCT_BUNDLE_IDENTIFIER = com.kuransudar.app; DEVELOPMENT_TEAM = $TEAM;/" Runner.xcodeproj/project.pbxproj
+          xcodebuild -workspace Runner.xcworkspace -scheme Runner -configuration Release -sdk iphoneos \
+            -destination 'generic/platform=iOS' -archivePath $RUNNER_TEMP/Runner.xcarchive archive $AUTH
+          sed "s/TEAMID/$TEAM/" ExportOptions.plist > $RUNNER_TEMP/eo.plist
+          xcodebuild -exportArchive -archivePath $RUNNER_TEMP/Runner.xcarchive -exportOptionsPlist $RUNNER_TEMP/eo.plist \
+            -exportPath $RUNNER_TEMP/out $AUTH
+          rm -f "$KEY"

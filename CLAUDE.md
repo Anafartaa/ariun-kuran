@@ -288,7 +288,11 @@ Birebir kopya değil, daha iyisi isteniyor. Diyanet logosu ve adı kullanılmıy
 - Siteden farklar: sesli arama yok; yedek geri yükleme yapıştırılan metinle; telefonda çift sayfa yok; görsel «indir» yerine paylaş.
 - Android: compileSdk 37, desugaring, `com.kuransudar.app`, MainActivity = AudioServiceActivity. İmza `android/key.properties` + `upload.jks` (depoda yok);
   iş akışında GitHub secrets `ANDROID_KEYSTORE_B64` + `ANDROID_KEY_PASSWORD` (alias `kuransudar`) yoksa hata ayıklama anahtarı (güncellemeler üst üste kurulamaz).
-- `.github/workflows/app.yml`: app/ değişince APK'lar (arm64/arm32/x86_64 + evrensel) → GitHub Releases «app» etiketi; iOS imzasız derleme (App Store için Apple hesabı + imza gerekir).
+- `.github/workflows/app.yml`: app/ değişince APK'lar (arm64/arm32/x86_64 + evrensel) → GitHub Releases «app» etiketi.
+  iOS (19.12.2026, kullanıcı «Gerçek app yap»): paket kimliği `com.kuransudar.app`; her derlemede imzasız `kuran-sudar-ios.ipa` → Releases (Sideloadly/AltStore ile
+  ücretsiz Apple ID'yle kurulur, 7 günde bir yenilenir). Secrets `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8_B64` (App Store Connect API .p8, base64), `APPLE_TEAM_ID`
+  girilince imzalı arşiv + TestFlight'a yükleme (`ios/ExportOptions.plist`, otomatik imza, `-allowProvisioningUpdates`). Önce App Store Connect'te uygulama kaydı (New App) gerekir.
+  `ITSAppUsesNonExemptEncryption=false`.
 - **Web sürümü kuransudar.com/app/** (19.12.2026, kullanıcı iPhone'dan kontrol etmek istedi): cloudflare.yml Flutter kurar, `flutter build web --release --base-href /app/ --dart-define=BASE=/`
   → `site/app`. noindex; `_headers` /app/* no-cache; site sw.js /app/'e karışmaz. iPhone: Safari → Paylaş → Ana Ekrana Ekle (bildirim yok).
 - Test: `flutter build web --profile --base-href /app/ --dart-define=BASE=/`, `site/app` → `app/build/web` bağlantısı, Playwright (scratchpad `ft/steps.js`). Emülatör yok (KVM yok).
