@@ -256,3 +256,16 @@ Birebir kopya değil, daha iyisi isteniyor. Diyanet logosu ve adı kullanılmıy
 - `data/quran.json` (t,c,r,p,j,sj,an,o=nüzul,en=İng. adlar), `data/meals.json` (arr, bism, merged)
 - `mushaf/fonts/` (604 QCF sayfa fontu + QCF_BSML), `mushaf/pages/NNN.json` (satır → [ayet indeksi, glif])
 - `build.py` → `site/` + `preview/index.html`
+
+## Мөргөлийн цаг / namaz vakitleri (19.12.2026, kullanıcı: «diyanetten Moğolistan ve illeri için ezan vakitleri»)
+- Kaynak: namazvakitleri.diyanet.gov.tr, ülke 60 (MOGOLISTAN), 67 yer. Sayfada o yılın tamamı + bugünden 30 gün. Sitede kaynak adı geçmez.
+- `tools_vakit.py` → `data/vakit/<id>.json` ({d0, t: günlük 24 hane HHMM×6, h: "gün.ay.yıl" hicri}) + `index.json` (ad mn/en, aymag, enlem/boylam, tz).
+  Yalnız doğrulanan 35 yer: vakitlerden çıkan güneş doğuş/öğle/batış gerçek koordinatla ≤0,2 dk tutuyor (temkin −7/+5/+7 dk, scratchpad `nvs/geo.py`).
+  Atılanlar: adı belirsiz Bayan-Ölgii köyleri, kopyalar, yanlış saat dilimli kayıtlar (Beleu, Jirgalant, Uliast… UTC+8 verilmiş).
+  Saat dilimi tzdata'ya göre (Asia/Hovd = Bayan-Ölgii, Hovd, Uvs → +7; gerisi +8). Diyanet Altay'ı (Govi-Altay) +7 vermiş → +60 dk ile +8. Vakit değerleri değiştirilmez.
+  Diyanet'in kıble açısı kullanılmadı (Öndörhaan'da yanlış; diğerleri büyük daire hesabından ~4° farklı).
+- Yenileme: `.github/workflows/vakit.yml` her pazartesi; değişiklik varsa commit + `gh workflow run cloudflare.yml` (GITHUB_TOKEN push'u başka iş akışını tetiklemez).
+  Ocakta yıllık sekme yeni yılın tamamını verir. Veri biterse ekran «мэдээлэл алга» yazar.
+- Uygulama: ekran `vakit` (nav ⏰), `renderVakit`, ana sayfa kartı `#hvk` (`homeVk`), seçim LS `vkid` (vars. Ulaanbaatar), «Ойрын байршил» (geolocation → en yakın yer, km).
+  Saat yerin kendi diliminde hesaplanır (`vkNow(tz)`), cihazın saat diliminden bağımsız. Geri sayım her saniye; vakit geçince yeniden çizilir.
+  Adlar: Фажр/Нар мандах/Зухр/Аср/Магриб/Иша (kk Таң…Құптан, ky Багымдат…Куптан); meal'deki «уншлага мөргөл», «Рамазан» yazımlarına uygun. Ezan bildirimi yok (mobil uygulamada yapılabilir).

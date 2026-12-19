@@ -36,6 +36,7 @@ shutil.copytree(R/'mushaf', SITE/'mushaf')
 shutil.copytree(R/'books', SITE/'books')  # kitap sayfaları (Diyanet Dijital PDF'lerinden, 900px WebP)
 if (DATA/'wt').exists(): shutil.copytree(DATA/'wt', SITE/'data'/'wt')  # kelime zamanlamaları (Diyanet)
 if (DATA/'trm.json').exists(): shutil.copy(DATA/'trm.json', SITE/'data'/'trm.json')  # Osmanlı hattı mushaf: sayfa → âyet alanları
+if (DATA/'vakit').exists(): shutil.copytree(DATA/'vakit', SITE/'data'/'vakit')  # mörgöl vakitleri (tools_vakit.py)
 ver = hashlib.sha1((app + content + css + tpl).encode() + open(SITE/'data'/'meals.json','rb').read()[:2000]).hexdigest()[:10]
 pwa = ('<link rel="manifest" href="manifest.webmanifest">\n<link rel="icon" href="icons/icon-192.png">\n'
        '<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">\n<meta name="apple-mobile-web-app-capable" content="yes">\n'
