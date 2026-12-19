@@ -33,6 +33,15 @@ for f in (R/'assets').glob('*'):
     if f.is_file(): shutil.copy(f, SITE/'icons'/f.name)
 shutil.copytree(R/'assets'/'books', SITE/'icons'/'books')  # kitap kapakları (Diyanet Dijital)
 shutil.copytree(R/'mushaf', SITE/'mushaf')
+# mobil uygulama (Flutter) için QCF sayfa fontlarının TTF kopyası: Flutter WOFF2 okumaz. Depoda yok; derlemede üretilir (fonttools + brotli).
+if not (SITE/'mushaf'/'ttf').exists():
+    try:
+        from fontTools.ttLib import TTFont
+        (SITE/'mushaf'/'ttf').mkdir()
+        for f in sorted((R/'mushaf'/'fonts').glob('*.woff2')):
+            t = TTFont(str(f)); t.flavor = None; t.save(str(SITE/'mushaf'/'ttf'/(f.stem + '.ttf')))
+    except ImportError:
+        print('uyarı: fonttools yok, mushaf/ttf üretilmedi')
 shutil.copytree(R/'books', SITE/'books')  # kitap sayfaları (Diyanet Dijital PDF'lerinden, 900px WebP)
 if (DATA/'wt').exists(): shutil.copytree(DATA/'wt', SITE/'data'/'wt')  # kelime zamanlamaları (Diyanet)
 if (DATA/'trm.json').exists(): shutil.copy(DATA/'trm.json', SITE/'data'/'trm.json')  # Osmanlı hattı mushaf: sayfa → âyet alanları

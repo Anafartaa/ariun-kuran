@@ -269,3 +269,19 @@ Birebir kopya değil, daha iyisi isteniyor. Diyanet logosu ve adı kullanılmıy
 - Uygulama: ekran `vakit` (nav ⏰), `renderVakit`, ana sayfa kartı `#hvk` (`homeVk`), seçim LS `vkid` (vars. Ulaanbaatar), «Ойрын байршил» (geolocation → en yakın yer, km).
   Saat yerin kendi diliminde hesaplanır (`vkNow(tz)`), cihazın saat diliminden bağımsız. Geri sayım her saniye; vakit geçince yeniden çizilir.
   Adlar: Фажр/Нар мандах/Зухр/Аср/Магриб/Иша (kk Таң…Құптан, ky Багымдат…Куптан); meal'deki «уншлага мөргөл», «Рамазан» yazımlarına uygun. Ezan bildirimi yok (mobil uygulamada yapılabilir).
+
+## Mobil uygulama — Flutter (19.12.2026, kullanıcı: «Fluter ile mobil uygulamasını yap her özellik olsun birebir»)
+- Klasör `app/` (Flutter 3.50, Dart 3.14; Material ayrı paket `material_ui`). Kod `app/lib/`: g.dart (veri, ayar, LS, i18n), state.dart (ekran/geçmiş/seçim),
+  player.dart (just_audio + just_audio_background; hafızlar, kelime takibi), qcf.dart, read.dart (Osmanlı sayfa resmi + âyet alanları, Medine QCF sayfa, akan metin, meal),
+  sheets.dart (âyet menüsü, ayarlar, kopyala/dışa aktar, yedek, âyet görseli, video), shell.dart (üst çubuk, yan menü, oynatıcı), home/lists/misc/elifba/vakit.dart.
+  Adlar sitedeki app.js ile aynı (S, SV, NOTES, BM, LAST, P, PAGE…); davranış site ile birebir hedeflendi.
+- Varlıklar: `node app/tool/export.js` → `app/assets/data` (content.json = src/content.js + app.js T/NM/IC + i18n; quran/meals/trm/vakit/wt/qcf_pages) ve `assets/img`
+  (depoda yok, .gitignore; iş akışı üretir). Yazı tipleri `assets/fonts` depoda.
+- Büyük dosyalar siteden (`BASE`=https://kuransudar.com/): Osmanlı sayfaları `mushaf/tr/NNN.webp`, Medine QCF `mushaf/ttf/QCF_PNNN.ttf`
+  (build.py woff2→ttf çevirir; fonttools gerekir, cloudflare.yml kurar), kitap sayfaları, `data/vakit` (yoksa uygulama içindeki kopya). Önbelleğe alınır.
+- Namaz vakti bildirimi (flutter_local_notifications, 7 gün × 5 vakit, ayarlı yerin saat dilimi). Ekranda açık kalma okurken (wakelock).
+- Siteden farklar: sesli arama yok; yedek geri yükleme yapıştırılan metinle; telefonda çift sayfa yok; görsel «indir» yerine paylaş.
+- Android: compileSdk 37, desugaring, `com.kuransudar.app`, MainActivity = AudioServiceActivity. İmza `android/key.properties` + `upload.jks` (depoda yok);
+  iş akışında GitHub secrets `ANDROID_KEYSTORE_B64` + `ANDROID_KEY_PASSWORD` (alias `kuransudar`) yoksa hata ayıklama anahtarı (güncellemeler üst üste kurulamaz).
+- `.github/workflows/app.yml`: app/ değişince APK'lar (arm64/arm32/x86_64 + evrensel) → GitHub Releases «app» etiketi; iOS imzasız derleme (App Store için Apple hesabı + imza gerekir).
+- Test: `flutter build web --profile --base-href /app/ --dart-define=BASE=/`, `site/app` → `app/build/web` bağlantısı, Playwright (scratchpad `ft/steps.js`). Emülatör yok (KVM yok).

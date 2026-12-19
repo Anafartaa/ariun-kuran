@@ -24,6 +24,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Yazı tipi aracı (mobil uygulama için TTF)
+        run: pip install fonttools brotli
 
       # GitHub Pages'e özgü noindex modunu yalnızca bu derlemede devre dışı bırak.
       - name: Siteyi arama motorlarına açık derle

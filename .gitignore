@@ -3,3 +3,5 @@ preview/
 *.pdf
 __pycache__/
 ornek-ses/
+mushaf/ttf/
+app/build/
