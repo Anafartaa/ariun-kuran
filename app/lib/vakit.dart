@@ -425,12 +425,103 @@ class _VakitViewState extends State<VakitView> {
 
 /// Ana sayfa kartı (sitedeki homeVk)
 class HomeVk extends StatefulWidget {
-  HomeVk({super.key});
+  final bool hero;
+  HomeVk({super.key, this.hero = false});
   @override
   State<HomeVk> createState() => _HomeVkState();
 }
 
 class _HomeVkState extends State<HomeVk> {
+  // telefon ana ekranının üst kartı: uygulama adı, yer, tarih, sıradaki vakit + geri sayım, günün 6 vakti
+  Widget _hero(BuildContext context, int id) {
+    final p = o != null && VKI != null ? vkPl(id) : null;
+    Widget box(List<Widget> kids) => Container(
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(20),
+            color: night,
+            gradient: const RadialGradient(center: Alignment(.8, -1.1), radius: 1.4, colors: [Color(0xB02B4E91), night], stops: [0, .65]),
+            boxShadow: const [BoxShadow(color: Color(0x40101A33), blurRadius: 24, offset: Offset(0, 10), spreadRadius: -10)],
+          ),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: kids),
+        );
+    final top = Row(children: [
+      const Logo(size: 30),
+      const SizedBox(width: 10),
+      Expanded(child: Text(t('app'), style: disp(21, Colors.white))),
+      if (p != null)
+        InkWell(
+          borderRadius: BorderRadius.circular(99),
+          onTap: () => show('vakit'),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+            decoration: BoxDecoration(borderRadius: BorderRadius.circular(99), color: Colors.white.withValues(alpha: .1), border: Border.all(color: Colors.white.withValues(alpha: .18))),
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              const Ic('pin', size: 13, color: gold2),
+              const SizedBox(width: 4),
+              ConstrainedBox(constraints: const BoxConstraints(maxWidth: 130), child: Text(vkNm(p), overflow: TextOverflow.ellipsis, style: ui(12.5, FontWeight.w500, Colors.white))),
+              const SizedBox(width: 2),
+              const Ic('cdn', size: 11, color: Color(0xFFC9D3EA)),
+            ]),
+          ),
+        ),
+      IBtn('set', tip: t('settings'), color: Colors.white, onTap: settingsModal),
+    ]);
+    if (p == null) {
+      return box([top, const SizedBox(height: 14), Text(t('welcome'), style: ui(14, FontWeight.w400, const Color(0xFFC9D3EA)))]);
+    }
+    return ValueListenableBuilder(
+      valueListenable: vkTick,
+      builder: (c, _, _) {
+        final nx = vkNext(o!, p['tz']);
+        if (nx == null) return box([top, const SizedBox(height: 12), Text(t('vkNo'), style: ui(13, FontWeight.w400, const Color(0xFFC9D3EA)))]);
+        final vk = tl('vk');
+        final n = nx.n;
+        return InkWell(
+          onTap: () => show('vakit'),
+          borderRadius: BorderRadius.circular(20),
+          child: box([
+            top,
+            const SizedBox(height: 10),
+            Text('${gDate(n.y, n.m, n.d, n.w)} · ${hjS(nx.td.h)}', style: ui(12.5, FontWeight.w400, const Color(0xFFC9D3EA))),
+            const SizedBox(height: 12),
+            Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(t('vkNext'), style: ui(12, FontWeight.w400, const Color(0xFFC9D3EA))),
+                  Text('${vk[nx.i]} · ${nx.at != null ? hhmm(nx.at!) : ''}', style: ui(19, FontWeight.w700, Colors.white)),
+                ]),
+              ),
+              Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+                Text(vkCd(nx.left), style: ui(26, FontWeight.w700, gold2).copyWith(fontFeatures: const [FontFeature.tabularFigures()], height: 1.1)),
+                Text(t('vkLeft'), style: ui(11.5, FontWeight.w400, const Color(0xFFC9D3EA))),
+              ]),
+            ]),
+            const SizedBox(height: 12),
+            Container(
+              padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
+              decoration: BoxDecoration(borderRadius: BorderRadius.circular(14), color: Colors.white.withValues(alpha: .07)),
+              child: Row(children: [
+                for (int i = 0; i < 6; i++)
+                  Expanded(
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(vertical: 5),
+                      decoration: i == nx.i ? BoxDecoration(borderRadius: BorderRadius.circular(10), color: gold2.withValues(alpha: .18), border: Border.all(color: gold2.withValues(alpha: .6))) : null,
+                      child: Column(children: [
+                        FittedBox(fit: BoxFit.scaleDown, child: Text(vk[i], maxLines: 1, style: ui(11, FontWeight.w500, i == nx.i ? gold2 : const Color(0xFFC9D3EA)))),
+                        const SizedBox(height: 2),
+                        Text(hhmm(nx.td.t[i]), style: ui(13.5, FontWeight.w700, i == nx.i ? gold2 : Colors.white).copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
+                      ]),
+                    ),
+                  ),
+              ]),
+            ),
+          ]),
+        );
+      },
+    );
+  }
+
   Map<String, dynamic>? o;
   int? loaded;
   @override
@@ -448,6 +539,7 @@ class _HomeVkState extends State<HomeVk> {
         if (mounted) setState(() => o = x);
       }).catchError((_) {});
     }
+    if (widget.hero) return _hero(context, id);
     if (o == null || VKI == null) return const SizedBox();
     final p = vkPl(id);
     return ValueListenableBuilder(

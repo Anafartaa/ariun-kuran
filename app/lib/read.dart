@@ -18,6 +18,7 @@ bool hasYT(int s) => YTV['$s'] != null;
 
 // ---------- âyet dokunuşu (sitedeki click mantığı) ----------
 void ayahTap(int i) {
+  setLastA(i);
   if (S['hifz'] == true && MSEL == null && !REV.contains(i)) {
     REV.add(i);
     bus.ping();

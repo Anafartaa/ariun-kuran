@@ -171,6 +171,7 @@ class Player extends ChangeNotifier {
     cur = i;
     word.value = -1;
     onCur?.call(i);
+    if (onCur == null && i >= 0) setLastA(i);
     if (VIEW == 'read' && S['follow'] == true && !fpause) {
       if (!onPage(i)) {
         goPage(P[i], null, true);

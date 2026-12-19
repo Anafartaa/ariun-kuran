@@ -63,8 +63,9 @@ class _ShellState extends State<Shell> {
     final rd = VIEW == 'read';
     final w = MediaQuery.of(context).size.width;
     final wide = w >= 1100;
+    final phone = w < 760;
     final body = Column(children: [
-      if (VIEW != 'bread') _top(context, rd, wide),
+      if (VIEW != 'bread' && !(phone && VIEW == 'home')) (phone && !rd ? _ptop(context) : _top(context, rd, wide)),
       Expanded(child: KeyedSubtree(key: ValueKey(VIEW), child: _view())),
     ]);
     return PopScope(
@@ -105,6 +106,70 @@ class _ShellState extends State<Shell> {
           ]),
         ),
       ),
+    );
+  }
+
+  // ---------- telefon: sade üst çubuk (okuma dışı) ----------
+  Widget _ptop(BuildContext context) => Container(
+        height: 54,
+        padding: const EdgeInsets.symmetric(horizontal: 4),
+        decoration: BoxDecoration(color: pal.card, border: Border(bottom: BorderSide(color: pal.line))),
+        child: Row(children: [
+          IBtn('menu', onTap: () => skey.currentState?.openDrawer()),
+          const SizedBox(width: 4),
+          const Logo(size: 26),
+          const SizedBox(width: 8),
+          Expanded(child: Text(t('app'), style: disp(19), overflow: TextOverflow.ellipsis)),
+          InkWell(
+            borderRadius: BorderRadius.circular(10),
+            onTap: () => setLang(LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length]),
+            child: Container(width: 40, height: 40, alignment: Alignment.center, child: Text(LANGL[lang]!, style: ui(13, FontWeight.w700, pal.pri))),
+          ),
+          IBtn('set', tip: t('settings'), onTap: settingsModal),
+        ]),
+      );
+
+  // ---------- telefon: alt gezinme çubuğu ----------
+  Widget _nav(BuildContext context) {
+    Widget it(String v, String icon, String l, VoidCallback f) {
+      final on = VIEW == v;
+      return Expanded(
+        child: InkWell(
+          onTap: f,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 6),
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              AnimatedContainer(
+                duration: const Duration(milliseconds: 180),
+                width: 52, height: 30,
+                decoration: BoxDecoration(borderRadius: BorderRadius.circular(15), color: on ? pal.gold.withValues(alpha: .2) : Colors.transparent),
+                child: Center(child: Ic(icon, size: 21, color: on ? goldInk : pal.muted)),
+              ),
+              const SizedBox(height: 3),
+              Text(l, maxLines: 1, overflow: TextOverflow.ellipsis, style: ui(11.5, on ? FontWeight.w700 : FontWeight.w500, on ? pal.ink : pal.muted)),
+            ]),
+          ),
+        ),
+      );
+    }
+
+    return Container(
+      padding: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
+      decoration: BoxDecoration(
+        color: pal.card,
+        border: Border(top: BorderSide(color: pal.line)),
+        boxShadow: const [BoxShadow(color: Color(0x14000000), blurRadius: 10, offset: Offset(0, -2))],
+      ),
+      child: Row(children: [
+        it('home', 'home', hT('n_home'), () {
+          HIST.clear();
+          show('home');
+        }),
+        it('read', 'book', hT('n_read'), () => goPage(PAGE)),
+        it('vakit', 'clock', hT('n_vakit'), () => show('vakit')),
+        it('search', 'search', hT('n_search'), () => show('search')),
+        it('_menu', 'menu', hT('n_menu'), () => skey.currentState?.openDrawer()),
+      ]),
     );
   }
 
@@ -199,7 +264,7 @@ class _ShellState extends State<Shell> {
         if (MSEL != null) SelBar(),
         if (PL.open && S['cap'] == true && PL.cur >= 0) CapBox(),
         if (PL.open) PlayerBox(),
-        if (VIEW != 'bread') _mbar(context, rd),
+        if (VIEW != 'bread') (!rd && MediaQuery.of(context).size.width < 760 ? _nav(context) : _mbar(context, rd)),
       ]),
     );
   }

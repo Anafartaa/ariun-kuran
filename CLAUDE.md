@@ -279,6 +279,11 @@ Birebir kopya değil, daha iyisi isteniyor. Diyanet logosu ve adı kullanılmıy
   (depoda yok, .gitignore; iş akışı üretir). Yazı tipleri `assets/fonts` depoda.
 - Büyük dosyalar siteden (`BASE`=https://kuransudar.com/): Osmanlı sayfaları `mushaf/tr/NNN.webp`, Medine QCF `mushaf/ttf/QCF_PNNN.ttf`
   (build.py woff2→ttf çevirir; fonttools gerekir, cloudflare.yml kurar), kitap sayfaları, `data/vakit` (yoksa uygulama içindeki kopya). Önbelleğe alınır.
+- **Telefon düzeni (19.12.2026, kullanıcı: «mobile uyumlu olsun ana ekranda ezan vakitleri olsun kaldığı ayetten devam…»)**: genişlik <760'ta
+  ana ekran `HomeView._phone`: üstte koyu vakit kartı (`HomeVk(hero:true)`: ad, yer, tarih+hicri, sıradaki vakit + geri sayım, 6 vakit), «Сүүлд уншсан айлдвар»
+  kartı (`LASTA` = kaldığı âyet, LS `lasta`; âyete dokunma, çalan âyet, sayfa değişimi günceller; Arapça + meal, Үргэлжлүүлэн унших / ▶), 8 kısayol,
+  günün âyeti, popüler sureler (yatay), video, kütüphane. Alt gezinme çubuğu (Нүүр/Куран/Мөргөл/Хайлт/Цэс; okurken sayfa çubuğu), okuma dışında sade üst çubuk.
+  Yazılar `home.dart` → `_HT`/`hT` (4 dil).
 - Namaz vakti bildirimi (flutter_local_notifications, 7 gün × 5 vakit, ayarlı yerin saat dilimi). Ekranda açık kalma okurken (wakelock).
 - Siteden farklar: sesli arama yok; yedek geri yükleme yapıştırılan metinle; telefonda çift sayfa yok; görsel «indir» yerine paylaş.
 - Android: compileSdk 37, desugaring, `com.kuransudar.app`, MainActivity = AudioServiceActivity. İmza `android/key.properties` + `upload.jks` (depoda yok);

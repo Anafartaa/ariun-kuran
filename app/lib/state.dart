@@ -100,6 +100,11 @@ void goPage(int p, [int? sel, bool noFlip = false]) {
   SEL = sel ?? -1;
   LAST = p;
   LS.set('last', p);
+  if (sel != null && sel >= 0) {
+    LS.set('lasta', sel);
+  } else if (changed) {
+    LS.set('lasta', PFIRST[p]);
+  }
   if (VIEW != 'read') {
     show('read');
   } else {

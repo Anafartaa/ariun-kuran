@@ -60,6 +60,22 @@ late Map<String, dynamic> SV; // {p:[], a:[], s:[], j:[]}
 late Map<String, dynamic> NOTES; // âyet indeksi (string) → metin
 Map<String, dynamic>? BM; // yer imi {p, i}
 late int LAST;
+
+/// kaldığı âyet (sayfa LAST ile tutarlı değilse sayfanın ilk âyeti)
+int get LASTA {
+  final v = LS.get('lasta', -1);
+  var i = v is num ? v.toInt() : -1;
+  final pg = LAST.clamp(1, 604);
+  if (i < 0 || i >= P.length || P[i] != pg) i = PFIRST[pg];
+  return i < 0 ? 0 : i;
+}
+
+void setLastA(int i) {
+  if (i < 0 || i >= P.length) return;
+  LS.set('lasta', i);
+  LAST = P[i];
+  LS.set('last', LAST);
+}
 late List<dynamic> PLS;
 late String READ;
 void saveSV() => LS.set('sv', SV);
